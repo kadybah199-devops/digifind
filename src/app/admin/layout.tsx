@@ -16,10 +16,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (pathname === "/admin/login") return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-[#0A2540]">
-      <aside className="border-b border-[#0A2540] bg-[#0A2540] text-white md:fixed md:inset-y-0 md:left-0 md:w-72 md:border-b-0 md:border-r md:border-slate-200">
+    <div className="min-h-screen bg-slate-100 text-[#07182E]">
+      <aside className="border-b border-[#07182E] bg-[#07182E] text-white md:fixed md:inset-y-0 md:left-0 md:w-72 md:border-b-0 md:border-r md:border-slate-200">
         <div className="flex items-center gap-3 border-b border-slate-700 px-6 py-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B84D8] text-sm font-bold text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00A6FB] text-sm font-bold text-white">
             D
           </div>
           <div>
@@ -45,17 +45,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <header className="border-b border-slate-200 bg-white px-8 py-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-[#0A2540]">Administration</p>
-              <h1 className="text-2xl font-bold text-[#0A2540]">Tableau de bord</h1>
+              <p className="text-sm uppercase tracking-[0.2em] text-[#07182E]">Administration</p>
+              <h1 className="text-2xl font-bold text-[#07182E]">Tableau de bord</h1>
             </div>
-            <div className="rounded-full bg-[#EAF4FB] px-4 py-2 text-sm font-medium text-[#0B84D8]">
+            <div className="rounded-full bg-[#EAF7FF] px-4 py-2 text-sm font-medium text-[#00A6FB]">
               Admin connecté
             </div>
           </div>
         </header>
 
         <main className="p-4 sm:p-6 lg:p-8">
-          <div className="mb-6 rounded-2xl border border-[#0B84D8]/30 bg-[#EAF4FB] px-4 py-3 text-sm text-[#71392f]">
+          <div className="mb-6 rounded-2xl border border-[#00A6FB]/30 bg-[#EAF7FF] px-4 py-3 text-sm text-[#71392f]">
             Aperçu avec données de démonstration. La base Supabase n’est pas encore raccordée.
           </div>
           {children}

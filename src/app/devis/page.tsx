@@ -14,19 +14,19 @@ export default function QuotePage() {
           <div className="grid gap-5 md:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Nom complet</label>
-              <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Organisation</label>
-              <input name="company" maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="company" maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Secteur d’activité</label>
-              <input name="sector" maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="sector" maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Service recherché</label>
-              <select name="service" required defaultValue="" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]">
+              <select name="service" required defaultValue="" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]">
                 <option value="" disabled>Choisir un service</option>
                 <option value="Audit">Audit</option>
                 <option value="Digitalisation">Digitalisation</option>
@@ -36,24 +36,24 @@ export default function QuotePage() {
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
-              <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Téléphone</label>
-              <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Budget estimatif</label>
-              <input name="budget" type="number" min="0" step="1" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="budget" type="number" min="0" step="1" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Délai souhaité</label>
-              <input name="deadline" maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+              <input name="deadline" maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
             </div>
           </div>
           <div className="mt-5">
             <label className="mb-2 block text-sm font-medium text-slate-700">Description du besoin</label>
-            <textarea name="message" required minLength={10} maxLength={5000} className="min-h-36 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" />
+            <textarea name="message" required minLength={10} maxLength={5000} className="min-h-36 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
           </div>
         </FormStatus>
         </div>

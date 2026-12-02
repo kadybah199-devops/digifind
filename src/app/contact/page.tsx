@@ -13,8 +13,8 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <div className="mt-2 space-y-5 text-slate-700">
-              <p><strong>Email :</strong> contact@digifind.com</p>
-              <p><strong>WhatsApp :</strong> <a className="font-semibold text-[#0A2540] hover:text-[#0B84D8]" href="https://wa.me/224610007561">+224 610 00 75 61</a></p>
+              <p><strong>WhatsApp :</strong> <a className="font-semibold text-[#07182E] hover:text-[#00A6FB]" href="https://wa.me/224610007561">+224 610 00 75 61</a></p>
+              <p><strong>Réponse :</strong> sur WhatsApp, du lundi au vendredi</p>
               <p><strong>Localisation :</strong> Conakry, Guinée</p>
             </div>
           </div>
@@ -23,24 +23,24 @@ export default function ContactPage() {
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <label className="mb-2 block text-sm font-medium text-slate-700">Nom complet</label>
-                <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none ring-0 focus:border-[#0A2540]" placeholder="Votre nom" />
+                <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none ring-0 focus:border-[#07182E]" placeholder="Votre nom" />
               </div>
               <div>
                 <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
-                <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" placeholder="vous@email.com" />
+                <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" placeholder="vous@email.com" />
               </div>
               <div>
                 <label className="mb-2 block text-sm font-medium text-slate-700">Téléphone</label>
-                <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" placeholder="+224 ..." />
+                <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" placeholder="+224 ..." />
               </div>
               <div>
                 <label className="mb-2 block text-sm font-medium text-slate-700">Objet</label>
-                <input name="subject" required maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" placeholder="Demande de devis" />
+                <input name="subject" required maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" placeholder="Demande de devis" />
               </div>
             </div>
             <div className="mt-5">
               <label className="mb-2 block text-sm font-medium text-slate-700">Message</label>
-              <textarea name="message" required minLength={10} maxLength={5000} className="min-h-36 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#0A2540]" placeholder="Expliquez votre besoin..." />
+              <textarea name="message" required minLength={10} maxLength={5000} className="min-h-36 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" placeholder="Expliquez votre besoin..." />
             </div>
             <input type="hidden" name="service" value="Contact" />
           </FormStatus>
