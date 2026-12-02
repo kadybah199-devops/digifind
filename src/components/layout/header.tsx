@@ -9,7 +9,6 @@ const navItems = [
   { label: "À propos", href: "/a-propos" },
   { label: "Expertises", href: "/expertises" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

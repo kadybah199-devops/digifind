@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/sections/page-hero";
 
 const expertiseItems = [
   {
@@ -32,18 +33,12 @@ export default function ExpertisesPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">Expertises</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-[#0A2540] sm:text-5xl">Des expertises pensées pour le terrain africain.</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            Digifind intervient là où le numérique change le quotidien : processus, documents, données, automatisation et formation, avec des gains mesurés.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <main>
+        <PageHero eyebrow="Expertises" title="Des expertises pensées" accent="pour le terrain africain." text="Digifind intervient là où le numérique change le quotidien : processus, documents, données, automatisation et formation, avec des gains mesurés." />
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+<div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {expertiseItems.map((item) => (
-            <article key={item.title} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <article key={item.title} className="digifind-card-tilt rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF4FB] text-xl font-bold text-[#0B84D8]">
                 ✓
               </div>
@@ -54,6 +49,7 @@ export default function ExpertisesPage() {
               </a>
             </article>
           ))}
+        </div>
         </div>
       </main>
       <Footer />

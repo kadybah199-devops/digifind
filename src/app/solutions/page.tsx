@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/sections/page-hero";
 
 const categories = [
   {
@@ -32,18 +33,12 @@ export default function SolutionsPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">Solutions</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-[#0A2540] sm:text-5xl">Des offres par niveau de maturité.</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            Digifind avance par niveaux : démarrer simplement, automatiser ce qui coûte du temps, puis transformer plus largement quand l’organisation est prête.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <main>
+        <PageHero eyebrow="Solutions" title="Des offres par niveau" accent="de maturité." text="Digifind avance par niveaux : démarrer simplement, automatiser ce qui coûte du temps, puis transformer plus largement quand l’organisation est prête." />
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+<div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
-            <article key={category.title} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <article key={category.title} className="digifind-card-tilt rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF4FB] text-xl font-bold text-[#0B84D8]">
                 •
               </div>
@@ -51,6 +46,7 @@ export default function SolutionsPage() {
               <p className="mt-4 text-slate-600">{category.description}</p>
             </article>
           ))}
+        </div>
         </div>
       </main>
       <Footer />

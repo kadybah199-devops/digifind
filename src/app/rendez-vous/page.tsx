@@ -1,21 +1,16 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/sections/page-hero";
 import { FormStatus } from "@/components/forms/form-status";
 
 export default function AppointmentPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">Rendez-vous</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-[#0A2540] sm:text-5xl">Planifiez un échange avec Digifind.</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            Réservez un moment pour présenter votre besoin et obtenir des recommandations adaptées à votre contexte.
-          </p>
-        </div>
-
-        <FormStatus kind="appointment" className="mt-12 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+      <main>
+        <PageHero eyebrow="Rendez-vous" title="Planifiez un échange" accent="avec Digifind." text="Réservez un moment pour présenter votre besoin et obtenir des recommandations adaptées à votre contexte." />
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+<FormStatus kind="appointment" className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
           <div className="grid gap-5 md:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Nom complet</label>
@@ -68,6 +63,7 @@ export default function AppointmentPage() {
             </select>
           </div>
         </FormStatus>
+        </div>
       </main>
       <Footer />
     </>

@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/hero";
 import { Reveal } from "@/components/interactive/reveal";
 import { MaturitySimulator } from "@/components/interactive/maturity-simulator";
 import { TransformationSlider } from "@/components/interactive/transformation-slider";
-import { blogPosts } from "@/lib/blog-content";
 
 const expertiseItems = [
   {
@@ -166,39 +165,6 @@ export default function Home() {
                       <p className="mt-2 leading-7 text-white/68">{text}</p>
                     </div>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="mb-10 flex items-end justify-between gap-8">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#0B84D8]">Actualités</p>
-                  <h2 className="mt-4 text-4xl font-black text-[#0A2540] sm:text-5xl">Idées utiles, sans bruit.</h2>
-                </div>
-                <Link href="/blog" className="hidden text-sm font-bold text-[#0B84D8] hover:text-[#075E9E] sm:block">Voir tous les articles →</Link>
-              </div>
-            </Reveal>
-            <div className="grid gap-6 md:grid-cols-3">
-              {blogPosts.map((post, index) => (
-                <Reveal key={post.slug} delay={index * 80}>
-                  <article className="digifind-card-tilt overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-                    <div className="relative h-48 overflow-hidden">
-                      <img src="/digifind-team.svg" alt="" className="h-full w-full object-cover transition duration-700 hover:scale-110" style={{ objectPosition: `${20 + index * 30}% center` }} />
-                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/70 to-transparent" />
-                      <span className="absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#0A2540]">{post.category}</span>
-                    </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-black text-[#0A2540]">
-                        <a href={"/blog/" + post.slug} className="hover:text-[#0B84D8]">{post.title}</a>
-                      </h3>
-                      <p className="mt-3 text-sm leading-6 text-slate-600">{post.excerpt}</p>
-                    </div>
-                  </article>
                 </Reveal>
               ))}
             </div>

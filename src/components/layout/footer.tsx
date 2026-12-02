@@ -18,8 +18,14 @@ export function Footer() {
           </div>
           <p className="max-w-sm text-sm leading-6 text-slate-300">
             Digifind accompagne les PME, ONG et administrations africaines avec la bonne technologie au bon coût : méthodologie claire, déploiement progressif et formation des équipes.
-            adaptées et orientées performance.
           </p>
+          <div>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white">Réseaux sociaux</h3>
+            <div className="flex flex-wrap gap-2">
+              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">WhatsApp</a>
+              <a href="/contact" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">Nous écrire</a>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -28,7 +34,6 @@ export function Footer() {
             <li><Link href="/a-propos" className="hover:text-white">À propos</Link></li>
             <li><Link href="/expertises" className="hover:text-white">Expertises</Link></li>
             <li><Link href="/solutions" className="hover:text-white">Solutions</Link></li>
-            <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
           </ul>
         </div>
