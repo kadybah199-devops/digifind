@@ -60,12 +60,12 @@ export function Hero() {
         </div>
 
         <div className="animate-digifind-rise relative [animation-delay:140ms]">
-          <div className="relative rotate-[-2deg] overflow-hidden rounded-[2.2rem] border border-white/15 shadow-[0_40px_110px_rgba(0,0,0,0.45)]">
+          <div className="relative rotate-[-2deg] overflow-hidden rounded-[2.2rem] border border-white/15 shadow-[0_40px_110px_rgba(255,107,74,0.22)]">
             <img src="/digifind-team.svg" alt="Professionnels africains travaillant ensemble sur des ordinateurs" className="aspect-[4/3] w-full object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#07182E]/80 via-transparent to-transparent" />
           </div>
 
-          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-white/15 bg-[#07182E]/92 p-6 shadow-2xl backdrop-blur sm:mx-8">
+          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur sm:mx-8">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8FE3FF]">Pilotage Digifind</p>
