@@ -23,7 +23,7 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white">Réseaux sociaux</h3>
             <div className="flex flex-wrap gap-2">
               <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">WhatsApp</a>
-              <a href="/contact" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">Nous écrire</a>
+              <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">Facebook</a>
             </div>
           </div>
         </div>
