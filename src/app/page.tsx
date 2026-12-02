@@ -16,9 +16,9 @@ const expertiseItems = [
   },
   {
     number: "02",
-    title: "GED et archivage numérique",
-    description: "Retrouver chaque document, vite.",
-    tag: "Retrouver",
+    title: "Documents et processus",
+    description: "Retrouver, valider et suivre sans friction.",
+    tag: "Fluidifier",
   },
   {
     number: "03",
@@ -37,7 +37,7 @@ const expertiseItems = [
 const solutions = [
   { title: "Démarrage numérique", text: "Le premier niveau pour sortir du papier et structurer l’essentiel.", tone: "from-[#0A2540] to-[#0B84D8]" },
   { title: "Automatisation PME", text: "Relances, validations et suivis sans doubles saisies.", tone: "from-[#0B84D8] to-[#075E9E]" },
-  { title: "GED et archivage", text: "Des documents classés, protégés et retrouvables.", tone: "from-[#061A30] to-[#0A2540]" },
+  { title: "Documents et processus", text: "Des flux clairs, des validations suivies, moins d’attente.", tone: "from-[#061A30] to-[#0A2540]" },
   { title: "Tableaux de bord", text: "Les chiffres utiles, visibles au bon moment.", tone: "from-[#075E9E] to-[#0B84D8]" },
   { title: "IA utile aux métiers", text: "Des cas concrets, encadrés et mesurables.", tone: "from-[#0A2540] to-[#061A30]" },
   { title: "Formation des équipes", text: "L’adoption réelle, jusqu’à l’autonomie.", tone: "from-[#0B84D8] to-[#9fd8ff]" },
@@ -57,6 +57,45 @@ export default function Home() {
       <main>
         <Hero />
         <ProblemPicker />
+
+        <section className="relative overflow-hidden bg-[#F7F3EA] py-24">
+          <div aria-hidden="true" className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-[#0B84D8]/10 blur-3xl" />
+          <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+            <Reveal>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#0B84D8]">Automatisation concrète</p>
+                <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#061A30] sm:text-5xl">Moins de relances manuelles. <span className="serif-accent text-[#0B84D8]">Plus d’argent suivi.</span></h2>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">Exemple simple : quand un paiement est en retard, le message part prêt, la réponse est suivie, le reçu reste retrouvable.</p>
+                <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20relances%20de%20paiement." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#061A30] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#0B84D8]">Automatiser mes relances</a>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="rounded-[2rem] bg-[#061A30] p-6 text-white shadow-2xl sm:p-8">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {["Paiement en retard", "Message prêt", "Suivi clair"].map((step, index) => (
+                    <div key={step} className="rounded-2xl border border-white/12 bg-white/8 p-5">
+                      <span className="text-3xl font-black text-[#9fd8ff]">0{index + 1}</span>
+                      <p className="mt-3 font-black leading-tight">{step}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  {[
+                    ["Temps de relance", "à mesurer"],
+                    ["Réponses suivies", "à mesurer"],
+                    ["Paiements récupérés", "à mesurer"],
+                  ].map(([label, value]) => (
+                    <div key={label} className="rounded-2xl bg-[#F7F3EA] p-5 text-[#061A30]">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B84D8]">{label}</p>
+                      <p className="mt-2 text-2xl font-black">{value}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 text-sm leading-6 text-white/55">On mesure avant, on automatise, on compare après. Pas de chiffres inventés.</p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         <section className="relative overflow-hidden py-24">
           <div aria-hidden="true" className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#EAF4FB] blur-3xl" />
@@ -171,6 +210,27 @@ export default function Home() {
                       <p className="mt-2 leading-7 text-white/68">{text}</p>
                     </div>
                   </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#F7F3EA] py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#0B84D8]">Références</p>
+                  <h2 className="mt-4 text-4xl font-black text-[#061A30] sm:text-5xl">Nous avons travaillé avec</h2>
+                </div>
+                <p className="max-w-md leading-7 text-slate-600">Les noms vérifiés seront affichés ici, sans références inventées.</p>
+              </div>
+            </Reveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {["Référence vérifiée", "Référence vérifiée", "Référence vérifiée"].map((label, index) => (
+                <Reveal key={`${label}-${index}`} delay={index * 80}>
+                  <div className="flex min-h-28 items-center justify-center rounded-[1.6rem] border border-dashed border-[#0B84D8]/35 bg-white/70 px-6 text-center text-sm font-bold uppercase tracking-[0.18em] text-[#061A30]/55">{label}</div>
                 </Reveal>
               ))}
             </div>

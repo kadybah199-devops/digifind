@@ -4,11 +4,11 @@
 :root {
   --background: #ffffff;
   --foreground: #0A2540;
-  --primary: #0A2540;
-  --primary-soft: #EAF4FB;
+  --primary: #061A30;
+  --primary-soft: #F7F3EA;
   --secondary: #0B84D8;
-  --secondary-soft: #EAF4FB;
-  --muted: #EAF4FB;
+  --secondary-soft: #F7F3EA;
+  --muted: #F7F3EA;
   --text-soft: #52616F;
 }
 

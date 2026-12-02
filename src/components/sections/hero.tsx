@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const marqueeItems = [
   "Diagnostic",
-  "GED",
+  "Documents",
   "Automatisation",
   "Tableaux de bord",
   "IA utile",

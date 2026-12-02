@@ -1,5 +1,21 @@
 import Link from "next/link";
 
+function WhatsAppIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M12 2.1a9.9 9.9 0 0 0-8.5 15L2.2 21.9l4.9-1.3A9.9 9.9 0 1 0 12 2.1Zm5.5 13.7c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.2-3.5-.7-3-1.2-4.9-4.2-5-4.4-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .2 0 .7-.2 1.3Z" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M13.4 21.9v-7.8h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5h1.5V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6v7.8h3.1Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-[#0A2540] text-slate-200">
@@ -22,8 +38,8 @@ export function Footer() {
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white">Réseaux sociaux</h3>
             <div className="flex flex-wrap gap-2">
-              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">WhatsApp</a>
-              <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]">Facebook</a>
+              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" aria-label="WhatsApp Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]"><WhatsAppIcon />WhatsApp</a>
+              <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" aria-label="Facebook Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B84D8]"><FacebookIcon />Facebook</a>
             </div>
           </div>
         </div>
@@ -43,8 +59,8 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-slate-300">
             <li>Diagnostic numérique</li>
             <li>Automatisation PME</li>
-            <li>GED & archivage</li>
-            <li>Automatisation</li>
+            <li>Documents & processus</li>
+            <li>Tableaux de bord</li>
             <li>IA utile et formation</li>
           </ul>
         </div>
