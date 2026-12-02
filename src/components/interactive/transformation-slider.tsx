@@ -10,7 +10,7 @@ export function TransformationSlider() {
       <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#F3F6F9] shadow-xl">
         <div className="absolute inset-0 p-7 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-500">Avant</p>
-          <h3 className="mt-3 max-w-sm text-3xl font-black text-[#07182E]">Le papier décide du rythme.</h3>
+          <h3 className="mt-3 max-w-sm text-2xl font-black text-[#07182E]">Le papier décide du rythme.</h3>
           <div aria-hidden="true" className="absolute bottom-8 left-7 right-7 grid grid-cols-3 gap-3 sm:left-9 sm:right-auto sm:w-[420px]">
             {["Dossier ?", "Saisie ×2", "Chiffres ?"].map((label, index) => (
               <div key={label} className={`rounded-2xl border border-slate-200 bg-white p-4 text-sm font-bold text-slate-500 shadow-sm ${index === 1 ? "rotate-2" : "-rotate-2"}`}>
@@ -29,7 +29,7 @@ export function TransformationSlider() {
           <div aria-hidden="true" className="animate-digifind-scan absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#8FE3FF]/25 to-transparent" />
           <div className="relative ml-auto max-w-sm text-right">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8FE3FF]">Après Digifind</p>
-            <h3 className="mt-3 text-3xl font-black">L’organisation pilote.</h3>
+            <h3 className="mt-3 text-2xl font-black">L’organisation pilote.</h3>
           </div>
           <div aria-hidden="true" className="absolute bottom-8 right-7 w-[min(420px,calc(100%-3.5rem))] rounded-[1.5rem] border border-white/15 bg-white/10 p-5 backdrop-blur sm:right-9">
             {[

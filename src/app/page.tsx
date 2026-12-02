@@ -65,8 +65,8 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Automatisation concrète</p>
-                <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#07182E] sm:text-5xl">Moins de relances manuelles. <span className="serif-accent text-[#00A6FB]">Plus d’argent suivi.</span></h2>
-                <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">Exemple simple : quand un paiement est en retard, le message part prêt, la réponse est suivie, le reçu reste retrouvable.</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Moins de relances manuelles. <span className="serif-accent text-[#00A6FB]">Plus d’argent suivi.</span></h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Exemple simple : quand un paiement est en retard, le message part prêt, la réponse est suivie, le reçu reste retrouvable.</p>
                 <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20relances%20de%20paiement." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#FF6B4A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#00A6FB]">Automatiser mes relances</a>
               </div>
             </Reveal>
@@ -75,7 +75,7 @@ export default function Home() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   {["Paiement en retard", "Message prêt", "Suivi clair"].map((step, index) => (
                     <div key={step} className="rounded-2xl border border-white/12 bg-white/8 p-5">
-                      <span className="text-3xl font-black text-[#8FE3FF]">0{index + 1}</span>
+                      <span className="text-2xl font-black text-[#8FE3FF]">0{index + 1}</span>
                       <p className="mt-3 font-black leading-tight">{step}</p>
                     </div>
                   ))}
@@ -88,7 +88,7 @@ export default function Home() {
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-2xl bg-[#FFF6EE] p-5 text-[#07182E]">
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#00A6FB]">{label}</p>
-                      <p className="mt-2 text-2xl font-black">{value}</p>
+                      <p className="mt-2 text-xl font-black">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -106,11 +106,11 @@ export default function Home() {
               <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Qui sommes-nous ?</p>
-                  <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#07182E] sm:text-5xl">
+                  <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">
                     Un cabinet qui transforme <span className="serif-accent text-[#00A6FB]">sans compliquer.</span>
                   </h2>
                 </div>
-                <p className="max-w-2xl text-lg leading-8 text-slate-600">
+                <p className="max-w-2xl text-base leading-7 text-slate-600">
                   Le terrain d’abord. La technologie ensuite.
                 </p>
               </div>
@@ -120,8 +120,8 @@ export default function Home() {
               {expertiseItems.map((item, index) => (
                 <Reveal key={item.title} delay={index * 70}>
                   <article className="group grid gap-5 py-7 transition hover:bg-white/60 sm:px-4 md:grid-cols-[90px_1fr_1.2fr_auto] md:items-center">
-                    <span className="text-4xl font-black text-[#00A6FB]/35 transition group-hover:text-[#00A6FB]">{item.number}</span>
-                    <h3 className="text-2xl font-black text-[#07182E]">{item.title}</h3>
+                    <span className="text-3xl font-black text-[#00A6FB]/35 transition group-hover:text-[#00A6FB]">{item.number}</span>
+                    <h3 className="text-xl font-black text-[#07182E]">{item.title}</h3>
                     <p className="leading-7 text-slate-600">{item.description}</p>
                     <span className="w-fit rounded-full border border-[#00A6FB]/25 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#00A6FB]">{item.tag}</span>
                   </article>
@@ -138,8 +138,8 @@ export default function Home() {
             <Reveal>
               <div className="mb-12 max-w-3xl">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Diagnostic express</p>
-                <h2 className="mt-4 text-4xl font-black leading-[1.02] sm:text-5xl">Où en est votre organisation, <span className="serif-accent text-[#8FE3FF]">vraiment ?</span></h2>
-                <p className="mt-5 text-lg leading-8 text-white/65">Quatre curseurs. Un cap.</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Où en est votre organisation, <span className="serif-accent text-[#8FE3FF]">vraiment ?</span></h2>
+                <p className="mt-5 text-base leading-7 text-white/65">Quatre curseurs. Un cap.</p>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -154,7 +154,7 @@ export default function Home() {
               <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Solutions</p>
-                  <h2 className="mt-4 text-4xl font-black text-[#07182E] sm:text-5xl">Des niveaux, pas des usines à gaz.</h2>
+                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Des niveaux, pas des usines à gaz.</h2>
                 </div>
                 <Link href="/solutions" className="text-sm font-bold text-[#00A6FB] hover:text-[#0077B6]">Voir toutes les solutions →</Link>
               </div>
@@ -163,9 +163,9 @@ export default function Home() {
           <div className="flex snap-x gap-5 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             {solutions.map((solution, index) => (
               <article key={solution.title} className={`digifind-card-tilt flex min-h-[72svh] w-[86vw] max-w-[380px] shrink-0 snap-center flex-col rounded-[2rem] bg-gradient-to-br ${solution.tone} p-7 text-white shadow-xl sm:min-h-[420px]`}>
-                <span className="text-6xl font-black text-white/20">0{index + 1}</span>
-                <h3 className="mt-16 text-4xl font-black leading-tight">{solution.title}</h3>
-                <p className="mt-4 text-lg leading-8 text-white/75">{solution.text}</p>
+                <span className="text-5xl font-black text-white/20">0{index + 1}</span>
+                <h3 className="mt-10 text-3xl font-black leading-tight">{solution.title}</h3>
+                <p className="mt-4 text-base leading-7 text-white/75">{solution.text}</p>
                 <a href={`https://wa.me/224610007561?text=${encodeURIComponent(`Bonjour Digifind, je veux en savoir plus sur : ${solution.title}.`)}`} target="_blank" rel="noreferrer" className="mt-auto inline-flex w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#07182E] transition hover:-translate-y-1">
                   En parler
                 </a>
@@ -179,7 +179,7 @@ export default function Home() {
             <Reveal>
               <div className="lg:sticky lg:top-32">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Avant / après</p>
-                <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#07182E] sm:text-5xl">La transformation se voit dans le quotidien.</h2>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">La transformation se voit dans le quotidien.</h2>
                 <p className="mt-5 leading-8 text-slate-600">Faites glisser. Voyez le changement.</p>
               </div>
             </Reveal>
@@ -198,7 +198,7 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Méthodologie DTF</p>
-                <h2 className="mt-4 text-4xl font-black leading-[1.02] sm:text-5xl">Quatre mouvements, un cap : <span className="serif-accent text-[#8FE3FF]">l’autonomie.</span></h2>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Quatre mouvements, un cap : <span className="serif-accent text-[#8FE3FF]">l’autonomie.</span></h2>
               </div>
             </Reveal>
             <div className="relative space-y-4">
@@ -224,7 +224,7 @@ export default function Home() {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Références</p>
-                  <h2 className="mt-4 text-4xl font-black text-[#07182E] sm:text-5xl">Nous avons travaillé avec</h2>
+                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Nous avons travaillé avec</h2>
                 </div>
                 <p className="max-w-md leading-7 text-slate-600">Les noms vérifiés seront affichés ici, sans références inventées.</p>
               </div>
@@ -246,7 +246,7 @@ export default function Home() {
               <div aria-hidden="true" className="animate-digifind-orbit absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15" />
               <div className="relative">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Prêt à avancer ?</p>
-                <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.02] sm:text-5xl">Trouvez la bonne technologie, <span className="serif-accent text-[#8FE3FF]">au bon coût.</span></h2>
+                <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-black leading-[1.08] sm:text-4xl">Trouvez la bonne technologie, <span className="serif-accent text-[#8FE3FF]">au bon coût.</span></h2>
                 <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                   <a href="/devis" className="rounded-full bg-[#00A6FB] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#0077B6]">Demander un devis</a>
                   <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="rounded-full border border-white/30 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white hover:text-[#07182E]">WhatsApp Digifind</a>

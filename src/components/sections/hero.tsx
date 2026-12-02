@@ -37,11 +37,11 @@ export function Hero() {
             <span className="h-px w-12 bg-[#00A6FB]" />
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Transformation numérique — Afrique</p>
           </div>
-          <h1 className="mt-8 max-w-3xl text-[3.4rem] font-black leading-[0.94] sm:text-7xl lg:text-[5.6rem]">
+          <h1 className="mt-8 max-w-3xl text-[2.55rem] font-black leading-[1.0] sm:text-6xl lg:text-[4.4rem]">
             Moins de papier.
             <span className="serif-accent block text-[#8FE3FF]">Plus de pilotage.</span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-white/72">
+          <p className="mt-7 max-w-xl text-base leading-7 text-white/72">
             Documents, processus, données : votre organisation passe en pilotage.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">

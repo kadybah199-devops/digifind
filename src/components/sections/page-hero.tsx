@@ -11,10 +11,10 @@ export function PageHero({ eyebrow, title, accent, text }: { eyebrow: string; ti
             <span className="h-px w-12 bg-[#00A6FB]" />
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">{eyebrow}</p>
           </div>
-          <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.02] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-3xl text-3xl font-black leading-[1.08] sm:text-4xl lg:text-5xl">
             {title} {accent ? <span className="serif-accent text-[#8FE3FF]">{accent}</span> : null}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">{text}</p>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-white/70">{text}</p>
         </div>
         <div className="animate-digifind-rise relative hidden lg:block [animation-delay:120ms]">
           <div className="rotate-[-2deg] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">

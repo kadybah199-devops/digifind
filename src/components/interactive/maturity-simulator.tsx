@@ -61,7 +61,7 @@ export function MaturitySimulator() {
       <div className="digifind-glass-dark rounded-[2rem] p-7 text-white">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8FE3FF]">Votre maturité estimée</p>
         <div className="mt-6 flex items-end gap-3">
-          <span className="text-7xl font-black leading-none">{score}</span>
+          <span className="text-6xl font-black leading-none">{score}</span>
           <span className="pb-2 text-white/55">/ 12</span>
         </div>
         <div className="mt-6 h-4 overflow-hidden rounded-full bg-white/10">
@@ -70,7 +70,7 @@ export function MaturitySimulator() {
         <p className="mt-6 leading-7 text-white/75">{recommendation}</p>
         <div className="mt-6 rounded-2xl bg-white/[0.06] p-4">
           <p className="text-sm text-white/55">Premier chantier conseillé</p>
-          <p className="mt-1 text-lg font-bold">{weakest.label}</p>
+          <p className="mt-1 text-base font-bold">{weakest.label}</p>
         </div>
         <a href={`https://wa.me/224610007561?text=${whatsappText}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#00A6FB] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0077B6]">
           Envoyer mon résultat sur WhatsApp
