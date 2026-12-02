@@ -1,14 +1,15 @@
 @import "tailwindcss";
+@source "../";
 
 :root {
   --background: #ffffff;
-  --foreground: #123C3A;
-  --primary: #123C3A;
-  --primary-soft: #F3EBDD;
-  --secondary: #FF765E;
-  --secondary-soft: #FFF0EB;
-  --muted: #F3EBDD;
-  --text-soft: #566865;
+  --foreground: #0A2540;
+  --primary: #0A2540;
+  --primary-soft: #EAF4FB;
+  --secondary: #0B84D8;
+  --secondary-soft: #EAF4FB;
+  --muted: #EAF4FB;
+  --text-soft: #52616F;
 }
 
 @theme inline {
@@ -43,10 +44,14 @@ a {
 }
 
 ::selection {
-  background: rgba(255, 118, 94, 0.24);
+  background: rgba(11, 132, 216, 0.24);
 }
 
 :focus-visible {
-  outline: 3px solid #FF765E;
+  outline: 3px solid #0B84D8;
   outline-offset: 3px;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
 }

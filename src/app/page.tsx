@@ -6,32 +6,32 @@ import { blogPosts } from "@/lib/blog-content";
 
 const expertiseItems = [
   {
-    title: "Audit et optimisation des processus",
+    title: "Diagnostic et cartographie",
     description:
-      "Diagnostic des frictions opérationnelles, cartographie des flux et recommandation de solutions adaptées à l’organisation.",
+      "Mesurer la maturité numérique, cartographier les processus et prioriser les gains rapides avant de choisir un outil.",
   },
   {
-    title: "Dématérialisation et GED",
+    title: "GED et archivage numérique",
     description:
-      "Mise en place de systèmes d’archivage numérique, de workflows documentaires et de partage sécurisé des informations.",
+      "Organiser les documents, sécuriser les données et retrouver vite l’information utile, sans perdre la traçabilité.",
   },
   {
-    title: "Automatisation des tâches",
+    title: "Automatisation et tableaux de bord",
     description:
-      "Réduction des tâches répétitives et gain de productivité grâce à des processus automatisés intelligents.",
+      "Réduire les tâches répétitives et suivre la performance avec des indicateurs clairs, adaptés au terrain.",
   },
   {
-    title: "IA et analyse de données",
+    title: "IA utile et formation",
     description:
-      "Utilisation de la donnée pour améliorer la prise de décision, l’analyse et les performances de l’entreprise.",
+      "Utiliser l’IA sur des cas concrets — courriers, factures, rapports — et former les équipes à l’utiliser avec prudence.",
   },
 ];
 
 const methodology = [
-  "Écoute des réalités opérationnelles",
-  "Diagnostic des besoins et des priorités",
-  "Conception de solutions adaptatives",
-  "Mise en œuvre avec suivi de résultats",
+  "Découverte des réalités opérationnelles",
+  "Diagnostic de maturité numérique",
+  "Cartographie et priorisation des gains rapides",
+  "Déploiement progressif, formation et suivi des gains",
 ];
 
 export default function Home() {
@@ -44,18 +44,15 @@ export default function Home() {
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#123C3A]">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">
                 Qui sommes-nous ?
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#123C3A] sm:text-4xl">
-                Une expertise au service des organisations ambitieuses
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
+                Un cabinet africain de transformation numérique
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-7 text-slate-600">
-              DigiFind aide les PME, administrations et organisations à moderniser
-              leurs processus, mieux exploiter leurs données et améliorer leur
-              performance grâce à des solutions concrètes et adaptées au contexte
-              local.
+              Digifind accompagne les PME, ONG et administrations africaines avec une méthodologie rigoureuse : comprendre le terrain, choisir la bonne technologie au bon coût, déployer par étapes et rendre les équipes autonomes.
             </p>
           </div>
 
@@ -65,10 +62,10 @@ export default function Home() {
                 key={item.title}
                 className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0EB] text-lg font-bold text-[#FF765E]">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF4FB] text-lg font-bold text-[#0B84D8]">
                   •
                 </div>
-                <h3 className="text-xl font-semibold text-[#123C3A]">
+                <h3 className="text-xl font-semibold text-[#0A2540]">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">
@@ -79,10 +76,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#123C3A] py-20 text-white">
+        <section className="bg-[#0A2540] py-20 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF765E]">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0B84D8]">
                 Nos solutions
               </p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -92,22 +89,21 @@ export default function Home() {
 
             <div className="grid gap-8 lg:grid-cols-3">
               {[
-                "Gestion électronique des documents",
-                "Digitalisation des processus métiers",
-                "Automatisation des tâches et workflows",
-                "Tableaux de bord & analyse de données",
-                "Solutions sur mesure",
-                "Accompagnement & formation",
+                "Démarrage numérique des petites structures",
+                "Automatisation des PME",
+                "GED et archivage numérique",
+                "Tableaux de bord et analyse",
+                "IA utile aux métiers",
+                "Formation et accompagnement",
               ].map((solution) => (
                 <div
                   key={solution}
                   className="rounded-3xl border border-slate-700 bg-white/5 p-6"
                 >
-                  <div className="mb-4 h-12 w-12 rounded-2xl bg-[#123C3A]" />
+                  <div className="mb-4 h-12 w-12 rounded-2xl bg-[#0A2540]" />
                   <h3 className="text-xl font-semibold">{solution}</h3>
                   <p className="mt-3 text-sm leading-6 text-slate-300">
-                    Une approche orientée résultats, pensée pour améliorer la
-                    productivité, la traçabilité et la décision.
+                    Une solution choisie selon le budget, la connectivité et les compétences réelles de l’organisation.
                   </p>
                 </div>
               ))}
@@ -118,11 +114,11 @@ export default function Home() {
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#123C3A]">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">
                 Méthodologie
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#123C3A] sm:text-4xl">
-                Une approche claire, simple et orientée résultats
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
+                La méthodologie Digifind Transformation Framework
               </h2>
             </div>
             <div className="space-y-5">
@@ -131,30 +127,30 @@ export default function Home() {
                   key={step}
                   className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#123C3A] font-bold text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0A2540] font-bold text-white">
                     {index + 1}
                   </div>
-                  <p className="text-lg font-medium text-[#123C3A]">{step}</p>
+                  <p className="text-lg font-medium text-[#0A2540]">{step}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-[#F3EBDD] py-20">
+        <section className="bg-[#EAF4FB] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 flex items-end justify-between gap-8">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#123C3A]">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0A2540]">
                   Actualités
                 </p>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#123C3A] sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
                   Les derniers articles du blog
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="text-sm font-semibold text-[#123C3A] hover:text-[#123C3A]"
+                className="text-sm font-semibold text-[#0A2540] hover:text-[#0A2540]"
               >
                 Voir tous les articles →
               </Link>
@@ -166,13 +162,13 @@ export default function Home() {
                   key={post.slug}
                   className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
                 >
-                  <div className="h-44 bg-gradient-to-br from-[#123C3A] to-[#FF765E]" />
+                  <div className="h-44 bg-gradient-to-br from-[#0A2540] to-[#0B84D8]" />
                   <div className="p-6">
-                    <span className="inline-flex rounded-full bg-[#FFF0EB] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#FF765E]">
+                    <span className="inline-flex rounded-full bg-[#EAF4FB] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#0B84D8]">
                       {post.category}
                     </span>
-                    <h3 className="mt-4 text-xl font-semibold text-[#123C3A]">
-                      <a href={"/blog/" + post.slug} className="hover:text-[#FF765E]">{post.title}</a>
+                    <h3 className="mt-4 text-xl font-semibold text-[#0A2540]">
+                      <a href={"/blog/" + post.slug} className="hover:text-[#0B84D8]">{post.title}</a>
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">
                       {post.excerpt}
@@ -185,23 +181,23 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] bg-[#123C3A] px-6 py-12 text-center text-white shadow-xl sm:px-10">
+          <div className="rounded-[2rem] bg-[#0A2540] px-6 py-12 text-center text-white shadow-xl sm:px-10">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#9ad8c3]">
               Prêt à avancer ?
             </p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Lancez votre transformation numérique avec DigiFind
+              Trouvez la bonne technologie, au bon coût
             </h2>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="/devis"
-                className="rounded-full bg-[#FF765E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#e6654f]"
+                className="rounded-full bg-[#0B84D8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#075E9E]"
               >
                 Demander un devis
               </a>
               <a
                 href="/contact"
-                className="rounded-full border border-white/30 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#123C3A]"
+                className="rounded-full border border-white/30 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0A2540]"
               >
                 Nous contacter
               </a>

@@ -1,8 +1,8 @@
 export const dashboardKpis = [
-  { label: "Demandes de devis", value: "24", accent: "bg-[#123C3A]" },
-  { label: "Rendez-vous", value: "12", accent: "bg-[#FF765E]" },
-  { label: "Messages reçus", value: "08", accent: "bg-[#123C3A]" },
-  { label: "Articles publiés", value: "16", accent: "bg-[#123C3A]" },
+  { label: "Demandes de devis", value: "24", accent: "bg-[#0A2540]" },
+  { label: "Rendez-vous", value: "12", accent: "bg-[#0B84D8]" },
+  { label: "Messages reçus", value: "08", accent: "bg-[#0A2540]" },
+  { label: "Articles publiés", value: "16", accent: "bg-[#0A2540]" },
 ];
 
 export const recentAppointments = [
@@ -73,7 +73,7 @@ export const blogPosts = [
 
 export const siteSettings = [
   { key: "email", value: "contact@digifind.com" },
-  { key: "telephone", value: "+224 000 00 00 00" },
+  { key: "telephone", value: "+224 610 00 75 61" },
   { key: "adresse", value: "Conakry, Guinée" },
   { key: "reseaux", value: "LinkedIn, Facebook, X" },
 ];

@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "DigiFind | Transformation numérique",
-    template: "%s | DigiFind",
+    default: "Digifind | La bonne technologie au bon coût",
+    template: "%s | Digifind",
   },
   description:
-    "DigiFind accompagne les entreprises et organisations dans leur transformation numérique grâce à des solutions adaptées à leurs besoins et à leurs objectifs.",
+    "Digifind accompagne les PME, ONG et administrations africaines dans leur transformation numérique, avec la bonne technologie au bon coût.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-white text-[#123C3A]">{children}</body>
+      <body className="min-h-full bg-white text-[#0A2540]">{children}</body>
     </html>
   );
 }

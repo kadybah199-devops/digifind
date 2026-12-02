@@ -1,6 +1,6 @@
-# DigiFind
+# Digifind
 
-Site vitrine en français pour DigiFind, construit avec Next.js, Tailwind CSS et TypeScript.
+Site vitrine en français pour Digifind, construit avec Next.js, Tailwind CSS et TypeScript. Identité alignée sur le dossier Entreprise DIGIFIND : signature « La bonne technologie au bon coût », méthodologie DTF, logo du dossier et palette marine/bleue.
 
 ## État du projet
 
@@ -29,7 +29,7 @@ Les politiques RLS de cette migration doivent être revues avant d’utiliser la
 
 ## Déploiement Vercel
 
-Le dépôt peut être relié au projet Vercel digifind. Configurer les variables d’environnement dans les environnements Vercel concernés avant d’activer les formulaires. Le projet Git connecté permet les déploiements lors des mises à jour de la branche de production.
+Avant lancement public : vérifier l’enregistrement WhatsApp Business du numéro affiché, confirmer l’adresse e-mail de contact et configurer Supabase si les formulaires doivent enregistrer les demandes. Le dépôt peut être relié au projet Vercel digifind. Configurer les variables d’environnement dans les environnements Vercel concernés avant d’activer les formulaires. Le projet Git connecté permet les déploiements lors des mises à jour de la branche de production.
 
 Variables prévues : NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ADMIN_EMAIL, ADMIN_PASSWORD et ADMIN_SESSION_SECRET. NEXT_PUBLIC_SITE_URL documente l’URL publique. RESEND_API_KEY est réservée à une future intégration e-mail.
 
