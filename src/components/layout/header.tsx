@@ -37,19 +37,24 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <Link href="/devis" className="inline-flex rounded-full bg-gradient-to-r from-[#FF6B4A] to-[#00A6FB] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(255,107,74,0.35)] transition hover:-translate-y-0.5">
+            Demander un devis
+          </Link>
           <Link href="/rendez-vous" className="rounded-full border border-[#07182E]/25 px-4 py-2 text-sm font-medium text-[#07182E] transition hover:bg-[#EAF7FF]">
             Prendre rendez-vous
           </Link>
-          <Link href="/devis" className="inline-flex rounded-full bg-[#00A6FB] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077B6]">
-            Demander un devis
-          </Link>
         </div>
 
-        <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#07182E]/20 text-[#07182E] lg:hidden"
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/devis" className="inline-flex rounded-full bg-gradient-to-r from-[#FF6B4A] to-[#00A6FB] px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_rgba(255,107,74,0.30)]">
+            Devis
+          </Link>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#07182E]/20 text-[#07182E]"
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}>
           <span aria-hidden="true" className="text-xl leading-none">{menuOpen ? "×" : "☰"}</span>
-        </button>
+          </button>
+        </div>
       </div>
 
       {menuOpen ? (

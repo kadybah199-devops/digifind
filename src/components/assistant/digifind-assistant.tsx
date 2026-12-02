@@ -53,10 +53,6 @@ export function DigifindAssistant() {
             <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1">
               <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
             </span>
-            <div>
-              <p className="font-bold">Assistant Digifind</p>
-              <p className="text-xs text-white/65">Orientation rapide, réponse humaine sur WhatsApp</p>
-            </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fermer l’assistant" className="ml-auto rounded-full border border-white/20 px-3 py-1 text-sm hover:bg-white/10">
               ×
             </button>
@@ -102,13 +98,9 @@ export function DigifindAssistant() {
         </section>
       )}
 
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex items-center gap-3 rounded-full bg-[#07182E] py-2 pl-2 pr-5 text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-[#0077B6]">
-        <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white p-1">
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex h-16 w-16 items-center justify-center rounded-full bg-[#07182E] p-1.5 shadow-2xl transition hover:-translate-y-0.5 hover:bg-[#0077B6]">
+        <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-1">
           <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
-        </span>
-        <span className="text-left">
-          <span className="block text-sm font-bold">Besoin d’aide ?</span>
-          <span className="block text-xs text-white/65">Assistant Digifind</span>
         </span>
       </button>
     </div>
