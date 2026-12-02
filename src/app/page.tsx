@@ -137,6 +137,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="relative overflow-hidden bg-[#0A2540] py-20 text-white">
+          <div aria-hidden="true" className="digifind-grid-bg absolute inset-0" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div className="overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
+              <img src="/digifind-team.svg" alt="Équipe africaine en session de travail numérique" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#9fd8ff]">Du terrain au pilotage</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Le numérique devient utile quand les équipes l’adoptent.</h2>
+              <p className="mt-5 leading-7 text-white/70">
+                Digifind part des réalités locales — budget, connectivité, compétences, électricité — puis déploie par étapes : documents retrouvables, tâches automatisées, indicateurs visibles et formation pratique.
+              </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {["Moins de papier", "Moins de doubles saisies", "Plus de visibilité"].map((item) => (
+                  <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-sm font-semibold backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.1]">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="bg-[#EAF4FB] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 flex items-end justify-between gap-8">
