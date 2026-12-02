@@ -13,8 +13,8 @@ const marqueeItems = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#07182E] text-white">
-      <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-45" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#07182E] via-[#07182E]/82 to-[#07182E]/35" />
+      <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-60" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#07182E]/92 via-[#07182E]/68 to-[#07182E]/25" />
       <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-60" />
       <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#FF6B4A]/35 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#00A6FB]/15 blur-3xl" />

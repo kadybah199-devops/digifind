@@ -37,13 +37,13 @@ export function ProblemPicker() {
   const [selected, setSelected] = useState(problems[0]);
 
   return (
-    <section className="digifind-shell digifind-future-bg relative my-6 overflow-hidden py-20 text-white">
+    <section className="digifind-shell digifind-future-bg relative my-6 overflow-hidden py-20 text-[#07182E]">
       <div aria-hidden="true" className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#FF6B4A]/20 blur-3xl" />
       <div aria-hidden="true" className="digifind-gradient-line absolute left-6 right-6 top-6 opacity-80" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Choisis ton problème</p>
-          <h2 className="mt-4 text-4xl font-black leading-[1.02] text-white sm:text-5xl">Un appui. <span className="serif-accent text-[#00A6FB]">Une direction.</span></h2>
+          <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#07182E] sm:text-5xl">Un appui. <span className="serif-accent text-[#00A6FB]">Une direction.</span></h2>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -56,7 +56,7 @@ export function ProblemPicker() {
                   type="button"
                   onClick={() => setSelected(problem)}
                   aria-pressed={active}
-                  className={`min-h-28 rounded-[1.6rem] border p-5 text-left transition duration-300 hover:-translate-y-1 ${active ? "digifind-coral-glow border-[#FF6B4A] bg-gradient-to-br from-[#07182E] via-[#00A6FB] to-[#FF6B4A] text-white" : "border-white/15 bg-white/8 text-white hover:border-[#FF6B4A]/70"}`}
+                  className={`min-h-28 rounded-[1.6rem] border p-5 text-left transition duration-300 hover:-translate-y-1 ${active ? "digifind-coral-glow border-[#FF6B4A] bg-gradient-to-br from-[#07182E] via-[#00A6FB] to-[#FF6B4A] text-white" : "border-slate-200 bg-white/80 text-[#07182E] hover:border-[#FF6B4A]/70"}`}
                 >
                   <span className={`text-xs font-bold uppercase tracking-[0.18em] ${active ? "text-[#8FE3FF]" : "text-[#00A6FB]"}`}>Problème</span>
                   <span className="mt-3 block text-2xl font-black leading-tight">{problem.label}</span>
