@@ -10,25 +10,25 @@ const expertiseItems = [
   {
     number: "01",
     title: "Diagnostic et cartographie",
-    description: "Mesurer la maturité numérique, cartographier les processus et prioriser les gains rapides avant de choisir un outil.",
+    description: "Voir clair avant d’investir.",
     tag: "Comprendre",
   },
   {
     number: "02",
     title: "GED et archivage numérique",
-    description: "Organiser les documents, sécuriser les données et retrouver vite l’information utile, sans perdre la traçabilité.",
+    description: "Retrouver chaque document, vite.",
     tag: "Retrouver",
   },
   {
     number: "03",
     title: "Automatisation et tableaux de bord",
-    description: "Réduire les tâches répétitives et suivre la performance avec des indicateurs clairs, adaptés au terrain.",
+    description: "Automatiser. Mesurer. Décider.",
     tag: "Piloter",
   },
   {
     number: "04",
     title: "IA utile et formation",
-    description: "Utiliser l’IA sur des cas concrets — courriers, factures, rapports — et former les équipes à l’utiliser avec prudence.",
+    description: "IA concrète, équipes autonomes.",
     tag: "Autonomiser",
   },
 ];
@@ -43,10 +43,10 @@ const solutions = [
 ];
 
 const methodology = [
-  ["Découverte", "Observer les réalités opérationnelles avant de proposer un outil."],
-  ["Diagnostic", "Mesurer la maturité numérique et les points de friction."],
-  ["Priorisation", "Choisir les gains rapides selon le budget et les compétences."],
-  ["Déploiement", "Avancer par étapes, former les équipes et suivre les gains."],
+  ["Découverte", "Voir le terrain."],
+  ["Diagnostic", "Mesurer les frictions."],
+  ["Priorisation", "Choisir les gains rapides."],
+  ["Déploiement", "Déployer. Former. Mesurer."],
 ];
 
 export default function Home() {
@@ -68,7 +68,7 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="max-w-2xl text-lg leading-8 text-slate-600">
-                  Digifind accompagne les PME, ONG et administrations africaines avec une règle simple : comprendre le terrain, choisir la bonne technologie au bon coût, déployer par étapes et rendre les équipes autonomes.
+                  Le terrain d’abord. La technologie ensuite.
                 </p>
               </div>
             </Reveal>
@@ -96,7 +96,7 @@ export default function Home() {
               <div className="mb-12 max-w-3xl">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#9fd8ff]">Diagnostic express</p>
                 <h2 className="mt-4 text-4xl font-black leading-[1.02] sm:text-5xl">Où en est votre organisation, <span className="serif-accent text-[#9fd8ff]">vraiment ?</span></h2>
-                <p className="mt-5 text-lg leading-8 text-white/65">Déplacez les curseurs. Le score vous donne un premier cap, puis Digifind confirme par un diagnostic terrain.</p>
+                <p className="mt-5 text-lg leading-8 text-white/65">Quatre curseurs. Un cap.</p>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -134,7 +134,7 @@ export default function Home() {
               <div className="lg:sticky lg:top-32">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#0B84D8]">Avant / après</p>
                 <h2 className="mt-4 text-4xl font-black leading-[1.02] text-[#0A2540] sm:text-5xl">La transformation se voit dans le quotidien.</h2>
-                <p className="mt-5 leading-8 text-slate-600">Faites glisser le curseur : Digifind ne vend pas un logiciel de plus, il installe une façon de travailler plus claire, plus rapide et mesurable.</p>
+                <p className="mt-5 leading-8 text-slate-600">Faites glisser. Voyez le changement.</p>
               </div>
             </Reveal>
             <Reveal delay={100}>

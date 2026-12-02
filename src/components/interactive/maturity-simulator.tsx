@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 
 const dimensions = [
-  { key: "documents", label: "Documents", hint: "Retrouver un dossier prend combien de temps ?" },
-  { key: "processus", label: "Processus", hint: "Les tâches sont-elles suivies ou refaites à la main ?" },
-  { key: "donnees", label: "Données", hint: "Les chiffres sont-ils visibles et fiables ?" },
-  { key: "equipes", label: "Équipes", hint: "Les équipes utilisent-elles les outils avec aisance ?" },
+  { key: "documents", label: "Documents", hint: "Dossiers retrouvables ?" },
+  { key: "processus", label: "Processus", hint: "Tâches suivies ?" },
+  { key: "donnees", label: "Données", hint: "Chiffres visibles ?" },
+  { key: "equipes", label: "Équipes", hint: "Équipes à l’aise ?" },
 ] as const;
 
 type DimensionKey = (typeof dimensions)[number]["key"];
@@ -18,10 +18,10 @@ export function MaturitySimulator() {
   const weakest = dimensions.reduce((min, dimension) => (values[dimension.key] < values[min.key] ? dimension : min), dimensions[0]);
   const recommendation =
     score <= 4
-      ? "Commencez par un diagnostic court et un premier gain rapide visible."
+      ? "Diagnostic court, gain rapide."
       : score <= 8
-        ? "Priorisez l’automatisation d’un processus et la visibilité des chiffres."
-        : "Structurez la gouvernance des données et l’IA utile aux métiers.";
+        ? "Automatiser un processus clé."
+        : "Données et IA, en cadre clair.";
   const whatsappText = encodeURIComponent(
     `Bonjour Digifind, je viens de faire le simulateur de maturité sur le site. Score : ${score}/12. Point faible : ${weakest.label}. Je souhaite un diagnostic.`,
   );
@@ -75,7 +75,7 @@ export function MaturitySimulator() {
         <a href={`https://wa.me/224610007561?text=${whatsappText}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#0B84D8] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#075E9E]">
           Envoyer mon résultat sur WhatsApp
         </a>
-        <p className="mt-3 text-center text-xs text-white/45">Estimation indicative, confirmée par le diagnostic Digifind.</p>
+        <p className="mt-3 text-center text-xs text-white/45">Confirmé par le diagnostic terrain.</p>
       </div>
     </div>
   );

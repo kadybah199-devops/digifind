@@ -13,7 +13,9 @@ const marqueeItems = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#061A30] text-white">
-      <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-80" />
+      <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-45" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#061A30] via-[#061A30]/82 to-[#061A30]/35" />
+      <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-60" />
       <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#0B84D8]/40 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#0B84D8]/15 blur-3xl" />
       <div aria-hidden="true" className="animate-digifind-orbit absolute right-[8%] top-24 hidden h-56 w-56 rounded-full border border-dashed border-white/15 lg:block" />
@@ -29,7 +31,7 @@ export function Hero() {
             <span className="serif-accent block text-[#9fd8ff]">Plus de pilotage.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-white/72">
-            Digifind aide les PME, ONG et administrations à passer du manuel au mesurable : documents retrouvables, processus automatisés, données visibles et équipes formées.
+            Documents, processus, données : votre organisation passe en pilotage.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full bg-[#0B84D8] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#0B84D8]/30 transition hover:-translate-y-1 hover:bg-[#075E9E]">
@@ -39,16 +41,9 @@ export function Hero() {
               Parler à Digifind
             </Link>
           </div>
-          <div className="mt-12 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-y border-white/15 py-5">
-            {[
-              ["DTF", "méthode"],
-              ["3", "étapes"],
-              ["100%", "terrain"],
-            ].map(([value, label]) => (
-              <div key={label} className="px-4 first:pl-0">
-                <p className="text-2xl font-black">{value}</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-white/50">{label}</p>
-              </div>
+          <div className="mt-10 flex flex-wrap gap-2">
+            {["Diagnostic", "Automatisation", "Formation"].map((item) => (
+              <span key={item} className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white/80 backdrop-blur">{item}</span>
             ))}
           </div>
         </div>
