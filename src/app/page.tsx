@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/hero";
 import { Reveal } from "@/components/interactive/reveal";
 import { MaturitySimulator } from "@/components/interactive/maturity-simulator";
 import { TransformationSlider } from "@/components/interactive/transformation-slider";
+import { ProblemPicker } from "@/components/interactive/problem-picker";
 
 const expertiseItems = [
   {
@@ -55,6 +56,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <ProblemPicker />
 
         <section className="relative overflow-hidden py-24">
           <div aria-hidden="true" className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#EAF4FB] blur-3xl" />
@@ -119,10 +121,13 @@ export default function Home() {
           </div>
           <div className="flex snap-x gap-5 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             {solutions.map((solution, index) => (
-              <article key={solution.title} className={`digifind-card-tilt min-h-[320px] w-[82vw] max-w-[360px] shrink-0 snap-start rounded-[2rem] bg-gradient-to-br ${solution.tone} p-7 text-white shadow-xl`}>
+              <article key={solution.title} className={`digifind-card-tilt flex min-h-[72svh] w-[86vw] max-w-[380px] shrink-0 snap-center flex-col rounded-[2rem] bg-gradient-to-br ${solution.tone} p-7 text-white shadow-xl sm:min-h-[420px]`}>
                 <span className="text-6xl font-black text-white/20">0{index + 1}</span>
-                <h3 className="mt-16 text-3xl font-black leading-tight">{solution.title}</h3>
-                <p className="mt-4 leading-7 text-white/72">{solution.text}</p>
+                <h3 className="mt-16 text-4xl font-black leading-tight">{solution.title}</h3>
+                <p className="mt-4 text-lg leading-8 text-white/75">{solution.text}</p>
+                <a href={`https://wa.me/224610007561?text=${encodeURIComponent(`Bonjour Digifind, je veux en savoir plus sur : ${solution.title}.`)}`} target="_blank" rel="noreferrer" className="mt-auto inline-flex w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0A2540] transition hover:-translate-y-1">
+                  En parler
+                </a>
               </article>
             ))}
           </div>
@@ -155,12 +160,13 @@ export default function Home() {
                 <h2 className="mt-4 text-4xl font-black leading-[1.02] sm:text-5xl">Quatre mouvements, un cap : <span className="serif-accent text-[#9fd8ff]">l’autonomie.</span></h2>
               </div>
             </Reveal>
-            <div className="space-y-4">
+            <div className="relative space-y-4">
+              <div aria-hidden="true" className="absolute bottom-8 left-6 top-8 w-px bg-gradient-to-b from-[#9fd8ff] via-[#0B84D8] to-white/10" />
               {methodology.map(([title, text], index) => (
-                <Reveal key={title} delay={index * 80}>
-                  <div className="digifind-glass-dark flex gap-5 rounded-[1.6rem] p-6 transition hover:-translate-y-1">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0B84D8] font-black">{index + 1}</span>
-                    <div>
+                <Reveal key={title} delay={index * 110}>
+                  <div className="relative flex gap-5">
+                    <span className="animate-digifind-pulse relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0B84D8] font-black shadow-[0_0_28px_rgba(11,132,216,0.55)]" style={{ animationDelay: `${index * 350}ms` }}>{index + 1}</span>
+                    <div className="digifind-glass-dark flex-1 rounded-[1.6rem] p-6 transition hover:-translate-y-1">
                       <h3 className="text-xl font-black">{title}</h3>
                       <p className="mt-2 leading-7 text-white/68">{text}</p>
                     </div>

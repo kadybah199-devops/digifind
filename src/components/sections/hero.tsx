@@ -19,6 +19,17 @@ export function Hero() {
       <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#0B84D8]/40 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#0B84D8]/15 blur-3xl" />
       <div aria-hidden="true" className="animate-digifind-orbit absolute right-[8%] top-24 hidden h-56 w-56 rounded-full border border-dashed border-white/15 lg:block" />
+      <div aria-hidden="true" className="absolute inset-0 hidden sm:block">
+        {[
+          "left-[12%] top-[30%]",
+          "left-[34%] top-[18%]",
+          "left-[58%] top-[38%]",
+          "left-[76%] top-[24%]",
+          "left-[86%] top-[58%]",
+        ].map((position, index) => (
+          <span key={position} className={`animate-digifind-pin absolute ${position} h-3 w-3 rounded-full bg-[#9fd8ff] shadow-[0_0_24px_rgba(159,216,255,0.95)]`} style={{ animationDelay: `${index * 420}ms` }} />
+        ))}
+      </div>
 
       <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:pb-24 lg:pt-24">
         <div className="animate-digifind-rise">

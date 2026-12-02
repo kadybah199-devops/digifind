@@ -157,12 +157,23 @@ input[type="range"].digifind-range {
   from { transform: scale(1.08) translateY(0); }
   to { transform: scale(1.18) translateY(-18px); }
 }
-.animate-digifind-kenburns { animation: digifind-kenburns 18s ease-in-out infinite alternate; }
+.animate-digifind-kenburns { animation: digifind-kenburns 30s ease-in-out infinite alternate; }
+@keyframes digifind-pin {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+.animate-digifind-pin { animation: digifind-pin 3.2s ease-in-out infinite; }
+@keyframes digifind-scan {
+  from { transform: translateY(-12%); opacity: 0; }
+  35% { opacity: 0.75; }
+  to { transform: translateY(112%); opacity: 0; }
+}
+.animate-digifind-scan { animation: digifind-scan 4.8s ease-in-out infinite; }
 .digifind-aerial-bg {
   background-image: url('/conakry-aerial.svg');
   background-size: cover;
   background-position: center;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-digifind-kenburns { animation: none; }
+  .animate-digifind-kenburns, .animate-digifind-pin, .animate-digifind-scan { animation: none; }
 }
