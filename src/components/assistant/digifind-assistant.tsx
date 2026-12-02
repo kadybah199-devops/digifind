@@ -49,7 +49,7 @@ export function DigifindAssistant() {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <section aria-label="Assistant Digifind" className="animate-digifind-rise w-[min(92vw,380px)] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center gap-3 bg-[#0A2540] px-5 py-4 text-white">
+          <div className="flex items-center gap-3 bg-[#07182E] px-5 py-4 text-white">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1">
               <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
             </span>
@@ -64,7 +64,7 @@ export function DigifindAssistant() {
 
           <div className="max-h-80 space-y-3 overflow-y-auto px-5 py-4">
             {messages.map((message, index) => (
-              <p key={index} className={message.from === "assistant" ? "rounded-2xl bg-[#EAF4FB] px-4 py-3 text-sm leading-6 text-[#0A2540]" : "ml-10 rounded-2xl bg-[#0A2540] px-4 py-3 text-sm leading-6 text-white"}>
+              <p key={index} className={message.from === "assistant" ? "rounded-2xl bg-[#EAF7FF] px-4 py-3 text-sm leading-6 text-[#07182E]" : "ml-10 rounded-2xl bg-[#07182E] px-4 py-3 text-sm leading-6 text-white"}>
                 {message.text}
               </p>
             ))}
@@ -72,7 +72,7 @@ export function DigifindAssistant() {
 
           <div className="flex flex-wrap gap-2 px-5 pb-3">
             {quickQuestions.map((question) => (
-              <button key={question} type="button" onClick={() => ask(question)} className="rounded-full border border-[#0B84D8]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-[#EAF4FB]">
+              <button key={question} type="button" onClick={() => ask(question)} className="rounded-full border border-[#00A6FB]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#07182E] transition hover:bg-[#EAF7FF]">
                 {question}
               </button>
             ))}
@@ -85,24 +85,24 @@ export function DigifindAssistant() {
               ask(input);
             }}
           >
-            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Votre question…" className="min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#0B84D8]" />
-            <button type="submit" className="rounded-full bg-[#0B84D8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#075E9E]">
+            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Votre question…" className="min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#00A6FB]" />
+            <button type="submit" className="rounded-full bg-[#00A6FB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0077B6]">
               Envoyer
             </button>
           </form>
 
           <div className="flex gap-2 px-5 pb-5">
-            <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="flex-1 rounded-full bg-[#0A2540] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#075E9E]">
+            <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="flex-1 rounded-full bg-[#07182E] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#0077B6]">
               WhatsApp
             </a>
-            <a href="/devis" className="flex-1 rounded-full border border-[#0A2540]/20 px-4 py-2.5 text-center text-sm font-semibold text-[#0A2540] hover:bg-[#EAF4FB]">
+            <a href="/devis" className="flex-1 rounded-full border border-[#07182E]/20 px-4 py-2.5 text-center text-sm font-semibold text-[#07182E] hover:bg-[#EAF7FF]">
               Devis
             </a>
           </div>
         </section>
       )}
 
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex items-center gap-3 rounded-full bg-[#0A2540] py-2 pl-2 pr-5 text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-[#075E9E]">
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex items-center gap-3 rounded-full bg-[#07182E] py-2 pl-2 pr-5 text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-[#0077B6]">
         <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white p-1">
           <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
         </span>

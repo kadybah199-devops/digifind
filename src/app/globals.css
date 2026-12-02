@@ -3,12 +3,12 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0A2540;
-  --primary: #061A30;
-  --primary-soft: #F7F3EA;
-  --secondary: #0B84D8;
-  --secondary-soft: #F7F3EA;
-  --muted: #F7F3EA;
+  --foreground: #07182E;
+  --primary: #07182E;
+  --primary-soft: #FFF6EE;
+  --secondary: #00A6FB;
+  --secondary-soft: #FFF6EE;
+  --muted: #FFF6EE;
   --text-soft: #52616F;
 }
 
@@ -48,7 +48,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #0B84D8;
+  outline: 3px solid #00A6FB;
   outline-offset: 3px;
 }
 
@@ -84,7 +84,7 @@ h1, h2 {
 .animate-digifind-marquee { animation: digifind-marquee 26s linear infinite; }
 .animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
 .text-digifind-gradient {
-  background: linear-gradient(92deg, #ffffff 0%, #9fd8ff 48%, #0B84D8 100%);
+  background: linear-gradient(92deg, #ffffff 0%, #8FE3FF 48%, #00A6FB 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -146,7 +146,7 @@ h1, h2 {
   backdrop-filter: blur(18px);
 }
 input[type="range"].digifind-range {
-  accent-color: #0B84D8;
+  accent-color: #00A6FB;
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -177,3 +177,31 @@ input[type="range"].digifind-range {
 @media (prefers-reduced-motion: reduce) {
   .animate-digifind-kenburns, .animate-digifind-pin, .animate-digifind-scan { animation: none; }
 }
+
+
+:root {
+  --digi-night: #07182E;
+  --digi-blue: #00A6FB;
+  --digi-coral: #FF6B4A;
+  --digi-cream: #FFF6EE;
+}
+body { background: var(--digi-cream); }
+.digifind-shell {
+  margin-inline: 0.75rem;
+  border-radius: 3rem;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(7, 24, 46, 0.10);
+}
+.digifind-pop-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,107,74,0.22), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgba(0,166,251,0.20), transparent 30rem),
+    linear-gradient(180deg, #FFF6EE 0%, #FFFFFF 100%);
+}
+.digifind-gradient-line {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--digi-night), var(--digi-blue), var(--digi-coral));
+}
+.digifind-coral-glow { box-shadow: 0 24px 70px rgba(255,107,74,0.28); }
+@media (min-width: 640px) { .digifind-shell { margin-inline: 1.5rem; } }

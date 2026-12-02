@@ -12,12 +12,12 @@ const marqueeItems = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#061A30] text-white">
+    <section className="relative overflow-hidden bg-[#07182E] text-white">
       <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-45" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#061A30] via-[#061A30]/82 to-[#061A30]/35" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#07182E] via-[#07182E]/82 to-[#07182E]/35" />
       <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-60" />
-      <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#0B84D8]/40 blur-3xl" />
-      <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#0B84D8]/15 blur-3xl" />
+      <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#FF6B4A]/35 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#00A6FB]/15 blur-3xl" />
       <div aria-hidden="true" className="animate-digifind-orbit absolute right-[8%] top-24 hidden h-56 w-56 rounded-full border border-dashed border-white/15 lg:block" />
       <div aria-hidden="true" className="absolute inset-0 hidden sm:block">
         {[
@@ -27,25 +27,25 @@ export function Hero() {
           "left-[76%] top-[24%]",
           "left-[86%] top-[58%]",
         ].map((position, index) => (
-          <span key={position} className={`animate-digifind-pin absolute ${position} h-3 w-3 rounded-full bg-[#9fd8ff] shadow-[0_0_24px_rgba(159,216,255,0.95)]`} style={{ animationDelay: `${index * 420}ms` }} />
+          <span key={position} className={`animate-digifind-pin absolute ${position} h-3 w-3 rounded-full bg-[#8FE3FF] shadow-[0_0_24px_rgba(159,216,255,0.95)]`} style={{ animationDelay: `${index * 420}ms` }} />
         ))}
       </div>
 
       <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:pb-24 lg:pt-24">
         <div className="animate-digifind-rise">
           <div className="flex items-center gap-4">
-            <span className="h-px w-12 bg-[#0B84D8]" />
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#9fd8ff]">Transformation numérique — Afrique</p>
+            <span className="h-px w-12 bg-[#00A6FB]" />
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Transformation numérique — Afrique</p>
           </div>
           <h1 className="mt-8 max-w-3xl text-[3.4rem] font-black leading-[0.94] sm:text-7xl lg:text-[5.6rem]">
             Moins de papier.
-            <span className="serif-accent block text-[#9fd8ff]">Plus de pilotage.</span>
+            <span className="serif-accent block text-[#8FE3FF]">Plus de pilotage.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-white/72">
             Documents, processus, données : votre organisation passe en pilotage.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full bg-[#0B84D8] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#0B84D8]/30 transition hover:-translate-y-1 hover:bg-[#075E9E]">
+            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full bg-[#00A6FB] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#00A6FB]/30 transition hover:-translate-y-1 hover:bg-[#0077B6]">
               Tester ma maturité
             </Link>
             <Link href="/devis" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/20">
@@ -62,16 +62,16 @@ export function Hero() {
         <div className="animate-digifind-rise relative [animation-delay:140ms]">
           <div className="relative rotate-[-2deg] overflow-hidden rounded-[2.2rem] border border-white/15 shadow-[0_40px_110px_rgba(0,0,0,0.45)]">
             <img src="/digifind-team.svg" alt="Professionnels africains travaillant ensemble sur des ordinateurs" className="aspect-[4/3] w-full object-cover" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#061A30]/80 via-transparent to-transparent" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#07182E]/80 via-transparent to-transparent" />
           </div>
 
-          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-white/15 bg-[#0A2540]/92 p-6 shadow-2xl backdrop-blur sm:mx-8">
+          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-white/15 bg-[#07182E]/92 p-6 shadow-2xl backdrop-blur sm:mx-8">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd8ff]">Pilotage Digifind</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8FE3FF]">Pilotage Digifind</p>
                 <h2 className="mt-2 text-xl font-black">Trouver. Comprendre. Réussir.</h2>
               </div>
-              <span className="rounded-full bg-[#0B84D8] px-3 py-1 text-xs font-bold">DTF</span>
+              <span className="rounded-full bg-[#00A6FB] px-3 py-1 text-xs font-bold">DTF</span>
             </div>
             <div className="mt-6 space-y-4">
               {[
@@ -85,7 +85,7 @@ export function Hero() {
                     <span>{width}</span>
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                    <div className="animate-digifind-bar h-full rounded-full bg-gradient-to-r from-[#0B84D8] to-[#9fd8ff]" style={{ width, animationDelay: `${index * 180}ms` }} />
+                    <div className="animate-digifind-bar h-full rounded-full bg-gradient-to-r from-[#00A6FB] to-[#8FE3FF]" style={{ width, animationDelay: `${index * 180}ms` }} />
                   </div>
                 </div>
               ))}
@@ -95,7 +95,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="relative border-t border-white/10 bg-white/[0.04] py-4">
+      <div aria-hidden="true" className="relative mx-3 mb-3 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] py-4 backdrop-blur sm:mx-6">
         <div className="animate-digifind-marquee flex w-max gap-10 whitespace-nowrap text-sm font-bold uppercase tracking-[0.24em] text-white/50">
           {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, index) => (
             <span key={`${item}-${index}`}>{item}</span>
