@@ -100,3 +100,55 @@ h1, h2 {
     animation: none;
   }
 }
+
+h1, h2 {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.035em;
+}
+.serif-accent {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes digifind-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-digifind-bar {
+  transform-origin: left;
+  animation: digifind-bar 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes digifind-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-digifind-orbit { animation: digifind-orbit 22s linear infinite; }
+.digifind-card-tilt {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+}
+.digifind-card-tilt:hover {
+  transform: translateY(-8px) rotate(-0.4deg);
+  box-shadow: 0 28px 70px rgba(10, 37, 64, 0.18);
+}
+.digifind-glass-dark {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+}
+input[type="range"].digifind-range {
+  accent-color: #0B84D8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-digifind-bar, .animate-digifind-orbit { animation: none; }
+}

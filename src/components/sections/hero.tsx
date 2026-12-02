@@ -1,90 +1,97 @@
 import Link from "next/link";
 
 const marqueeItems = [
-  "Diagnostic numérique",
-  "GED et archivage",
+  "Diagnostic",
+  "GED",
   "Automatisation",
   "Tableaux de bord",
-  "IA utile aux métiers",
-  "Formation des équipes",
+  "IA utile",
+  "Formation",
+  "Autonomie",
 ];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#0A2540] text-white">
-      <div aria-hidden="true" className="digifind-grid-bg absolute inset-0" />
-      <div aria-hidden="true" className="animate-digifind-drift absolute -right-40 -top-48 h-[32rem] w-[32rem] rounded-full bg-[#0B84D8]/35 blur-3xl" />
-      <div aria-hidden="true" className="animate-digifind-drift absolute -bottom-56 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#0B84D8]/20 blur-3xl" />
+    <section className="relative overflow-hidden bg-[#061A30] text-white">
+      <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-80" />
+      <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#0B84D8]/40 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#0B84D8]/15 blur-3xl" />
+      <div aria-hidden="true" className="animate-digifind-orbit absolute right-[8%] top-24 hidden h-56 w-56 rounded-full border border-dashed border-white/15 lg:block" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:pb-24 lg:pt-24">
         <div className="animate-digifind-rise">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#EAF4FB] backdrop-blur">
-            Transformation numérique des PME et administrations africaines
-          </p>
-          <h1 className="max-w-2xl text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            La bonne technologie <span className="text-digifind-gradient">au bon coût.</span>
+          <div className="flex items-center gap-4">
+            <span className="h-px w-12 bg-[#0B84D8]" />
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#9fd8ff]">Transformation numérique — Afrique</p>
+          </div>
+          <h1 className="mt-8 max-w-3xl text-[3.4rem] font-black leading-[0.94] sm:text-7xl lg:text-[5.6rem]">
+            Moins de papier.
+            <span className="serif-accent block text-[#9fd8ff]">Plus de pilotage.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-white/75">
-            Digifind transforme les organisations sans les écraser sous les outils : diagnostic clair, processus simplifiés, automatisations utiles, IA concrète et équipes formées pour rester autonomes.
+          <p className="mt-8 max-w-xl text-lg leading-8 text-white/72">
+            Digifind aide les PME, ONG et administrations à passer du manuel au mesurable : documents retrouvables, processus automatisés, données visibles et équipes formées.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/devis" className="inline-flex items-center justify-center rounded-full bg-[#0B84D8] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0B84D8]/30 transition hover:-translate-y-0.5 hover:bg-[#075E9E]">
-              Parler de votre projet <span aria-hidden="true" className="ml-2">↗</span>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full bg-[#0B84D8] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#0B84D8]/30 transition hover:-translate-y-1 hover:bg-[#075E9E]">
+              Tester ma maturité
             </Link>
-            <Link href="/solutions" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20">
-              Voir les solutions
+            <Link href="/devis" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/20">
+              Parler à Digifind
             </Link>
           </div>
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/70">
-            <span>Diagnostic pragmatique</span>
-            <span>Déploiement progressif</span>
-            <span>Gains mesurés</span>
+          <div className="mt-12 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-y border-white/15 py-5">
+            {[
+              ["DTF", "méthode"],
+              ["3", "étapes"],
+              ["100%", "terrain"],
+            ].map(([value, label]) => (
+              <div key={label} className="px-4 first:pl-0">
+                <p className="text-2xl font-black">{value}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-white/50">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="animate-digifind-rise relative mx-auto w-full max-w-xl [animation-delay:120ms]">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.35)]">
-            <img src="/digifind-team.svg" alt="Professionnels africains travaillant ensemble sur des ordinateurs" className="h-full w-full object-cover" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/85 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2">
-              {["Processus", "Documents", "Données", "IA"].map((chip) => (
-                <span key={chip} className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-                  {chip}
-                </span>
-              ))}
-            </div>
+        <div className="animate-digifind-rise relative [animation-delay:140ms]">
+          <div className="relative rotate-[-2deg] overflow-hidden rounded-[2.2rem] border border-white/15 shadow-[0_40px_110px_rgba(0,0,0,0.45)]">
+            <img src="/digifind-team.svg" alt="Professionnels africains travaillant ensemble sur des ordinateurs" className="aspect-[4/3] w-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#061A30]/80 via-transparent to-transparent" />
           </div>
 
-          <div className="animate-digifind-float relative z-10 mx-4 -mt-10 rounded-[1.75rem] border border-white/15 bg-[#0A2540]/90 p-6 shadow-2xl backdrop-blur sm:mx-8 sm:p-7">
-            <div className="flex items-start justify-between gap-4">
+          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-white/15 bg-[#0A2540]/92 p-6 shadow-2xl backdrop-blur sm:mx-8">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9fd8ff]">Méthodologie DTF</p>
-                <h2 className="mt-2 text-2xl font-bold">Trouver. Comprendre. Réussir.</h2>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd8ff]">Pilotage Digifind</p>
+                <h2 className="mt-2 text-xl font-black">Trouver. Comprendre. Réussir.</h2>
               </div>
-              <span className="rounded-full border border-white/20 px-3 py-1 text-xs text-[#EAF4FB]">Digifind</span>
+              <span className="rounded-full bg-[#0B84D8] px-3 py-1 text-xs font-bold">DTF</span>
             </div>
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 space-y-4">
               {[
-                ["01", "Découvrir et diagnostiquer", "Mesurer la maturité numérique et les processus réels."],
-                ["02", "Prioriser les gains rapides", "Choisir la bonne technologie selon le budget et les compétences."],
-                ["03", "Déployer, former, mesurer", "Avancer par étapes et vérifier les gains obtenus."],
-              ].map(([number, title, description], index) => (
-                <div key={number} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition hover:bg-white/[0.1]">
-                  <span className={"flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold " + (index === 1 ? "bg-[#0B84D8] text-white" : "bg-white/10 text-[#EAF4FB]")}>{number}</span>
-                  <div>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-white/65">{description}</p>
+                ["Documents retrouvables", "86%"],
+                ["Processus suivis", "72%"],
+                ["Décisions mesurées", "64%"],
+              ].map(([label, width], index) => (
+                <div key={label}>
+                  <div className="flex justify-between text-xs font-semibold text-white/70">
+                    <span>{label}</span>
+                    <span>{width}</span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div className="animate-digifind-bar h-full rounded-full bg-gradient-to-r from-[#0B84D8] to-[#9fd8ff]" style={{ width, animationDelay: `${index * 180}ms` }} />
                   </div>
                 </div>
               ))}
             </div>
+            <p className="mt-5 text-xs leading-5 text-white/45">Illustration du pilotage recherché : visibilité, suivi et gains vérifiés.</p>
           </div>
         </div>
       </div>
 
       <div aria-hidden="true" className="relative border-t border-white/10 bg-white/[0.04] py-4">
-        <div className="animate-digifind-marquee flex w-max gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.18em] text-white/55">
-          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+        <div className="animate-digifind-marquee flex w-max gap-10 whitespace-nowrap text-sm font-bold uppercase tracking-[0.24em] text-white/50">
+          {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, index) => (
             <span key={`${item}-${index}`}>{item}</span>
           ))}
         </div>
