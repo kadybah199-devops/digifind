@@ -223,16 +223,23 @@ export default function Home() {
             <Reveal>
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Références</p>
-                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Nous avons travaillé avec</h2>
+                  <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Preuves par secteur</p>
+                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Des résultats à mesurer</h2>
                 </div>
-                <p className="max-w-md leading-7 text-slate-600">Les noms vérifiés seront affichés ici, sans références inventées.</p>
+                <p className="max-w-md leading-7 text-slate-600">Les noms clients sont publiés avec leur accord. En attendant, voici les gains que Digifind sait suivre sans inventer de références.</p>
               </div>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {["Référence vérifiée", "Référence vérifiée", "Référence vérifiée"].map((label, index) => (
-                <Reveal key={`${label}-${index}`} delay={index * 80}>
-                  <div className="flex min-h-28 items-center justify-center rounded-[1.6rem] border border-dashed border-[#00A6FB]/35 bg-white/80 px-6 text-center text-sm font-bold uppercase tracking-[0.18em] text-[#07182E]/55">{label}</div>
+              {[
+                { title: "PME & services", text: "Relances suivies, paiements retrouvables, reçus clairs." },
+                { title: "ONG & organisations", text: "Documents classés, validations tracées, rapports plus simples." },
+                { title: "Administrations", text: "Processus suivis, décisions mesurées, dossiers retrouvables." },
+              ].map((item, index) => (
+                <Reveal key={item.title} delay={index * 80}>
+                  <div className="min-h-36 rounded-[1.6rem] border border-[#00A6FB]/25 bg-white/85 p-6 shadow-sm">
+                    <p className="text-sm font-black uppercase tracking-[0.16em] text-[#07182E]">{item.title}</p>
+                    <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                  </div>
                 </Reveal>
               ))}
             </div>
