@@ -36,7 +36,7 @@ const expertiseItems = [
 
 const solutions = [
   { title: "Sortir des cahiers", text: "Listes clients, paiements et documents de base enfin rangés.", tone: "from-[#07182E] to-[#00A6FB]" },
-  { title: "Relances qui avancent", text: "Messages prêts, réponses suivies, reçus retrouvables.", tone: "from-[#00A6FB] to-[#0077B6]" },
+  { title: "Réponses qui avancent", text: "Messages clients préparés, relances suivies, reçus retrouvables.", tone: "from-[#00A6FB] to-[#0077B6]" },
   { title: "Dossiers sans chasse", text: "Pièces classées et validations visibles par les bonnes personnes.", tone: "from-[#07182E] to-[#07182E]" },
   { title: "Chiffres du jour", text: "Encaissements, retards et dossiers en attente, sans attendre la fin du mois.", tone: "from-[#0077B6] to-[#00A6FB]" },
   { title: "IA sans gadget", text: "Résumés, réponses et contrôles utiles, encadrés par vos règles.", tone: "from-[#07182E] to-[#07182E]" },
@@ -65,15 +65,15 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Automatisation concrète</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Le client paie en retard. <span className="serif-accent text-[#00A6FB]">Le suivi ne dort pas.</span></h2>
-                <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Exemple concret : un client devait payer vendredi. Lundi, Digifind aide à voir le retard, préparer la relance et garder le reçu retrouvable après paiement.</p>
-                <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20relances%20de%20paiement." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#FF6B4A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#00A6FB]">Automatiser mes relances</a>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Trois automatisations. <span className="serif-accent text-[#00A6FB]">Trois gains concrets.</span></h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Le suivi des paiements pour récupérer l'argent plus vite, le classement des documents pour ne plus chercher pendant des heures, et les réponses clients préparées pour ne plus faire attendre. Digifind choisit avec vous l'automatisation qui fait gagner le plus de temps et d'argent.</p>
+                <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20t%C3%A2ches%20r%C3%A9p%C3%A9titives." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#FF6B4A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#00A6FB]">Automatiser mes tâches répétitives</a>
               </div>
             </Reveal>
             <Reveal delay={100}>
               <div className="rounded-[2rem] bg-[#07182E] p-6 text-white shadow-2xl sm:p-8">
                 <div className="grid gap-3 sm:grid-cols-3">
-                  {["Paiement en retard", "Message prêt", "Suivi clair"].map((step, index) => (
+                  {["Paiement suivi", "Document retrouvé", "Client répondu"].map((step, index) => (
                     <div key={step} className="rounded-2xl border border-white/12 bg-white/8 p-5">
                       <span className="text-2xl font-black text-[#8FE3FF]">0{index + 1}</span>
                       <p className="mt-3 font-black leading-tight">{step}</p>
@@ -83,8 +83,8 @@ export default function Home() {
                 <div className="mt-6 grid gap-3 sm:grid-cols-3">
                   {[
                     ["Temps de relance", "à mesurer"],
-                    ["Réponses suivies", "à mesurer"],
-                    ["Paiements récupérés", "à mesurer"],
+                    ["Temps de recherche", "à mesurer"],
+                    ["Délai de réponse", "à mesurer"],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-2xl bg-[#FFF6EE] p-5 text-[#07182E]">
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#00A6FB]">{label}</p>
@@ -108,9 +108,9 @@ export default function Home() {
             </Reveal>
             <div className="mt-10 grid gap-4 lg:grid-cols-3">
               {[
-                { title: "Vendeur WhatsApp", before: "Commandes et dettes mélangées dans les messages.", after: "Chaque reste à payer devient visible, avec relance prête.", measure: "Dettes suivies" },
-                { title: "École privée", before: "Frais scolaires suivis au cahier, parents relancés au hasard.", after: "Élèves en retard visibles, reçus retrouvables, relances propres.", measure: "Frais récupérés" },
-                { title: "PME de services", before: "Factures envoyées, puis oubliées jusqu’au prochain appel.", after: "Échéances suivies, réponses notées, paiements partiels clairs.", measure: "Temps de relance" },
+                { title: "Vendeur WhatsApp", before: "Commandes et dettes mélangées dans les messages.", after: "Commandes triées, réponses préparées, chaque reste à payer visible.", measure: "Temps de réponse" },
+                { title: "École privée", before: "Dossiers élèves et frais scolaires suivis au cahier.", after: "Dossiers classés, reçus retrouvables, parents relancés proprement.", measure: "Documents retrouvés" },
+                { title: "PME de services", before: "Devis envoyés, validations orales, factures oubliées.", after: "Devis suivis, validations tracées, échéances visibles.", measure: "Validations suivies" },
               ].map((item, index) => (
                 <Reveal key={item.title} delay={index * 80}>
                   <article className="flex h-full flex-col rounded-[1.8rem] border border-slate-200 bg-[#FFF6EE] p-6 shadow-sm">

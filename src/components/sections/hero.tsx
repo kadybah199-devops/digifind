@@ -37,7 +37,7 @@ export function Hero() {
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">PME, ONG et administrations — Guinée</p>
           </div>
           <h1 className="mt-8 max-w-3xl text-[2.55rem] font-black leading-[1.0] sm:text-6xl lg:text-[4.4rem]">
-            Relances, reçus, dossiers.
+            Paiements, documents, réponses clients.
             <span className="serif-accent block text-[#8FE3FF]">Tout devient retrouvable.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-white/72">
@@ -52,7 +52,7 @@ export function Hero() {
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
-            {["Paiements suivis", "Documents retrouvables", "Relances WhatsApp"].map((item) => (
+            {["Paiements suivis", "Documents retrouvables", "Réponses préparées"].map((item) => (
               <span key={item} className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white/80 backdrop-blur">{item}</span>
             ))}
           </div>
