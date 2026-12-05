@@ -10,44 +10,44 @@ import { ProblemPicker } from "@/components/interactive/problem-picker";
 const expertiseItems = [
   {
     number: "01",
-    title: "Diagnostic et cartographie",
-    description: "Voir clair avant d’investir.",
-    tag: "Comprendre",
+    title: "Diagnostic terrain",
+    description: "On regarde vos cahiers, fichiers et messages avant de proposer un outil.",
+    tag: "Terrain",
   },
   {
     number: "02",
-    title: "Documents et processus",
-    description: "Retrouver, valider et suivre sans friction.",
-    tag: "Fluidifier",
+    title: "Paiements et relances",
+    description: "Qui doit payer, combien, depuis quand : suivi clair et messages prêts.",
+    tag: "Argent suivi",
   },
   {
     number: "03",
-    title: "Automatisation et tableaux de bord",
-    description: "Automatiser. Mesurer. Décider.",
-    tag: "Piloter",
+    title: "Documents et validations",
+    description: "Dossiers classés, pièces retrouvables, validations tracées sans courir après les signatures.",
+    tag: "Dossiers",
   },
   {
     number: "04",
-    title: "IA utile et formation",
-    description: "IA concrète, équipes autonomes.",
-    tag: "Autonomiser",
+    title: "Tableaux de bord et formation",
+    description: "Vos chiffres utiles en un coup d’œil, puis vos équipes formées pour tenir le rythme.",
+    tag: "Autonomie",
   },
 ];
 
 const solutions = [
-  { title: "Démarrage numérique", text: "Le premier niveau pour sortir du papier et structurer l’essentiel.", tone: "from-[#07182E] to-[#00A6FB]" },
-  { title: "Automatisation PME", text: "Relances, validations et suivis sans doubles saisies.", tone: "from-[#00A6FB] to-[#0077B6]" },
-  { title: "Documents et processus", text: "Des flux clairs, des validations suivies, moins d’attente.", tone: "from-[#07182E] to-[#07182E]" },
-  { title: "Tableaux de bord", text: "Les chiffres utiles, visibles au bon moment.", tone: "from-[#0077B6] to-[#00A6FB]" },
-  { title: "IA utile aux métiers", text: "Des cas concrets, encadrés et mesurables.", tone: "from-[#07182E] to-[#07182E]" },
-  { title: "Formation des équipes", text: "L’adoption réelle, jusqu’à l’autonomie.", tone: "from-[#FF6B4A] to-[#00A6FB]" },
+  { title: "Sortir des cahiers", text: "Listes clients, paiements et documents de base enfin rangés.", tone: "from-[#07182E] to-[#00A6FB]" },
+  { title: "Relances qui avancent", text: "Messages prêts, réponses suivies, reçus retrouvables.", tone: "from-[#00A6FB] to-[#0077B6]" },
+  { title: "Dossiers sans chasse", text: "Pièces classées et validations visibles par les bonnes personnes.", tone: "from-[#07182E] to-[#07182E]" },
+  { title: "Chiffres du jour", text: "Encaissements, retards et dossiers en attente, sans attendre la fin du mois.", tone: "from-[#0077B6] to-[#00A6FB]" },
+  { title: "IA sans gadget", text: "Résumés, réponses et contrôles utiles, encadrés par vos règles.", tone: "from-[#07182E] to-[#07182E]" },
+  { title: "Équipes autonomes", text: "Formation pratique sur vos vrais cas, jusqu’à l’usage quotidien.", tone: "from-[#FF6B4A] to-[#00A6FB]" },
 ];
 
 const methodology = [
-  ["Découverte", "Voir le terrain."],
-  ["Diagnostic", "Mesurer les frictions."],
-  ["Priorisation", "Choisir les gains rapides."],
-  ["Déploiement", "Déployer. Former. Mesurer."],
+  ["Découverte", "Écouter les blocages réels."],
+  ["Diagnostic", "Mesurer retards, pertes et attentes."],
+  ["Priorisation", "Choisir le premier gain visible."],
+  ["Déploiement", "Mettre en place, former, comparer."],
 ];
 
 export default function Home() {
@@ -65,8 +65,8 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Automatisation concrète</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Moins de relances manuelles. <span className="serif-accent text-[#00A6FB]">Plus d’argent suivi.</span></h2>
-                <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Exemple simple : quand un paiement est en retard, le message part prêt, la réponse est suivie, le reçu reste retrouvable.</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Le client paie en retard. <span className="serif-accent text-[#00A6FB]">Le suivi ne dort pas.</span></h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Exemple concret : un client devait payer vendredi. Lundi, Digifind aide à voir le retard, préparer la relance et garder le reçu retrouvable après paiement.</p>
                 <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20relances%20de%20paiement." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#FF6B4A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#00A6FB]">Automatiser mes relances</a>
               </div>
             </Reveal>
@@ -98,6 +98,33 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="digifind-shell my-6 overflow-hidden bg-white py-20 text-[#07182E]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Cas concrets en Guinée</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Trois blocages que Digifind sait traiter.</h2>
+              </div>
+            </Reveal>
+            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+              {[
+                { title: "Vendeur WhatsApp", before: "Commandes et dettes mélangées dans les messages.", after: "Chaque reste à payer devient visible, avec relance prête.", measure: "Dettes suivies" },
+                { title: "École privée", before: "Frais scolaires suivis au cahier, parents relancés au hasard.", after: "Élèves en retard visibles, reçus retrouvables, relances propres.", measure: "Frais récupérés" },
+                { title: "PME de services", before: "Factures envoyées, puis oubliées jusqu’au prochain appel.", after: "Échéances suivies, réponses notées, paiements partiels clairs.", measure: "Temps de relance" },
+              ].map((item, index) => (
+                <Reveal key={item.title} delay={index * 80}>
+                  <article className="flex h-full flex-col rounded-[1.8rem] border border-slate-200 bg-[#FFF6EE] p-6 shadow-sm">
+                    <p className="text-sm font-black uppercase tracking-[0.16em] text-[#00A6FB]">{item.title}</p>
+                    <p className="mt-5 text-sm leading-6 text-slate-600"><strong className="text-[#07182E]">Avant :</strong> {item.before}</p>
+                    <p className="mt-3 text-sm leading-6 text-slate-600"><strong className="text-[#07182E]">Avec Digifind :</strong> {item.after}</p>
+                    <span className="mt-auto w-fit rounded-full bg-[#07182E] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white">{item.measure} : à mesurer</span>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="digifind-shell digifind-future-bg relative my-6 overflow-hidden py-20 text-[#07182E]">
           <div aria-hidden="true" className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#00A6FB]/15 blur-3xl" />
           <div aria-hidden="true" className="absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-[#FF6B4A]/15 blur-3xl" />
@@ -107,11 +134,11 @@ export default function Home() {
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Qui sommes-nous ?</p>
                   <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">
-                    Un cabinet qui transforme <span className="serif-accent text-[#00A6FB]">sans compliquer.</span>
+                    Un cabinet guinéen qui part <span className="serif-accent text-[#00A6FB]">de vos blocages réels.</span>
                   </h2>
                 </div>
                 <p className="max-w-2xl text-base leading-7 text-slate-600">
-                  Le terrain d’abord. La technologie ensuite.
+                  Pas de logiciel imposé : on commence par le paiement qui traîne, le dossier introuvable ou la validation bloquée.
                 </p>
               </div>
             </Reveal>
@@ -138,8 +165,8 @@ export default function Home() {
             <Reveal>
               <div className="mb-12 max-w-3xl">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Diagnostic express</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Où en est votre organisation, <span className="serif-accent text-[#8FE3FF]">vraiment ?</span></h2>
-                <p className="mt-5 text-base leading-7 text-white/65">Quatre curseurs. Un cap.</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Votre organisation perd du temps <span className="serif-accent text-[#8FE3FF]">où ?</span></h2>
+                <p className="mt-5 text-base leading-7 text-white/65">Quatre curseurs pour repérer le premier gain.</p>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -154,7 +181,7 @@ export default function Home() {
               <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Solutions</p>
-                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Des niveaux, pas des usines à gaz.</h2>
+                  <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Des résultats concrets, pas des promesses.</h2>
                 </div>
                 <Link href="/solutions" className="text-sm font-bold text-[#00A6FB] hover:text-[#0077B6]">Voir toutes les solutions →</Link>
               </div>
@@ -179,8 +206,8 @@ export default function Home() {
             <Reveal>
               <div className="lg:sticky lg:top-32">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Avant / après</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">La transformation se voit dans le quotidien.</h2>
-                <p className="mt-5 leading-8 text-slate-600">Faites glisser. Voyez le changement.</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Le changement se voit dans la journée de travail.</h2>
+                <p className="mt-5 leading-8 text-slate-600">Faites glisser : cahier et attente d’un côté, suivi clair de l’autre.</p>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -198,7 +225,7 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Méthodologie DTF</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Quatre mouvements, un cap : <span className="serif-accent text-[#8FE3FF]">l’autonomie.</span></h2>
+                <h2 className="mt-4 text-3xl font-black leading-[1.08] sm:text-4xl">Quatre mouvements, un cap : <span className="serif-accent text-[#8FE3FF]">des équipes autonomes.</span></h2>
               </div>
             </Reveal>
             <div className="relative space-y-4">
@@ -226,7 +253,7 @@ export default function Home() {
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Preuves par secteur</p>
                   <h2 className="mt-4 text-3xl font-black text-[#07182E] sm:text-4xl">Des résultats à mesurer</h2>
                 </div>
-                <p className="max-w-md leading-7 text-slate-600">Les noms clients sont publiés avec leur accord. En attendant, voici les gains que Digifind sait suivre sans inventer de références.</p>
+                <p className="max-w-md leading-7 text-slate-600">Les noms clients sont publiés avec leur accord. Voici les gains suivis par secteur, sans références inventées.</p>
               </div>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">

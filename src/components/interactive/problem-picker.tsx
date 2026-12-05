@@ -6,29 +6,29 @@ const problems = [
   {
     id: "paiements",
     label: "Paiements en retard",
-    title: "Suivre. Relancer. Encaisser.",
-    text: "Un suivi clair des paiements, des relances propres et des reçus retrouvables.",
+    title: "Savoir qui doit encore payer.",
+    text: "Liste claire des retards, messages de relance prêts et reçus retrouvables quand le client paie.",
     message: "Bonjour Digifind, je veux améliorer le suivi de mes paiements et relances.",
   },
   {
     id: "papier",
     label: "Trop de papier",
-    title: "Retrouver chaque document.",
-    text: "Classement numérique simple, accès rapide et moins de dossiers perdus.",
+    title: "Retrouver le dossier en quelques secondes.",
+    text: "Classement simple par client, élève, projet ou service, avec accès contrôlé pour les bonnes personnes.",
     message: "Bonjour Digifind, je veux réduire le papier et mieux retrouver nos documents.",
   },
   {
     id: "whatsapp",
     label: "Ventes WhatsApp",
-    title: "Des commandes suivies.",
-    text: "Clients, commandes et dettes au même endroit, sans cahier illisible.",
+    title: "Commandes et dettes sans cahier illisible.",
+    text: "Chaque commande, avance et reste à payer reste visible, même quand les messages WhatsApp s’accumulent.",
     message: "Bonjour Digifind, je veux mieux suivre mes ventes et commandes WhatsApp.",
   },
   {
     id: "equipe",
     label: "Équipe à former",
-    title: "Des outils adoptés.",
-    text: "Formation courte, gestes simples et autonomie réelle dans l’équipe.",
+    title: "Former sur vos vrais dossiers.",
+    text: "Sessions courtes sur vos cas réels : relances, documents, tableaux de suivi et IA utile, sans théorie inutile.",
     message: "Bonjour Digifind, je veux former mon équipe aux outils digitaux et à l’IA utile.",
   },
 ];
@@ -42,8 +42,8 @@ export function ProblemPicker() {
       <div aria-hidden="true" className="digifind-gradient-line absolute left-6 right-6 top-6 opacity-80" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Choisis ton problème</p>
-          <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Un appui. <span className="serif-accent text-[#00A6FB]">Une direction.</span></h2>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Blocages fréquents à Conakry</p>
+          <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Qu’est-ce qui bloque <span className="serif-accent text-[#00A6FB]">chez vous ?</span></h2>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">

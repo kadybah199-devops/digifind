@@ -1,13 +1,12 @@
 import Link from "next/link";
 
 const marqueeItems = [
-  "Diagnostic",
-  "Documents",
-  "Automatisation",
-  "Tableaux de bord",
-  "IA utile",
-  "Formation",
-  "Autonomie",
+  "Relances clients",
+  "Reçus clairs",
+  "Dossiers retrouvables",
+  "Validations suivies",
+  "WhatsApp pro",
+  "Formation terrain",
 ];
 
 export function Hero() {
@@ -35,25 +34,25 @@ export function Hero() {
         <div className="animate-digifind-rise">
           <div className="flex items-center gap-4">
             <span className="h-px w-12 bg-[#00A6FB]" />
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">Transformation numérique — Afrique</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8FE3FF]">PME, ONG et administrations — Guinée</p>
           </div>
           <h1 className="mt-8 max-w-3xl text-[2.55rem] font-black leading-[1.0] sm:text-6xl lg:text-[4.4rem]">
-            Moins de papier.
-            <span className="serif-accent block text-[#8FE3FF]">Plus de pilotage.</span>
+            Relances, reçus, dossiers.
+            <span className="serif-accent block text-[#8FE3FF]">Tout devient retrouvable.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-white/72">
-            Documents, processus, données : votre organisation passe en pilotage.
+            Digifind aide les organisations guinéennes à sortir des cahiers, messages perdus et validations qui traînent : paiements suivis, documents classés et chiffres visibles.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full bg-[#00A6FB] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#00A6FB]/30 transition hover:-translate-y-1 hover:bg-[#0077B6]">
-              Tester ma maturité
+            <Link href="/devis" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#FF6B4A] to-[#00A6FB] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#FF6B4A]/25 transition hover:-translate-y-1">
+              Demander un devis
             </Link>
-            <Link href="/devis" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/20">
-              Parler à Digifind
+            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/20">
+              Tester ma maturité
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
-            {["Diagnostic", "Automatisation", "Formation"].map((item) => (
+            {["Paiements suivis", "Documents retrouvables", "Relances WhatsApp"].map((item) => (
               <span key={item} className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white/80 backdrop-blur">{item}</span>
             ))}
           </div>
@@ -75,14 +74,14 @@ export function Hero() {
             </div>
             <div className="mt-6 space-y-4">
               {[
-                ["Documents retrouvables", "86%"],
-                ["Processus suivis", "72%"],
-                ["Décisions mesurées", "64%"],
-              ].map(([label, width], index) => (
+                ["Clients en retard visibles", "À suivre", "86%"],
+                ["Reçus retrouvables", "Prêt", "72%"],
+                ["Validations suivies", "Mesuré", "64%"],
+              ].map(([label, status, width], index) => (
                 <div key={label}>
                   <div className="flex justify-between text-xs font-semibold text-white/70">
                     <span>{label}</span>
-                    <span>{width}</span>
+                    <span>{status}</span>
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
                     <div className="animate-digifind-bar h-full rounded-full bg-gradient-to-r from-[#00A6FB] to-[#8FE3FF]" style={{ width, animationDelay: `${index * 180}ms` }} />
@@ -90,7 +89,7 @@ export function Hero() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-xs leading-5 text-white/45">Illustration du pilotage recherché : visibilité, suivi et gains vérifiés.</p>
+            <p className="mt-5 text-xs leading-5 text-white/45">Le pilotage recherché : voir les retards, retrouver les preuves et décider sans attendre la fin du mois.</p>
           </div>
         </div>
       </div>
