@@ -4,28 +4,28 @@ import { PageHero } from "@/components/sections/page-hero";
 
 const expertiseItems = [
   {
-    title: "Conseil et diagnostic de transformation numérique",
-    description: "Analyse du niveau de maturité numérique, évaluation des processus, identification des priorités et plan d’action chiffré.",
+    title: "Diagnostic terrain",
+    description: "On regarde vos cahiers, fichiers et messages pour repérer le premier gain : retard, perte de temps ou dossier introuvable.",
   },
   {
-    title: "Audit et optimisation des processus métiers",
-    description: "Cartographie des flux, identification des goulots d’étranglement et mise en place d’une meilleure organisation de travail.",
+    title: "Paiements et relances",
+    description: "Qui doit payer, combien, depuis quand : suivi clair, messages prêts et reçus retrouvables après paiement.",
   },
   {
-    title: "Gestion électronique des documents (GED)",
-    description: "Mise en place d’un système d’archivage et de circulation des documents pour plus de sécurité et de rapidité.",
+    title: "Documents retrouvables",
+    description: "Classement simple par client, élève, projet ou service, avec accès contrôlé pour les bonnes personnes.",
   },
   {
-    title: "Dématérialisation et archivage numérique",
-    description: "Transformation des documents papiers vers un environnement numérique plus fiable, accessible et traçable.",
+    title: "Validations sans attente",
+    description: "Demandes, signatures et validations suivies sans courir après les dossiers ni multiplier les appels.",
   },
   {
-    title: "Automatisation des processus",
-    description: "Mise en place de workflows, d’automatisations et d’outils pour réduire les tâches répétitives et améliorer le service.",
+    title: "Tableaux de bord du jour",
+    description: "Encaissements, retards et dossiers en attente visibles sans attendre la fin du mois.",
   },
   {
-    title: "IA, données et performance",
-    description: "Utilisation de la donnée et de l’IA pour mieux piloter les activités, améliorer le reporting et la prise de décision.",
+    title: "IA utile et formation",
+    description: "Résumés, réponses et contrôles utiles, encadrés par vos règles, puis formation pratique de vos équipes.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function ExpertisesPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Expertises" title="Des expertises pensées" accent="pour le terrain africain." text="Digifind intervient là où le numérique change le quotidien : processus, documents, données, automatisation et formation, avec des gains mesurés." />
+        <PageHero eyebrow="Expertises" title="Des expertises pour" accent="vos blocages réels." text="Paiements en retard, dossiers perdus, validations lentes : Digifind intervient là où le numérique fait gagner du temps ou de l’argent, avec des gains à mesurer." />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {expertiseItems.map((item) => (

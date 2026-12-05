@@ -8,7 +8,7 @@ export default function QuotePage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Demande de devis" title="Décrivez votre besoin," accent="recevez un cap clair." text="Nous vous aiderons à définir la meilleure solution, les impacts attendus et la manière la plus efficace de transformer votre organisation." />
+        <PageHero eyebrow="Demande de devis" title="Décrivez le blocage," accent="on propose le premier pas." text="Dites ce qui vous fait perdre du temps ou de l’argent. Nous revenons avec une première étape simple, mesurable et adaptée à votre budget." />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 <FormStatus kind="quote" className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
           <div className="grid gap-5 md:grid-cols-2">

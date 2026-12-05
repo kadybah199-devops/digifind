@@ -8,7 +8,7 @@ export default function ContactPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Contact" title="Discutons" accent="de votre projet." text="Nous sommes à l’écoute de vos besoins pour vous proposer des solutions concrètes, adaptées et durables." />
+        <PageHero eyebrow="Contact" title="Parlez-nous" accent="du blocage réel." text="Paiement en retard, dossier introuvable, validation qui traîne : dites-nous ce qui bloque, nous répondons sur WhatsApp." />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>

@@ -8,7 +8,7 @@ export default function AppointmentPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Rendez-vous" title="Planifiez un échange" accent="avec Digifind." text="Réservez un moment pour présenter votre besoin et obtenir des recommandations adaptées à votre contexte." />
+        <PageHero eyebrow="Rendez-vous" title="Planifiez un échange" accent="sur votre blocage." text="Choisissez un moment pour montrer vos cahiers, messages ou dossiers actuels et repartir avec un premier cap clair." />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 <FormStatus kind="appointment" className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
           <div className="grid gap-5 md:grid-cols-2">

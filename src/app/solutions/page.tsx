@@ -4,28 +4,28 @@ import { PageHero } from "@/components/sections/page-hero";
 
 const categories = [
   {
-    title: "Démarrage numérique",
-    description: "Pour les petites structures encore au papier et sur WhatsApp : messagerie professionnelle, documents partagés, sauvegarde et formation de base.",
+    title: "Sortir des cahiers",
+    description: "Pour les structures encore au papier et sur WhatsApp : listes clients, paiements et documents de base enfin rangés.",
   },
   {
-    title: "Automatisation PME",
-    description: "Diagnostic, cartographie d’un processus clé, documents organisés, automatisations utiles et tableau de bord simple.",
+    title: "Relances qui avancent",
+    description: "Retards visibles, messages de relance prêts, réponses suivies et reçus retrouvables.",
   },
   {
-    title: "Transformation complète",
-    description: "Pour les organisations structurées : feuille de route, GED avancée, workflows, IA interne et formation par vagues.",
+    title: "Dossiers sans chasse",
+    description: "Pièces classées, validations tracées et dossiers retrouvables par les bonnes personnes.",
   },
   {
-    title: "Diagnostic numérique",
-    description: "Un point de départ clair : maturité numérique, priorités et recommandations avant tout investissement.",
+    title: "Chiffres du jour",
+    description: "Encaissements, retards et dossiers en attente visibles en un coup d’œil.",
   },
   {
-    title: "Formation des équipes",
-    description: "Des sessions pratiques pour utiliser les outils et l’IA avec prudence, sans dépendance technique.",
+    title: "Équipes autonomes",
+    description: "Formation courte sur vos vrais cas : relances, documents, suivi et IA utile, sans théorie inutile.",
   },
   {
-    title: "Packs et maintenance",
-    description: "Des solutions réutilisables pour des besoins ciblés, avec un suivi pour garder le système utile dans le temps.",
+    title: "IA sans gadget",
+    description: "Résumés, réponses et contrôles utiles, encadrés par vos règles et mesurés avant/après.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function SolutionsPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Solutions" title="Des offres par niveau" accent="de maturité." text="Digifind avance par niveaux : démarrer simplement, automatiser ce qui coûte du temps, puis transformer plus largement quand l’organisation est prête." />
+        <PageHero eyebrow="Solutions" title="Des solutions par" accent="résultat concret." text="Sortir des cahiers, relancer sans oublier, retrouver un dossier, voir les chiffres du jour : chaque solution part d’un blocage réel." />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
