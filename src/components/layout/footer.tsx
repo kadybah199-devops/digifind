@@ -16,6 +16,14 @@ function FacebookIcon() {
   );
 }
 
+function LinkedInIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.09h4.56V23H.22V8.09ZM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-[#07182E] text-slate-200">
@@ -40,6 +48,7 @@ export function Footer() {
             <div className="flex flex-wrap gap-2">
               <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" aria-label="WhatsApp Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><WhatsAppIcon />WhatsApp</a>
               <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" aria-label="Facebook Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><FacebookIcon />Facebook</a>
+              <a href="https://www.linkedin.com/company/digifind-africa/" target="_blank" rel="noreferrer" aria-label="LinkedIn Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><LinkedInIcon />LinkedIn</a>
             </div>
           </div>
         </div>
