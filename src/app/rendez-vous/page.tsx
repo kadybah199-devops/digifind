@@ -14,27 +14,27 @@ export default function AppointmentPage() {
           <div className="grid gap-5 md:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Nom complet</label>
-              <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="name" required minLength={2} maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Entreprise</label>
-              <input name="company" maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="company" maxLength={160} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
-              <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="email" type="email" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Téléphone</label>
-              <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="phone" type="tel" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Objet du rendez-vous</label>
-              <input name="subject" required maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="subject" required maxLength={120} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Type de prestation</label>
-              <select name="service" required defaultValue="" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]">
+              <select name="service" required defaultValue="" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]">
                 <option value="" disabled>Choisir un service</option>
                 <option value="Audit">Audit</option>
                 <option value="Digitalisation">Digitalisation</option>
@@ -44,20 +44,20 @@ export default function AppointmentPage() {
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Date souhaitée</label>
-              <input name="date" type="date" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="date" type="date" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Heure souhaitée</label>
-              <input name="time" type="time" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+              <input name="time" type="time" required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
             </div>
           </div>
           <div className="mt-5">
             <label className="mb-2 block text-sm font-medium text-slate-700">Message complémentaire</label>
-            <textarea name="message" required minLength={10} maxLength={5000} className="min-h-32 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]" />
+            <textarea name="message" required minLength={10} maxLength={5000} className="min-h-32 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]" />
           </div>
           <div className="mt-5 max-w-md">
             <label className="mb-2 block text-sm font-medium text-slate-700">Mode de rencontre</label>
-            <select name="mode" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]">
+            <select name="mode" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]">
               <option value="visio">Visioconférence</option>
               <option value="presentiel">Présentiel</option>
             </select>

@@ -33,13 +33,13 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#EAF7FF] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#D5E8DF] px-4">
       <div className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
         <div className="mb-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#07182E] text-xl font-bold text-white">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#123B35] text-xl font-bold text-white">
             D
           </div>
-          <h1 className="mt-5 text-3xl font-black text-[#07182E]">Connexion admin</h1>
+          <h1 className="mt-5 text-3xl font-black text-[#123B35]">Connexion admin</h1>
           <p className="mt-2 text-sm text-slate-500">Accès réservé aux comptes autorisés</p>
         </div>
 
@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
               onChange={(event) => setEmail(event.target.value)}
               type="email"
               required
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]"
               placeholder="admin@digifind.com"
             />
           </div>
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#07182E]"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-[#123B35]"
               placeholder="••••••••"
             />
           </div>
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
           <button
             disabled={submitting}
             type="submit"
-            className="w-full rounded-full bg-[#00A6FB] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0077B6]"
+            className="w-full rounded-full bg-[#19B89A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#123B35]"
           >
             {submitting ? "Connexion…" : "Se connecter"}
           </button>

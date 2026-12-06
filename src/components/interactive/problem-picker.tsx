@@ -37,13 +37,13 @@ export function ProblemPicker() {
   const [selected, setSelected] = useState(problems[0]);
 
   return (
-    <section className="digifind-shell digifind-future-bg relative my-6 overflow-hidden py-20 text-[#07182E]">
-      <div aria-hidden="true" className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#FF6B4A]/20 blur-3xl" />
+    <section className="digifind-shell digifind-future-bg relative my-6 overflow-hidden py-20 text-[#123B35]">
+      <div aria-hidden="true" className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#C47B3A]/20 blur-3xl" />
       <div aria-hidden="true" className="digifind-gradient-line absolute left-6 right-6 top-6 opacity-80" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#00A6FB]">Blocages fréquents à Conakry</p>
-          <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#07182E] sm:text-4xl">Qu’est-ce qui bloque <span className="serif-accent text-[#00A6FB]">chez vous ?</span></h2>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#19B89A]">Blocages fréquents à Conakry</p>
+          <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#123B35] sm:text-4xl">Qu’est-ce qui bloque <span className="serif-accent text-[#19B89A]">chez vous ?</span></h2>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -56,27 +56,27 @@ export function ProblemPicker() {
                   type="button"
                   onClick={() => setSelected(problem)}
                   aria-pressed={active}
-                  className={`min-h-28 rounded-[1.6rem] border p-5 text-left transition duration-300 hover:-translate-y-1 ${active ? "digifind-coral-glow border-[#FF6B4A] bg-gradient-to-br from-[#07182E] via-[#00A6FB] to-[#FF6B4A] text-white" : "border-slate-200 bg-white/80 text-[#07182E] hover:border-[#FF6B4A]/70"}`}
+                  className={`min-h-28 rounded-[1.6rem] border p-5 text-left transition duration-300 hover:-translate-y-1 ${active ? "digifind-coral-glow border-[#C47B3A] bg-gradient-to-br from-[#123B35] via-[#19B89A] to-[#C47B3A] text-white" : "border-slate-200 bg-white/80 text-[#123B35] hover:border-[#C47B3A]/70"}`}
                 >
-                  <span className={`text-xs font-bold uppercase tracking-[0.18em] ${active ? "text-[#8FE3FF]" : "text-[#00A6FB]"}`}>Problème</span>
+                  <span className={`text-xs font-bold uppercase tracking-[0.18em] ${active ? "text-[#E8B48C]" : "text-[#19B89A]"}`}>Problème</span>
                   <span className="mt-3 block text-xl font-black leading-tight">{problem.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <article key={selected.id} className="animate-digifind-rise relative overflow-hidden rounded-[2rem] bg-[#07182E] p-7 text-white shadow-2xl sm:p-9">
+          <article key={selected.id} className="animate-digifind-rise relative overflow-hidden rounded-[2rem] bg-[#123B35] p-7 text-white shadow-2xl sm:p-9">
             <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-70" />
-            <div aria-hidden="true" className="animate-digifind-drift absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#00A6FB]/35 blur-3xl" />
+            <div aria-hidden="true" className="animate-digifind-drift absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#19B89A]/35 blur-3xl" />
             <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8FE3FF]">Réponse Digifind</p>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#E8B48C]">Réponse Digifind</p>
               <h3 className="mt-4 text-3xl font-black leading-[1.08]">{selected.title}</h3>
               <p className="mt-5 max-w-xl text-base leading-7 text-white/72">{selected.text}</p>
               <a
                 href={`https://wa.me/224610007561?text=${encodeURIComponent(selected.message)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-flex rounded-full bg-[#00A6FB] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#00A6FB]/30 transition hover:-translate-y-1 hover:bg-[#0077B6]"
+                className="mt-8 inline-flex rounded-full bg-[#19B89A] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#19B89A]/30 transition hover:-translate-y-1 hover:bg-[#123B35]"
               >
                 En parler sur WhatsApp
               </a>

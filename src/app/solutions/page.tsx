@@ -39,10 +39,10 @@ export default function SolutionsPage() {
 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
             <article key={category.title} className="digifind-card-tilt rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF7FF] text-xl font-bold text-[#00A6FB]">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D5E8DF] text-xl font-bold text-[#19B89A]">
                 •
               </div>
-              <h2 className="text-2xl font-bold text-[#07182E]">{category.title}</h2>
+              <h2 className="text-2xl font-bold text-[#123B35]">{category.title}</h2>
               <p className="mt-4 text-slate-600">{category.description}</p>
             </article>
           ))}

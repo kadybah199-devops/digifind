@@ -26,11 +26,11 @@ function LinkedInIcon() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#07182E] text-slate-200">
+    <footer className="bg-[#123B35] text-slate-200">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#07182E] text-sm font-bold text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#123B35] text-sm font-bold text-white">
               D
             </div>
             <div>
@@ -46,9 +46,9 @@ export function Footer() {
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white">Réseaux sociaux</h3>
             <div className="flex flex-wrap gap-2">
-              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" aria-label="WhatsApp Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><WhatsAppIcon />WhatsApp</a>
-              <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" aria-label="Facebook Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><FacebookIcon />Facebook</a>
-              <a href="https://www.linkedin.com/company/digifind-africa/" target="_blank" rel="noreferrer" aria-label="LinkedIn Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00A6FB]"><LinkedInIcon />LinkedIn</a>
+              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" aria-label="WhatsApp Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#19B89A]"><WhatsAppIcon />WhatsApp</a>
+              <a href="https://www.facebook.com/profile.php?id=61560355477728" target="_blank" rel="noreferrer" aria-label="Facebook Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#19B89A]"><FacebookIcon />Facebook</a>
+              <a href="https://www.linkedin.com/company/digifind-africa/" target="_blank" rel="noreferrer" aria-label="LinkedIn Digifind" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#19B89A]"><LinkedInIcon />LinkedIn</a>
             </div>
           </div>
         </div>

@@ -3,20 +3,21 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #07182E;
-  --primary: #07182E;
-  --primary-soft: #FFF6EE;
-  --secondary: #00A6FB;
-  --secondary-soft: #FFF6EE;
-  --muted: #FFF6EE;
+  --foreground: #123B35;
+  --primary: #123B35;
+  --primary-soft: #F7F9F7;
+  --secondary: #19B89A;
+  --secondary-soft: #F7F9F7;
+  --muted: #F7F9F7;
   --text-soft: #52616F;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-sora);
+  --font-heading: var(--font-manrope);
 }
 
 html {
@@ -26,7 +27,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
@@ -44,16 +45,16 @@ a {
 }
 
 ::selection {
-  background: rgba(11, 132, 216, 0.24);
+  background: rgba(25, 184, 154, 0.24);
 }
 
 :focus-visible {
-  outline: 3px solid #00A6FB;
+  outline: 3px solid #19B89A;
   outline-offset: 3px;
 }
 
 h1, h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
 }
 
 @keyframes digifind-float {
@@ -74,9 +75,9 @@ h1, h2 {
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes digifind-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(11, 132, 216, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(11, 132, 216, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(11, 132, 216, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(25, 184, 154, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(25, 184, 154, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(25, 184, 154, 0); }
 }
 .animate-digifind-float { animation: digifind-float 6s ease-in-out infinite; }
 .animate-digifind-drift { animation: digifind-drift 12s ease-in-out infinite; }
@@ -84,7 +85,7 @@ h1, h2 {
 .animate-digifind-marquee { animation: digifind-marquee 26s linear infinite; }
 .animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
 .text-digifind-gradient {
-  background: linear-gradient(92deg, #ffffff 0%, #8FE3FF 48%, #00A6FB 100%);
+  background: linear-gradient(92deg, #ffffff 0%, #E8B48C 48%, #19B89A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -102,11 +103,11 @@ h1, h2 {
 }
 
 h1, h2 {
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   letter-spacing: -0.035em;
 }
 .serif-accent {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -138,7 +139,7 @@ h1, h2 {
 }
 .digifind-card-tilt:hover {
   transform: translateY(-8px) rotate(-0.4deg);
-  box-shadow: 0 28px 70px rgba(10, 37, 64, 0.18);
+  box-shadow: 0 28px 70px rgba(18, 59, 53, 0.18);
 }
 .digifind-glass-dark {
   background: rgba(255, 255, 255, 0.07);
@@ -146,7 +147,7 @@ h1, h2 {
   backdrop-filter: blur(18px);
 }
 input[type="range"].digifind-range {
-  accent-color: #00A6FB;
+  accent-color: #19B89A;
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -180,42 +181,118 @@ input[type="range"].digifind-range {
 
 
 :root {
-  --digi-night: #07182E;
-  --digi-blue: #00A6FB;
-  --digi-coral: #FF6B4A;
-  --digi-cream: #FFF6EE;
+  --digi-night: #123B35;
+  --digi-blue: #19B89A;
+  --digi-coral: #C47B3A;
+  --digi-cream: #F7F9F7;
 }
 body { background: var(--digi-cream); }
 .digifind-shell {
   margin-inline: 0.75rem;
   border-radius: 3rem;
   overflow: hidden;
-  box-shadow: 0 24px 80px rgba(7, 24, 46, 0.10);
+  box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
 }
 .digifind-pop-bg {
   background:
-    radial-gradient(circle at 12% 18%, rgba(255,107,74,0.22), transparent 28rem),
-    radial-gradient(circle at 88% 12%, rgba(0,166,251,0.20), transparent 30rem),
-    linear-gradient(180deg, #FFF6EE 0%, #FFFFFF 100%);
+    radial-gradient(circle at 12% 18%, rgba(196,123,58,0.22), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgba(25,184,154,0.20), transparent 30rem),
+    linear-gradient(180deg, #F7F9F7 0%, #FFFFFF 100%);
 }
 .digifind-gradient-line {
   height: 6px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--digi-night), var(--digi-blue), var(--digi-coral));
 }
-.digifind-coral-glow { box-shadow: 0 24px 70px rgba(255,107,74,0.28); }
+.digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
 @media (min-width: 640px) { .digifind-shell { margin-inline: 1.5rem; } }
 
 
 .digifind-future-bg {
   background:
-    radial-gradient(circle at 12% 8%, rgba(255,107,74,0.20), transparent 26rem),
-    radial-gradient(circle at 88% 12%, rgba(0,166,251,0.22), transparent 30rem),
-    linear-gradient(145deg, #FFF6EE 0%, #EAF7FF 58%, #FFFFFF 100%);
+    radial-gradient(circle at 12% 8%, rgba(196,123,58,0.20), transparent 26rem),
+    radial-gradient(circle at 88% 12%, rgba(25,184,154,0.22), transparent 30rem),
+    linear-gradient(145deg, #F7F9F7 0%, #D5E8DF 58%, #FFFFFF 100%);
 }
 .digifind-glass-panel {
   background: rgba(255,255,255,0.10);
   border: 1px solid rgba(255,255,255,0.18);
   backdrop-filter: blur(18px);
   box-shadow: 0 24px 80px rgba(0,0,0,0.28);
+}
+
+
+/* Emerald Tech + Cuivre preview */
+:root {
+  --emerald-deep: #123B35;
+  --emerald: #19B89A;
+  --emerald-bg: #F7F9F7;
+  --emerald-soft: #D5E8DF;
+  --copper: #C47B3A;
+  --copper-light: #E8B48C;
+  --background: #F7F9F7;
+  --foreground: #123B35;
+  --primary: #123B35;
+  --primary-soft: #D5E8DF;
+  --secondary: #19B89A;
+  --secondary-soft: #F7F9F7;
+  --muted: #D5E8DF;
+  --text-soft: #52665F;
+  --digi-night: #123B35;
+  --digi-blue: #19B89A;
+  --digi-coral: #C47B3A;
+  --digi-cream: #F7F9F7;
+}
+body {
+  background: var(--emerald-bg);
+  color: var(--emerald-deep);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+h1 {
+  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  letter-spacing: -0.045em;
+}
+h2, h3 {
+  font-family: var(--font-manrope), var(--font-inter), Arial, sans-serif;
+  letter-spacing: -0.03em;
+}
+.serif-accent {
+  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+::selection { background: rgba(196, 123, 58, 0.28); }
+:focus-visible { outline-color: var(--copper); }
+.text-digifind-gradient {
+  background: linear-gradient(92deg, var(--emerald-deep) 0%, var(--emerald) 52%, var(--copper) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.digifind-gradient-line {
+  background: linear-gradient(90deg, var(--emerald-deep), var(--emerald), var(--copper), var(--copper-light));
+}
+.digifind-pop-bg, .digifind-future-bg {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(196,123,58,0.16), transparent 28rem),
+    radial-gradient(circle at 88% 10%, rgba(25,184,154,0.18), transparent 30rem),
+    linear-gradient(145deg, #F7F9F7 0%, #D5E8DF 58%, #FFFFFF 100%);
+}
+.digifind-shell {
+  box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
+}
+.digifind-shell:nth-of-type(2n) { border-radius: 3.5rem 2rem 3.5rem 2rem; }
+.digifind-shell:nth-of-type(3n) { border-radius: 2rem 3.5rem 2rem 3.5rem; }
+.digifind-card-tilt:hover {
+  border-color: rgba(196, 123, 58, 0.55);
+  box-shadow: 0 28px 70px rgba(18, 59, 53, 0.18);
+}
+.digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
+input[type="range"].digifind-range { accent-color: var(--copper); }
+.emerald-hero-grid {
+  background-image:
+    linear-gradient(rgba(18,59,53,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,59,53,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
 }

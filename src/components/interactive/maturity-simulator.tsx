@@ -36,7 +36,7 @@ export function MaturitySimulator() {
                 <h3 className="font-bold text-white">{dimension.label}</h3>
                 <p className="mt-1 text-sm text-white/60">{dimension.hint}</p>
               </div>
-              <span className="rounded-full bg-[#00A6FB] px-3 py-1 text-sm font-bold text-white">{values[dimension.key]}/3</span>
+              <span className="rounded-full bg-[#19B89A] px-3 py-1 text-sm font-bold text-white">{values[dimension.key]}/3</span>
             </div>
             <input
               aria-label={dimension.label}
@@ -59,20 +59,20 @@ export function MaturitySimulator() {
       </div>
 
       <div className="digifind-glass-dark rounded-[2rem] p-7 text-white">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8FE3FF]">Votre maturité estimée</p>
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#E8B48C]">Votre maturité estimée</p>
         <div className="mt-6 flex items-end gap-3">
           <span className="text-6xl font-black leading-none">{score}</span>
           <span className="pb-2 text-white/55">/ 12</span>
         </div>
         <div className="mt-6 h-4 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#00A6FB] to-[#8FE3FF] transition-all duration-700" style={{ width: `${percent}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-[#19B89A] to-[#E8B48C] transition-all duration-700" style={{ width: `${percent}%` }} />
         </div>
         <p className="mt-6 leading-7 text-white/75">{recommendation}</p>
         <div className="mt-6 rounded-2xl bg-white/[0.06] p-4">
           <p className="text-sm text-white/55">Premier chantier conseillé</p>
           <p className="mt-1 text-base font-bold">{weakest.label}</p>
         </div>
-        <a href={`https://wa.me/224610007561?text=${whatsappText}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#00A6FB] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0077B6]">
+        <a href={`https://wa.me/224610007561?text=${whatsappText}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#19B89A] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#123B35]">
           Envoyer mon résultat sur WhatsApp
         </a>
         <p className="mt-3 text-center text-xs text-white/45">Confirmé par le diagnostic terrain.</p>
