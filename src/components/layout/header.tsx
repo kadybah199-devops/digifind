@@ -37,7 +37,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/devis" className="inline-flex rounded-full bg-gradient-to-r from-[#C47B3A] to-[#19B89A] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(196,123,58,0.35)] transition hover:-translate-y-0.5">
+          <Link href="/devis" className="inline-flex rounded-full bg-[#C47B3A] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(196,123,58,0.35)] transition hover:-translate-y-0.5">
             Demander un devis
           </Link>
           <Link href="/rendez-vous" className="rounded-full border border-[#123B35]/25 px-4 py-2 text-sm font-medium text-[#123B35] transition hover:bg-[#D5E8DF]">
@@ -46,7 +46,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link href="/devis" className="inline-flex rounded-full bg-gradient-to-r from-[#C47B3A] to-[#19B89A] px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_rgba(196,123,58,0.30)]">
+          <Link href="/devis" className="inline-flex rounded-full bg-[#C47B3A] px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_rgba(196,123,58,0.30)]">
             Devis
           </Link>
           <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#123B35]/20 text-[#123B35]"

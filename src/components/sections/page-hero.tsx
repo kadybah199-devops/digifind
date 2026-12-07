@@ -2,9 +2,7 @@ export function PageHero({ eyebrow, title, accent, text }: { eyebrow: string; ti
   return (
     <section className="relative overflow-hidden bg-[#123B35] text-white">
       <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-40" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#123B35] via-[#123B35]/85 to-[#123B35]/40" />
-      <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-60" />
-      <div aria-hidden="true" className="animate-digifind-drift absolute -right-32 -top-40 h-96 w-96 rounded-full bg-[#19B89A]/35 blur-3xl" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#123B35]/70" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
         <div className="animate-digifind-rise">
           <div className="flex items-center gap-4">

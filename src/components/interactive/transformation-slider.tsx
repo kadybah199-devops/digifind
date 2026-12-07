@@ -25,21 +25,20 @@ export function TransformationSlider() {
         </div>
 
         <div className="absolute inset-0 bg-[#123B35] p-7 text-white sm:p-9" style={{ clipPath: `inset(0 0 0 ${value}%)` }}>
-          <div aria-hidden="true" className="digifind-grid-bg absolute inset-0 opacity-60" />
-          <div aria-hidden="true" className="animate-digifind-scan absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#E8B48C]/25 to-transparent" />
+          <div aria-hidden="true" className="animate-digifind-scan absolute inset-x-0 top-0 h-24 bg-[#E8B48C]/25" />
           <div className="relative ml-auto max-w-sm text-right">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#E8B48C]">Après Digifind</p>
             <h3 className="mt-3 text-2xl font-black">L’organisation pilote.</h3>
           </div>
           <div aria-hidden="true" className="absolute bottom-8 right-7 w-[min(420px,calc(100%-3.5rem))] rounded-[1.5rem] border border-white/15 bg-white/10 p-5 backdrop-blur sm:right-9">
             {[
-              ["Documents", "86%"],
-              ["Processus", "72%"],
-              ["Décisions", "64%"],
-            ].map(([label, width]) => (
+              ["Documents", "Retrouvables", "w-4/5"],
+              ["Processus", "Suivis", "w-3/4"],
+              ["Décisions", "Mesurées", "w-2/3"],
+            ].map(([label, status, width]) => (
               <div key={label} className="mb-4 last:mb-0">
-                <div className="flex justify-between text-xs font-bold text-white/70"><span>{label}</span><span>{width}</span></div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-gradient-to-r from-[#19B89A] to-[#E8B48C]" style={{ width }} /></div>
+                <div className="flex justify-between text-xs font-bold text-white/70"><span>{label}</span><span>{status}</span></div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div className={`h-full rounded-full bg-[#19B89A] ${width}`} /></div>
               </div>
             ))}
           </div>

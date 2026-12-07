@@ -84,17 +84,8 @@ h1, h2 {
 .animate-digifind-rise { animation: digifind-rise 0.8s ease-out both; }
 .animate-digifind-marquee { animation: digifind-marquee 26s linear infinite; }
 .animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
-.text-digifind-gradient {
-  background: linear-gradient(92deg, #ffffff 0%, #E8B48C 48%, #19B89A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.digifind-grid-bg {
-  background-image:
-    linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
+.text-digifind-accent {
+  color: #19B89A;
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-digifind-float, .animate-digifind-drift, .animate-digifind-rise, .animate-digifind-marquee, .animate-digifind-pulse {
@@ -194,25 +185,19 @@ body { background: var(--digi-cream); }
   box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
 }
 .digifind-pop-bg {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(196,123,58,0.22), transparent 28rem),
-    radial-gradient(circle at 88% 12%, rgba(25,184,154,0.20), transparent 30rem),
-    linear-gradient(180deg, #F7F9F7 0%, #FFFFFF 100%);
+  background: #F7F9F7;
 }
-.digifind-gradient-line {
+.digifind-accent-line {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--digi-night), var(--digi-blue), var(--digi-coral));
+  background: #C47B3A;
 }
 .digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
 @media (min-width: 640px) { .digifind-shell { margin-inline: 1.5rem; } }
 
 
 .digifind-future-bg {
-  background:
-    radial-gradient(circle at 12% 8%, rgba(196,123,58,0.20), transparent 26rem),
-    radial-gradient(circle at 88% 12%, rgba(25,184,154,0.22), transparent 30rem),
-    linear-gradient(145deg, #F7F9F7 0%, #D5E8DF 58%, #FFFFFF 100%);
+  background: #D5E8DF;
 }
 .digifind-glass-panel {
   background: rgba(255,255,255,0.10);
@@ -264,20 +249,14 @@ h2, h3 {
 }
 ::selection { background: rgba(196, 123, 58, 0.28); }
 :focus-visible { outline-color: var(--copper); }
-.text-digifind-gradient {
-  background: linear-gradient(92deg, var(--emerald-deep) 0%, var(--emerald) 52%, var(--copper) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.text-digifind-accent {
+  color: #19B89A;
 }
-.digifind-gradient-line {
-  background: linear-gradient(90deg, var(--emerald-deep), var(--emerald), var(--copper), var(--copper-light));
+.digifind-accent-line {
+  background: #C47B3A;
 }
 .digifind-pop-bg, .digifind-future-bg {
-  background:
-    radial-gradient(circle at 12% 16%, rgba(196,123,58,0.16), transparent 28rem),
-    radial-gradient(circle at 88% 10%, rgba(25,184,154,0.18), transparent 30rem),
-    linear-gradient(145deg, #F7F9F7 0%, #D5E8DF 58%, #FFFFFF 100%);
+  background: #D5E8DF;
 }
 .digifind-shell {
   box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
@@ -290,9 +269,3 @@ h2, h3 {
 }
 .digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
 input[type="range"].digifind-range { accent-color: var(--copper); }
-.emerald-hero-grid {
-  background-image:
-    linear-gradient(rgba(18,59,53,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18,59,53,0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-}

@@ -65,7 +65,7 @@ export function MaturitySimulator() {
           <span className="pb-2 text-white/55">/ 12</span>
         </div>
         <div className="mt-6 h-4 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#19B89A] to-[#E8B48C] transition-all duration-700" style={{ width: `${percent}%` }} />
+          <div className="h-full rounded-full bg-[#19B89A] transition-all duration-700" style={{ width: `${percent}%` }} />
         </div>
         <p className="mt-6 leading-7 text-white/75">{recommendation}</p>
         <div className="mt-6 rounded-2xl bg-white/[0.06] p-4">

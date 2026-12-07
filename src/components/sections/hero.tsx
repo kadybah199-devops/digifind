@@ -13,10 +13,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#F7F9F7] text-[#123B35]">
       <img src="/conakry-aerial.svg" alt="" aria-hidden="true" className="animate-digifind-kenburns absolute inset-0 h-full w-full object-cover opacity-25" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#F7F9F7]/96 via-[#F7F9F7]/84 to-[#D5E8DF]/45" />
-      <div aria-hidden="true" className="emerald-hero-grid absolute inset-0 opacity-70" />
-      <div aria-hidden="true" className="animate-digifind-drift absolute -right-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-[#C47B3A]/35 blur-3xl" />
-      <div aria-hidden="true" className="absolute -bottom-72 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#19B89A]/15 blur-3xl" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#F7F9F7]/85" />
       <div aria-hidden="true" className="animate-digifind-orbit absolute right-[8%] top-24 hidden h-56 w-56 rounded-full border border-dashed border-[#C47B3A]/30 lg:block" />
       <div aria-hidden="true" className="absolute inset-0 hidden sm:block">
         {[
@@ -44,7 +41,7 @@ export function Hero() {
             Digifind aide les organisations guinéennes à sortir des cahiers, messages perdus et validations qui traînent : paiements suivis, documents classés et chiffres visibles.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/devis" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#C47B3A] to-[#19B89A] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#C47B3A]/25 transition hover:-translate-y-1">
+            <Link href="/devis" className="inline-flex items-center justify-center rounded-full bg-[#C47B3A] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#C47B3A]/25 transition hover:-translate-y-1">
               Demander un devis
             </Link>
             <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full border border-[#123B35]/20 bg-white/75 px-7 py-4 text-sm font-bold text-[#123B35] backdrop-blur transition hover:-translate-y-1 hover:bg-white">
@@ -60,8 +57,16 @@ export function Hero() {
 
         <div className="animate-digifind-rise relative [animation-delay:140ms]">
           <div className="relative rotate-[-2deg] overflow-hidden rounded-[2.2rem] border border-white/70 shadow-[0_40px_110px_rgba(18,59,53,0.18)]">
-            <img src="/digifind-team.svg" alt="Professionnels africains travaillant ensemble sur des ordinateurs" className="aspect-[4/3] w-full object-cover" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#123B35]/80 via-transparent to-transparent" />
+            <img src="/photos/hero-equipe.svg" alt="Équipe professionnelle africaine réunie autour d'un ordinateur pour étudier un processus de digitalisation" className="aspect-[4/3] w-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[#123B35]/45" />
+            <p className="absolute bottom-4 left-5 right-5 text-sm font-bold leading-6 text-white">Une équipe qui travaille ensemble, pas un logiciel imposé.</p>
+          </div>
+
+          <div aria-hidden="true" className="animate-digifind-float absolute -left-4 top-8 hidden rounded-2xl border border-white/60 bg-white/80 px-4 py-3 text-xs font-black text-[#123B35] shadow-xl backdrop-blur sm:block">
+            <span className="text-[#19B89A]">●</span> Dossier retrouvé
+          </div>
+          <div aria-hidden="true" className="animate-digifind-float absolute -right-3 top-1/3 hidden rounded-2xl border border-white/60 bg-white/80 px-4 py-3 text-xs font-black text-[#123B35] shadow-xl backdrop-blur [animation-delay:900ms] sm:block">
+            <span className="text-[#C47B3A]">●</span> Relance envoyée
           </div>
 
           <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-[#123B35]/10 bg-white/85 p-6 text-[#123B35] shadow-2xl backdrop-blur sm:mx-8">
@@ -74,9 +79,9 @@ export function Hero() {
             </div>
             <div className="mt-6 space-y-4">
               {[
-                ["Clients en retard visibles", "À suivre", "86%"],
-                ["Reçus retrouvables", "Prêt", "72%"],
-                ["Validations suivies", "Mesuré", "64%"],
+                ["Clients en retard visibles", "À suivre", "w-4/5"],
+                ["Reçus retrouvables", "Prêt", "w-3/4"],
+                ["Validations suivies", "Mesuré", "w-2/3"],
               ].map(([label, status, width], index) => (
                 <div key={label}>
                   <div className="flex justify-between text-xs font-semibold text-[#52665F]">
@@ -84,7 +89,7 @@ export function Hero() {
                     <span>{status}</span>
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                    <div className="animate-digifind-bar h-full rounded-full bg-gradient-to-r from-[#19B89A] to-[#E8B48C]" style={{ width, animationDelay: `${index * 180}ms` }} />
+                    <div className={`animate-digifind-bar h-full rounded-full bg-[#19B89A] ${width}`} style={{ animationDelay: `${index * 180}ms` }} />
                   </div>
                 </div>
               ))}
