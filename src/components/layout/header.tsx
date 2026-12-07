@@ -20,7 +20,7 @@ export function Header() {
     <header className="sticky top-3 z-50 px-3 sm:px-5">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-[#123B35]/10 bg-white/90 px-4 py-3 shadow-[0_18px_50px_rgba(18,59,53,0.12)] backdrop-blur-xl sm:px-6">
         <Link href="/" className="flex items-center gap-3" aria-label="Digifind Accueil">
-          <img src="/digifind-logo-emerald-cuivre.svg" alt="Digifind — Conseil, Solutions, Innovation" className="h-11 w-auto" />
+          <img src="/digifind-d-seul-emeraude.svg" alt="Digifind" className="h-11 w-auto" />
           <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-slate-500 2xl:block">La bonne technologie au bon coût</span>
         </Link>
 
