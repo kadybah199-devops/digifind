@@ -20,17 +20,14 @@ export function Header() {
     <header className="sticky top-3 z-50 px-3 sm:px-5">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-[#123B35]/10 bg-white/90 px-4 py-3 shadow-[0_18px_50px_rgba(18,59,53,0.12)] backdrop-blur-xl sm:px-6">
         <Link href="/" className="flex items-center gap-3" aria-label="Digifind Accueil">
-          <img src="/digifind-mark.svg" alt="Digifind" className="h-11 w-16 rounded-xl bg-white object-contain shadow-sm" />
-          <span>
-            <span className="block text-lg font-bold tracking-tight text-[#123B35]">Digifind</span>
-            <span className="block text-[10px] uppercase tracking-[0.18em] text-slate-500">La bonne technologie au bon coût</span>
-          </span>
+          <img src="/digifind-logo-emerald-cuivre.svg" alt="Digifind — Conseil, Solutions, Innovation" className="h-11 w-auto" />
+          <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-slate-500 2xl:block">La bonne technologie au bon coût</span>
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-              className={"text-sm font-medium transition hover:text-[#19B89A] " + (pathname === item.href ? "text-[#123B35]" : "text-slate-700")}>
+              className={"whitespace-nowrap text-sm font-medium transition hover:text-[#19B89A] " + (pathname === item.href ? "text-[#123B35]" : "text-slate-700")}>
               {item.label}
             </Link>
           ))}
@@ -40,7 +37,7 @@ export function Header() {
           <Link href="/devis" className="inline-flex rounded-full bg-[#C47B3A] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(196,123,58,0.35)] transition hover:-translate-y-0.5">
             Demander un devis
           </Link>
-          <Link href="/rendez-vous" className="rounded-full border border-[#123B35]/25 px-4 py-2 text-sm font-medium text-[#123B35] transition hover:bg-[#D5E8DF]">
+          <Link href="/rendez-vous" className="whitespace-nowrap rounded-full border border-[#123B35]/25 px-4 py-2 text-sm font-medium text-[#123B35] transition hover:bg-[#D5E8DF]">
             Prendre rendez-vous
           </Link>
         </div>

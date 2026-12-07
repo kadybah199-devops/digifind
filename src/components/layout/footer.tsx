@@ -30,9 +30,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#123B35] text-sm font-bold text-white">
-              D
-            </div>
+            <img src="/digifind-icon-emerald-cuivre.svg" alt="Digifind" className="h-10 w-10 rounded-xl" />
             <div>
               <div className="text-lg font-bold text-white">Digifind</div>
               <div className="text-[10px] uppercase tracking-[0.22em] text-slate-400">

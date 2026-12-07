@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="Digifind — Conseil, Solutions, Innovation">
+  <title>Digifind — Conseil • Solutions • Innovation</title>
+  <!-- Marque : D en pixels, Emerald Tech + Cuivre (version claire, fond transparent) -->
+  <g transform="translate(8,19) scale(1.35)">
+    <!-- Colonne de pixels qui se dissolvent vers la gauche -->
+    <rect x="4" y="54" width="7" height="7" rx="1.5" fill="#C47B3A"/>
+    <rect x="4" y="86" width="6" height="6" rx="1.5" fill="#19B89A"/>
+    <rect x="15" y="22" width="8" height="8" rx="1.5" fill="#19B89A"/>
+    <rect x="15" y="54" width="9" height="9" rx="1.5" fill="#C47B3A"/>
+    <rect x="15" y="86" width="8" height="8" rx="1.5" fill="#19B89A"/>
+    <rect x="15" y="100" width="6" height="6" rx="1.5" fill="#19B89A"/>
+    <rect x="27" y="18" width="10" height="10" rx="2" fill="#19B89A"/>
+    <rect x="27" y="34" width="10" height="10" rx="2" fill="#19B89A"/>
+    <rect x="27" y="50" width="10" height="10" rx="2" fill="#19B89A"/>
+    <rect x="27" y="66" width="10" height="10" rx="2" fill="#C47B3A"/>
+    <rect x="27" y="82" width="10" height="10" rx="2" fill="#19B89A"/>
+    <rect x="27" y="98" width="10" height="10" rx="2" fill="#19B89A"/>
+    <!-- Bol du D, émeraude profond, avec découpe horizontale en chevron au centre -->
+    <path fill-rule="evenodd" fill="#123B35" d="M42 12 H64 C94 12 108 32 108 60 C108 88 94 108 64 108 H42 Z M62 30 H66 C82 30 90 42 90 60 C90 78 82 90 66 90 H62 V68 L48 60 L62 52 Z"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="190" y="118" font-family="Sora, Manrope, 'DejaVu Sans', Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-1"><tspan fill="#123B35">Digi</tspan><tspan fill="#19B89A">Find</tspan></text>
+  <!-- Baseline -->
+  <text x="193" y="158" font-family="Manrope, 'DejaVu Sans', Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="3.5" fill="#4A5D58">Conseil • Solutions • Innovation</text>
+</svg>
