@@ -3,21 +3,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #123B35;
-  --primary: #123B35;
-  --primary-soft: #F7F9F7;
-  --secondary: #19B89A;
-  --secondary-soft: #F7F9F7;
-  --muted: #F7F9F7;
-  --text-soft: #52616F;
+  --foreground: #0F172A;
+  --primary: #0F172A;
+  --primary-soft: #F8FAFC;
+  --secondary: #EA580C;
+  --secondary-soft: #F8FAFC;
+  --muted: #F8FAFC;
+  --text-soft: #475569;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-sora);
-  --font-heading: var(--font-manrope);
+  --font-display: var(--font-jakarta);
+  --font-heading: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
 html {
@@ -45,16 +46,16 @@ a {
 }
 
 ::selection {
-  background: rgba(25, 184, 154, 0.24);
+  background: rgba(234, 88, 12, 0.24);
 }
 
 :focus-visible {
-  outline: 3px solid #19B89A;
+  outline: 3px solid #EA580C;
   outline-offset: 3px;
 }
 
 h1, h2 {
-  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
 }
 
 @keyframes digifind-float {
@@ -75,9 +76,9 @@ h1, h2 {
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes digifind-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(25, 184, 154, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(25, 184, 154, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(25, 184, 154, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(234, 88, 12, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
 }
 .animate-digifind-float { animation: digifind-float 6s ease-in-out infinite; }
 .animate-digifind-drift { animation: digifind-drift 12s ease-in-out infinite; }
@@ -85,7 +86,7 @@ h1, h2 {
 .animate-digifind-marquee { animation: digifind-marquee 26s linear infinite; }
 .animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
 .text-digifind-accent {
-  color: #19B89A;
+  color: #EA580C;
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-digifind-float, .animate-digifind-drift, .animate-digifind-rise, .animate-digifind-marquee, .animate-digifind-pulse {
@@ -98,7 +99,7 @@ h1, h2 {
   letter-spacing: -0.035em;
 }
 .serif-accent {
-  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -130,7 +131,7 @@ h1, h2 {
 }
 .digifind-card-tilt:hover {
   transform: translateY(-8px) rotate(-0.4deg);
-  box-shadow: 0 28px 70px rgba(18, 59, 53, 0.18);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
 }
 .digifind-glass-dark {
   background: rgba(255, 255, 255, 0.07);
@@ -138,7 +139,7 @@ h1, h2 {
   backdrop-filter: blur(18px);
 }
 input[type="range"].digifind-range {
-  accent-color: #19B89A;
+  accent-color: #EA580C;
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -172,32 +173,32 @@ input[type="range"].digifind-range {
 
 
 :root {
-  --digi-night: #123B35;
-  --digi-blue: #19B89A;
-  --digi-coral: #C47B3A;
-  --digi-cream: #F7F9F7;
+  --digi-night: #0F172A;
+  --digi-blue: #EA580C;
+  --digi-coral: #EA580C;
+  --digi-cream: #F8FAFC;
 }
 body { background: var(--digi-cream); }
 .digifind-shell {
   margin-inline: 0.75rem;
   border-radius: 3rem;
   overflow: hidden;
-  box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.10);
 }
 .digifind-pop-bg {
-  background: #F7F9F7;
+  background: #F8FAFC;
 }
 .digifind-accent-line {
   height: 6px;
   border-radius: 999px;
-  background: #C47B3A;
+  background: #EA580C;
 }
-.digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
+.digifind-coral-glow { box-shadow: 0 24px 70px rgba(234, 88, 12,0.28); }
 @media (min-width: 640px) { .digifind-shell { margin-inline: 1.5rem; } }
 
 
 .digifind-future-bg {
-  background: #D5E8DF;
+  background: #F1F5F9;
 }
 .digifind-glass-panel {
   background: rgba(255,255,255,0.10);
@@ -209,74 +210,74 @@ body { background: var(--digi-cream); }
 
 /* Emerald Tech + Cuivre preview */
 :root {
-  --emerald-deep: #123B35;
-  --emerald: #19B89A;
-  --emerald-bg: #F7F9F7;
-  --emerald-soft: #D5E8DF;
-  --copper: #C47B3A;
-  --copper-light: #E8B48C;
-  --background: #F7F9F7;
-  --foreground: #123B35;
-  --primary: #123B35;
-  --primary-soft: #D5E8DF;
-  --secondary: #19B89A;
-  --secondary-soft: #F7F9F7;
-  --muted: #D5E8DF;
-  --text-soft: #52665F;
-  --digi-night: #123B35;
-  --digi-blue: #19B89A;
-  --digi-coral: #C47B3A;
-  --digi-cream: #F7F9F7;
+  --night-deep: #0F172A;
+  --accent: #EA580C;
+  --page-bg: #F8FAFC;
+  --soft-bg: #F1F5F9;
+  --copper: #EA580C;
+  --copper-light: #FFEDD5;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --primary: #0F172A;
+  --primary-soft: #F1F5F9;
+  --secondary: #EA580C;
+  --secondary-soft: #F8FAFC;
+  --muted: #F1F5F9;
+  --text-soft: #475569;
+  --digi-night: #0F172A;
+  --digi-blue: #EA580C;
+  --digi-coral: #EA580C;
+  --digi-cream: #F8FAFC;
 }
 body {
-  background: var(--emerald-bg);
-  color: var(--emerald-deep);
+  background: var(--page-bg);
+  color: var(--night-deep);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 h1 {
-  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
   letter-spacing: -0.045em;
 }
 h2, h3 {
-  font-family: var(--font-manrope), var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-display), var(--font-inter), Arial, sans-serif;
   letter-spacing: -0.03em;
 }
 .serif-accent {
-  font-family: var(--font-sora), var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
   font-style: normal;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
-::selection { background: rgba(196, 123, 58, 0.28); }
+::selection { background: rgba(234, 88, 12, 0.28); }
 :focus-visible { outline-color: var(--copper); }
 .text-digifind-accent {
-  color: #19B89A;
+  color: #EA580C;
 }
 .digifind-accent-line {
-  background: #C47B3A;
+  background: #EA580C;
 }
 .digifind-pop-bg, .digifind-future-bg {
-  background: #D5E8DF;
+  background: #F1F5F9;
 }
 .digifind-shell {
-  box-shadow: 0 24px 80px rgba(18, 59, 53, 0.10);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.10);
 }
 .digifind-shell:nth-of-type(2n) { border-radius: 3.5rem 2rem 3.5rem 2rem; }
 .digifind-shell:nth-of-type(3n) { border-radius: 2rem 3.5rem 2rem 3.5rem; }
 .digifind-card-tilt:hover {
-  border-color: rgba(196, 123, 58, 0.55);
-  box-shadow: 0 28px 70px rgba(18, 59, 53, 0.18);
+  border-color: rgba(234, 88, 12, 0.55);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
 }
-.digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
+.digifind-coral-glow { box-shadow: 0 24px 70px rgba(234, 88, 12,0.28); }
 input[type="range"].digifind-range { accent-color: var(--copper); }
 
 /* Retouche 2026-12-08 — netteté, verre miroir, ombres */
 /* Couleurs franches, contrastes renforcés, aucun dégradé */
 :root {
-  --text-soft: #3D4A44;
+  --text-soft: #475569;
 }
 body {
-  color: #123B35;
+  color: #0F172A;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -286,10 +287,10 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 24px 60px rgba(18, 59, 53, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .digifind-glass-dark {
-  background: rgba(18, 59, 53, 0.55);
+  background: rgba(15, 23, 42, 0.55);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -297,17 +298,204 @@ body {
 }
 /* Ombres nettes sur les boutons et le contenu des sections */
 .digifind-btn-shadow {
-  box-shadow: 0 14px 34px rgba(18, 59, 53, 0.22), 0 3px 8px rgba(18, 59, 53, 0.12);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22), 0 3px 8px rgba(15, 23, 42, 0.12);
 }
 .digifind-btn-shadow-copper {
-  box-shadow: 0 14px 34px rgba(196, 123, 58, 0.40), 0 3px 8px rgba(196, 123, 58, 0.20);
+  box-shadow: 0 14px 34px rgba(234, 88, 12, 0.40), 0 3px 8px rgba(234, 88, 12, 0.20);
 }
 .digifind-section-shadow {
-  box-shadow: 0 24px 70px rgba(18, 59, 53, 0.14), 0 4px 14px rgba(18, 59, 53, 0.08);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 .digifind-card-tilt {
-  box-shadow: 0 18px 50px rgba(18, 59, 53, 0.12), 0 3px 10px rgba(18, 59, 53, 0.08);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), 0 3px 10px rgba(15, 23, 42, 0.08);
 }
 .digifind-shell {
-  box-shadow: 0 28px 80px rgba(18, 59, 53, 0.16), 0 6px 18px rgba(18, 59, 53, 0.08);
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.16), 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* ============================================================
+   Système de design Digifind — 2026-12-08
+   Palette : Bleu Nuit #0F172A / Terracotta #EA580C / Brique #C2410C
+   Fond #F8FAFC / Carte #FFFFFF / Bordure #E2E8F0 / Texte #475569
+   Succès #0D9488 / Alerte #B45309 — couleurs plates, aucun dégradé
+   ============================================================ */
+:root {
+  --night: #0F172A;
+  --accent: #EA580C;
+  --accent-hover: #C2410C;
+  --page-bg: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --border: #E2E8F0;
+  --text-soft: #475569;
+  --success: #0D9488;
+  --alert: #B45309;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --primary: #0F172A;
+  --secondary: #EA580C;
+  --muted: #F1F5F9;
+}
+body {
+  background: var(--page-bg);
+  color: var(--night);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+}
+/* Échelle typographique : titres Plus Jakarta Sans, corps Inter */
+h1 {
+  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+small, .text-legend {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  small, .text-legend { font-size: 13px; }
+}
+/* Chiffres & codes : JetBrains Mono, chiffres tabulaires */
+.kpi-number, .font-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-number {
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.1;
+}
+/* Boutons — 3 variantes maximum par écran */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: var(--night);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn-secondary:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  transform: translateY(-2px);
+}
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--night);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.btn-tertiary:hover { text-decoration: underline; }
+.btn-tertiary .btn-arrow { transition: transform 0.2s ease; }
+.btn-tertiary:hover .btn-arrow { transform: translateX(4px); }
+/* Rayons nets : coques de section 16px, cartes 12-16px */
+.digifind-shell,
+.digifind-shell:nth-of-type(2n),
+.digifind-shell:nth-of-type(3n) {
+  border-radius: 1rem;
+}
+/* Élévation : bordures fines + ombres très légères, douce au survol */
+.digifind-btn-shadow,
+.digifind-btn-shadow-copper {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.digifind-section-shadow {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.digifind-card-tilt {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.digifind-card-tilt:hover {
+  border-color: #E2E8F0;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  transform: translateY(-4px);
+}
+.digifind-shell {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.digifind-coral-glow { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
+/* Verre miroir adapté à la nouvelle palette */
+.digifind-glass {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.digifind-glass-dark {
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.digifind-glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+}
+/* Accent et focus */
+.text-digifind-accent { color: #EA580C; }
+::selection { background: rgba(234, 88, 12, 0.24); }
+:focus-visible { outline: 3px solid #EA580C; outline-offset: 3px; }
+input[type="range"].digifind-range { accent-color: #EA580C; }
+.animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
+@keyframes digifind-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(234, 88, 12, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
 }
