@@ -103,14 +103,14 @@ export function MaturitySimulator() {
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-center gap-3">
-        <span className="rounded-full bg-[#19B89A] px-4 py-2 text-sm font-bold text-white">
+        <span className="rounded-full bg-[#EA580C] px-4 py-2 text-sm font-bold text-white">
           {done ? "Diagnostic terminé" : `Question ${Math.min(answeredCount + 1, 4)} / 4`}
         </span>
         <div className="flex gap-1.5" aria-hidden="true">
           {questions.map((question) => (
             <span
               key={question.key}
-              className={`h-2.5 w-10 rounded-full ${answers[question.key] !== undefined ? "bg-[#19B89A]" : "bg-white/20"}`}
+              className={`h-2.5 w-10 rounded-full ${answers[question.key] !== undefined ? "bg-[#EA580C]" : "bg-white/20"}`}
             />
           ))}
         </div>
@@ -122,7 +122,7 @@ export function MaturitySimulator() {
           const selected = answers[question.key];
           return (
             <div key={question.key} className="rounded-[1.5rem] border border-white/12 bg-white/[0.06] p-5 backdrop-blur sm:p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E8B48C]">{question.label}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFEDD5]">{question.label}</p>
               <h3 className="mt-2 text-lg font-black leading-snug text-white">{question.question}</h3>
               <div className="mt-4 space-y-2">
                 {question.options.map((option, index) => {
@@ -135,8 +135,8 @@ export function MaturitySimulator() {
                       onClick={() => setAnswers((current) => ({ ...current, [question.key]: index }))}
                       className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-bold transition ${
                         isSelected
-                          ? "border-[#19B89A] bg-[#19B89A] text-white shadow-lg shadow-[#19B89A]/30"
-                          : "border-white/15 bg-white/[0.04] text-white/80 hover:border-[#19B89A]/60 hover:text-white"
+                          ? "border-[#EA580C] bg-[#EA580C] text-white shadow-lg shadow-[#EA580C]/30"
+                          : "border-white/15 bg-white/[0.04] text-white/80 hover:border-[#EA580C]/60 hover:text-white"
                       }`}
                     >
                       {option.label}
@@ -150,12 +150,12 @@ export function MaturitySimulator() {
       </div>
 
       {done && result && (
-        <div className="animate-digifind-rise mt-8 rounded-[2rem] bg-white p-7 text-[#123B35] shadow-2xl sm:p-9">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C47B3A]">Votre recommandation</p>
+        <div className="animate-digifind-rise mt-8 rounded-[2rem] bg-white p-7 text-[#0F172A] shadow-2xl sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#EA580C]">Votre recommandation</p>
           <h3 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">{result.worst.recommendation.title}</h3>
           <p className="mt-3 max-w-3xl leading-7 text-slate-600">{result.summary}</p>
-          <div className="mt-6 rounded-2xl bg-[#F7F9F7] p-5">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#19B89A]">Aperçu de la solution adaptée</p>
+          <div className="mt-6 rounded-2xl bg-[#F8FAFC] p-5">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#EA580C]">Aperçu de la solution adaptée</p>
             <p className="mt-2 leading-7 text-slate-700">{result.worst.recommendation.preview}</p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -163,14 +163,14 @@ export function MaturitySimulator() {
               href={`https://wa.me/224610007561?text=${whatsappText}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-full bg-[#19B89A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#123B35]"
+              className="inline-flex rounded-lg bg-[#EA580C] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#C2410C]"
             >
               Envoyer ma priorité sur WhatsApp
             </a>
             <button
               type="button"
               onClick={() => setAnswers({})}
-              className="inline-flex rounded-full border border-[#123B35]/20 bg-white px-7 py-4 text-sm font-bold text-[#123B35] transition hover:-translate-y-1 hover:bg-[#F7F9F7]"
+              className="inline-flex rounded-lg border border-[#0F172A]/20 bg-white px-7 py-4 text-sm font-bold text-[#0F172A] transition hover:-translate-y-1 hover:bg-[#F8FAFC]"
             >
               Refaire le diagnostic
             </button>

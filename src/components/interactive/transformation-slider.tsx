@@ -7,10 +7,10 @@ export function TransformationSlider() {
 
   return (
     <div>
-      <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#F7F9F7] shadow-xl">
+      <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#F8FAFC] shadow-xl">
         <div className="absolute inset-0 p-7 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-500">Avant</p>
-          <h3 className="mt-3 max-w-sm text-2xl font-black text-[#123B35]">Le papier décide du rythme.</h3>
+          <h3 className="mt-3 max-w-sm text-2xl font-black text-[#0F172A]">Le papier décide du rythme.</h3>
           <div aria-hidden="true" className="absolute bottom-8 left-7 right-7 grid grid-cols-3 gap-3 sm:left-9 sm:right-auto sm:w-[420px]">
             {["Dossier ?", "Saisie ×2", "Chiffres ?"].map((label, index) => (
               <div key={label} className={`rounded-2xl border border-slate-200 bg-white p-4 text-sm font-bold text-slate-500 shadow-sm ${index === 1 ? "rotate-2" : "-rotate-2"}`}>
@@ -24,10 +24,10 @@ export function TransformationSlider() {
           </div>
         </div>
 
-        <div className="absolute inset-0 bg-[#123B35] p-7 text-white sm:p-9" style={{ clipPath: `inset(0 0 0 ${value}%)` }}>
-          <div aria-hidden="true" className="animate-digifind-scan absolute inset-x-0 top-0 h-24 bg-[#E8B48C]/25" />
+        <div className="absolute inset-0 bg-[#0F172A] p-7 text-white sm:p-9" style={{ clipPath: `inset(0 0 0 ${value}%)` }}>
+          <div aria-hidden="true" className="animate-digifind-scan absolute inset-x-0 top-0 h-24 bg-[#FFEDD5]/25" />
           <div className="relative ml-auto max-w-sm text-right">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#E8B48C]">Après Digifind</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FFEDD5]">Après Digifind</p>
             <h3 className="mt-3 text-2xl font-black">L’organisation pilote.</h3>
           </div>
           <div aria-hidden="true" className="absolute bottom-8 right-7 w-[min(420px,calc(100%-3.5rem))] rounded-[1.5rem] border border-white/15 bg-white/10 p-5 backdrop-blur sm:right-9">
@@ -38,14 +38,14 @@ export function TransformationSlider() {
             ].map(([label, status, width]) => (
               <div key={label} className="mb-4 last:mb-0">
                 <div className="flex justify-between text-xs font-bold text-white/70"><span>{label}</span><span>{status}</span></div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div className={`h-full rounded-full bg-[#19B89A] ${width}`} /></div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div className={`h-full rounded-full bg-[#EA580C] ${width}`} /></div>
               </div>
             ))}
           </div>
         </div>
 
-        <div aria-hidden="true" className="absolute inset-y-0 w-1 bg-[#19B89A] shadow-[0_0_30px_rgba(25,184,154,0.7)]" style={{ left: `${value}%` }} />
-        <div aria-hidden="true" className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#19B89A] text-lg font-black text-white shadow-xl" style={{ left: `${value}%` }}>
+        <div aria-hidden="true" className="absolute inset-y-0 w-1 bg-[#EA580C] shadow-[0_0_30px_rgba(234, 88, 12,0.7)]" style={{ left: `${value}%` }} />
+        <div aria-hidden="true" className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#EA580C] text-lg font-black text-white shadow-xl" style={{ left: `${value}%` }}>
           ↔
         </div>
       </div>
