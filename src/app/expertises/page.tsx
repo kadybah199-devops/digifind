@@ -39,12 +39,12 @@ export default function ExpertisesPage() {
 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {expertiseItems.map((item) => (
             <article key={item.title} className="digifind-card-tilt rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D5E8DF] text-xl font-bold text-[#19B89A]">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F1F5F9] text-xl font-bold text-[#EA580C]">
                 ✓
               </div>
-              <h2 className="text-2xl font-bold text-[#123B35]">{item.title}</h2>
+              <h2 className="text-2xl font-bold text-[#0F172A]">{item.title}</h2>
               <p className="mt-4 text-slate-600">{item.description}</p>
-              <a href="/devis" className="mt-6 inline-flex text-sm font-semibold text-[#123B35] hover:text-[#123B35]">
+              <a href="/devis" className="mt-6 inline-flex text-sm font-semibold text-[#0F172A] hover:text-[#0F172A]">
                 Demander un devis →
               </a>
             </article>
