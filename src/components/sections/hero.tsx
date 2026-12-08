@@ -34,18 +34,17 @@ export function Hero() {
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#EA580C]">PME, ONG et administrations — Guinée</p>
           </div>
           <h1 className="mt-8 max-w-3xl text-[2.55rem] font-black leading-[1.0] sm:text-6xl lg:text-[4.4rem]">
-            Paiements, documents, réponses clients.
-            <span className="serif-accent block text-[#EA580C]">Tout devient retrouvable.</span>
+            Structurez vos processus. <span className="serif-accent block text-[#EA580C]">Automatisez l&apos;essentiel.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-[#475569]">
-            Digifind aide les organisations guinéennes à sortir des cahiers, messages perdus et validations qui traînent : paiements suivis, documents classés et chiffres visibles.
+            Transformez vos cahiers, fichiers dispersés et tâches répétitives en flux simples et fiables, adaptés à votre façon de travailler.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/devis" className="digifind-btn-shadow-copper inline-flex items-center justify-center rounded-lg bg-[#EA580C] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#C2410C]">
-              Demander un devis
+            <Link href="#diagnostic-express" className="digifind-btn-shadow-copper inline-flex items-center justify-center rounded-lg bg-[#EA580C] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#C2410C]">
+              Évaluer mon organisation
             </Link>
-            <Link href="#diagnostic-express" className="digifind-btn-shadow inline-flex items-center justify-center rounded-lg border border-[#0F172A]/20 bg-white/75 px-7 py-4 text-sm font-bold text-[#0F172A] backdrop-blur transition hover:-translate-y-1 hover:bg-white">
-              Tester ma maturité
+            <Link href="#exemples-concrets" className="digifind-btn-shadow inline-flex items-center justify-center rounded-lg border border-[#0F172A]/20 bg-white/75 px-7 py-4 text-sm font-bold text-[#0F172A] backdrop-blur transition hover:-translate-y-1 hover:bg-white">
+              Voir des exemples concrets
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
@@ -75,7 +74,6 @@ export function Hero() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#EA580C]">Pilotage Digifind</p>
                 <h2 className="mt-2 text-xl font-black">Trouver. Comprendre. Réussir.</h2>
               </div>
-              <span className="rounded-full bg-[#EA580C] px-3 py-1 text-xs font-bold text-white">DTF</span>
             </div>
             <div className="mt-6 space-y-4">
               {[
