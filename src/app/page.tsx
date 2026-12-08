@@ -154,7 +154,7 @@ export default function Home() {
                     <span className="text-4xl font-black text-white/25">0{index + 1}</span>
                     <h3 className={`mt-6 ${solution.size} font-black leading-tight`}>{solution.title}</h3>
                     <p className="mt-3 text-base leading-7 text-white/80">{solution.text}</p>
-                    <a href={`https://wa.me/224610007561?text=${encodeURIComponent(`Bonjour Digifind, je veux en savoir plus sur : ${solution.title}.`)}`} target="_blank" rel="noreferrer" className="mt-auto inline-flex w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#123B35] transition hover:-translate-y-1">
+                    <a href={`https://wa.me/224610007561?text=${encodeURIComponent(`Bonjour Digifind, je veux en savoir plus sur : ${solution.title}.`)}`} target="_blank" rel="noreferrer" className="digifind-btn-shadow mt-auto inline-flex w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#123B35] transition hover:-translate-y-1">
                       En parler
                     </a>
                   </article>
@@ -227,7 +227,7 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                  <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20t%C3%A2ches%20r%C3%A9p%C3%A9titives." target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#C47B3A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#19B89A]">Automatiser mes tâches répétitives</a>
+                  <a href="https://wa.me/224610007561?text=Bonjour%20Digifind%2C%20je%20veux%20automatiser%20mes%20t%C3%A2ches%20r%C3%A9p%C3%A9titives." target="_blank" rel="noreferrer" className="digifind-btn-shadow-copper mt-8 inline-flex rounded-full bg-[#C47B3A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#19B89A]">Automatiser mes tâches répétitives</a>
                   <p className="mt-5 text-sm leading-6 text-slate-500">On mesure avant, on automatise, on compare après. Pas de chiffres inventés.</p>
                 </div>
               </Reveal>
@@ -245,7 +245,7 @@ export default function Home() {
                       ["Temps de recherche", "à mesurer"],
                       ["Délai de réponse", "à mesurer"],
                     ].map(([label, value]) => (
-                      <div key={label} className="rounded-2xl bg-[#123B35] p-5 text-white">
+                      <div key={label} className="digifind-section-shadow rounded-2xl bg-[#123B35] p-5 text-white">
                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8B48C]">{label}</p>
                         <p className="mt-2 text-xl font-black">{value}</p>
                       </div>
@@ -300,7 +300,7 @@ export default function Home() {
             <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {dossiers.map((item, index) => (
                 <Reveal key={item.title} delay={index * 90} className={item.offset}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-slate-200 bg-[#F7F9F7] shadow-sm">
+                  <article className="digifind-section-shadow flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-slate-200 bg-[#F7F9F7]">
                     <div className="flex items-center justify-between bg-[#123B35] px-6 py-4">
                       <span className="text-xs font-black uppercase tracking-[0.18em] text-[#E8B48C]">Dossier</span>
                       <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white">{item.title}</span>
