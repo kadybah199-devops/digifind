@@ -50,8 +50,8 @@ export function DigifindAssistant() {
       {open && (
         <section aria-label="Assistant Digifind" className="animate-digifind-rise w-[min(92vw,380px)] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-2xl">
           <div className="flex items-center gap-3 bg-[#123B35] px-5 py-4 text-white">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1">
-              <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-lg">
+              <img src="/digifind-assistant-avatar.svg" alt="Assistante Digifind avec casque et micro" className="h-full w-full object-cover" />
             </span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fermer l’assistant" className="ml-auto rounded-full border border-white/20 px-3 py-1 text-sm hover:bg-white/10">
               ×
@@ -98,9 +98,9 @@ export function DigifindAssistant() {
         </section>
       )}
 
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex h-16 w-16 items-center justify-center rounded-full bg-[#123B35] p-1.5 shadow-2xl transition hover:-translate-y-0.5 hover:bg-[#123B35]">
-        <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-1">
-          <img src="/digifind-mark.svg" alt="" className="h-full w-full object-contain" />
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Ouvrir l’assistant Digifind" className="animate-digifind-pulse flex h-16 w-16 items-center justify-center rounded-full bg-[#123B35] p-1 shadow-[0_16px_40px_rgba(18,59,53,0.45)] transition hover:-translate-y-0.5 hover:bg-[#123B35]">
+        <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
+          <img src="/digifind-assistant-avatar.svg" alt="" className="h-full w-full object-cover" />
         </span>
       </button>
     </div>

@@ -269,3 +269,45 @@ h2, h3 {
 }
 .digifind-coral-glow { box-shadow: 0 24px 70px rgba(196,123,58,0.28); }
 input[type="range"].digifind-range { accent-color: var(--copper); }
+
+/* Retouche 2026-12-08 — netteté, verre miroir, ombres */
+/* Couleurs franches, contrastes renforcés, aucun dégradé */
+:root {
+  --text-soft: #3D4A44;
+}
+body {
+  color: #123B35;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Verre miroir : transparence + flou d'arrière-plan, texte lisible */
+.digifind-glass {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 24px 60px rgba(18, 59, 53, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.digifind-glass-dark {
+  background: rgba(18, 59, 53, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+/* Ombres nettes sur les boutons et le contenu des sections */
+.digifind-btn-shadow {
+  box-shadow: 0 14px 34px rgba(18, 59, 53, 0.22), 0 3px 8px rgba(18, 59, 53, 0.12);
+}
+.digifind-btn-shadow-copper {
+  box-shadow: 0 14px 34px rgba(196, 123, 58, 0.40), 0 3px 8px rgba(196, 123, 58, 0.20);
+}
+.digifind-section-shadow {
+  box-shadow: 0 24px 70px rgba(18, 59, 53, 0.14), 0 4px 14px rgba(18, 59, 53, 0.08);
+}
+.digifind-card-tilt {
+  box-shadow: 0 18px 50px rgba(18, 59, 53, 0.12), 0 3px 10px rgba(18, 59, 53, 0.08);
+}
+.digifind-shell {
+  box-shadow: 0 28px 80px rgba(18, 59, 53, 0.16), 0 6px 18px rgba(18, 59, 53, 0.08);
+}

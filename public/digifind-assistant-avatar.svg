@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Assistante Digifind avec casque et micro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19B89A"/>
+      <stop offset="1" stop-color="#123B35"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bg)"/>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- shoulders -->
+  <path d="M28 108 C30 88 44 82 60 82 C76 82 90 88 92 108 Z" fill="#FFFFFF"/>
+  <!-- head -->
+  <circle cx="60" cy="58" r="22" fill="#F3C9A0"/>
+  <!-- hair -->
+  <path d="M38 56 C38 40 48 32 60 32 C72 32 82 40 82 56 C82 50 76 44 70 44 C74 48 74 52 72 54 C68 44 52 44 48 54 C46 52 46 48 50 44 C44 44 38 50 38 56 Z" fill="#123B35"/>
+  <!-- headset band -->
+  <path d="M36 58 C36 34 48 26 60 26 C72 26 84 34 84 58" fill="none" stroke="#C47B3A" stroke-width="5" stroke-linecap="round"/>
+  <!-- ear cups -->
+  <rect x="30" y="52" width="10" height="18" rx="5" fill="#C47B3A"/>
+  <rect x="80" y="52" width="10" height="18" rx="5" fill="#C47B3A"/>
+  <!-- mic boom -->
+  <path d="M85 70 C85 82 76 88 64 88" fill="none" stroke="#C47B3A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="62" cy="88" r="5" fill="#C47B3A"/>
+  <!-- smile -->
+  <path d="M53 66 Q60 71 67 66" fill="none" stroke="#123B35" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="52" cy="58" r="2" fill="#123B35"/>
+  <circle cx="68" cy="58" r="2" fill="#123B35"/>
+</svg>

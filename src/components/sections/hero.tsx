@@ -41,10 +41,10 @@ export function Hero() {
             Digifind aide les organisations guinéennes à sortir des cahiers, messages perdus et validations qui traînent : paiements suivis, documents classés et chiffres visibles.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/devis" className="inline-flex items-center justify-center rounded-full bg-[#C47B3A] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#C47B3A]/25 transition hover:-translate-y-1">
+            <Link href="/devis" className="digifind-btn-shadow-copper inline-flex items-center justify-center rounded-full bg-[#C47B3A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1">
               Demander un devis
             </Link>
-            <Link href="#diagnostic-express" className="inline-flex items-center justify-center rounded-full border border-[#123B35]/20 bg-white/75 px-7 py-4 text-sm font-bold text-[#123B35] backdrop-blur transition hover:-translate-y-1 hover:bg-white">
+            <Link href="#diagnostic-express" className="digifind-btn-shadow inline-flex items-center justify-center rounded-full border border-[#123B35]/20 bg-white/75 px-7 py-4 text-sm font-bold text-[#123B35] backdrop-blur transition hover:-translate-y-1 hover:bg-white">
               Tester ma maturité
             </Link>
           </div>
@@ -62,14 +62,14 @@ export function Hero() {
             <p className="absolute bottom-4 left-5 right-5 text-sm font-bold leading-6 text-white">Une équipe qui travaille ensemble, pas un logiciel imposé.</p>
           </div>
 
-          <div aria-hidden="true" className="animate-digifind-float absolute -left-4 top-8 hidden rounded-2xl border border-white/60 bg-white/80 px-4 py-3 text-xs font-black text-[#123B35] shadow-xl backdrop-blur sm:block">
+          <div aria-hidden="true" className="digifind-glass animate-digifind-float absolute -left-4 top-8 hidden rounded-2xl px-4 py-3 text-xs font-black text-[#123B35] sm:block">
             <span className="text-[#19B89A]">●</span> Dossier retrouvé
           </div>
-          <div aria-hidden="true" className="animate-digifind-float absolute -right-3 top-1/3 hidden rounded-2xl border border-white/60 bg-white/80 px-4 py-3 text-xs font-black text-[#123B35] shadow-xl backdrop-blur [animation-delay:900ms] sm:block">
+          <div aria-hidden="true" className="digifind-glass animate-digifind-float absolute -right-3 top-1/3 hidden rounded-2xl px-4 py-3 text-xs font-black text-[#123B35] [animation-delay:900ms] sm:block">
             <span className="text-[#C47B3A]">●</span> Relance envoyée
           </div>
 
-          <div className="animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] border border-[#123B35]/10 bg-white/85 p-6 text-[#123B35] shadow-2xl backdrop-blur sm:mx-8">
+          <div className="digifind-glass animate-digifind-float relative z-10 mx-3 -mt-12 rotate-[1.5deg] rounded-[1.8rem] p-6 text-[#123B35] sm:mx-8">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C47B3A]">Pilotage Digifind</p>
@@ -99,7 +99,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="relative mx-3 mb-3 overflow-hidden rounded-[2rem] border border-[#123B35]/10 bg-white/70 py-4 backdrop-blur sm:mx-6">
+      <div aria-hidden="true" className="digifind-glass relative mx-3 mb-3 overflow-hidden rounded-[2rem] py-4 sm:mx-6">
         <div className="animate-digifind-marquee flex w-max gap-10 whitespace-nowrap text-sm font-bold uppercase tracking-[0.24em] text-[#123B35]/55">
           {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, index) => (
             <span key={`${item}-${index}`}>{item}</span>

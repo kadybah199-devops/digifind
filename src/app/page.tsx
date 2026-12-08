@@ -221,7 +221,7 @@ export default function Home() {
                   <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Le suivi des paiements pour récupérer l&apos;argent plus vite, le classement des documents pour ne plus chercher pendant des heures, et les réponses clients préparées pour ne plus faire attendre. Digifind choisit avec vous l&apos;automatisation qui fait gagner le plus de temps et d&apos;argent.</p>
                   <div className="mt-8 space-y-3">
                     {["Paiement suivi", "Document retrouvé", "Client répondu"].map((step, index) => (
-                      <div key={step} className="flex items-center gap-4 rounded-2xl border border-[#123B35]/10 bg-white/80 px-5 py-4 shadow-sm">
+                      <div key={step} className="digifind-glass flex items-center gap-4 rounded-2xl px-5 py-4">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#123B35] text-sm font-black text-[#E8B48C]">0{index + 1}</span>
                         <span className="font-black text-[#123B35]">{step}</span>
                       </div>
@@ -342,7 +342,7 @@ export default function Home() {
               <div className="grid gap-6">
                 {articles.slice(1).map((article, index) => (
                   <Reveal key={article.slug} delay={index * 90}>
-                    <Link href={`/blog/${article.slug}`} className="group flex h-full flex-col justify-between rounded-[2rem] border border-[#123B35]/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                    <Link href={`/blog/${article.slug}`} className="digifind-section-shadow group flex h-full flex-col justify-between rounded-[2rem] border border-[#123B35]/10 bg-white p-7 transition hover:-translate-y-1">
                       <div>
                         <span className="rounded-full bg-[#D5E8DF] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#123B35]">{article.category}</span>
                         <h3 className="mt-4 text-2xl font-black leading-tight text-[#123B35]">{article.title}</h3>
