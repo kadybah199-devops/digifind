@@ -22,6 +22,15 @@ export function PilotBadge() {
   return <StatusBadge status="developpement" label="En développement · Programme pilote ouvert" />;
 }
 
+export function PilotOpenBadge() {
+  return (
+    <span className="pilot-open-badge">
+      <span className="dot" aria-hidden="true" />
+      Programme pilote ouvert
+    </span>
+  );
+}
+
 export type Product = {
   slug: string;
   name: string;

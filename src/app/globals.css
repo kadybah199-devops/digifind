@@ -256,6 +256,53 @@ h3 {
 }
 .status-prochainement .dot { background: var(--graphite-soft); }
 
+/* Badge pilote renforcé — accueil et appels à candidature */
+.pilot-open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1rem;
+  border-radius: 999px;
+  background: var(--copper-dark);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -12px rgba(154, 90, 54, 0.85);
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.pilot-open-badge .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+/* Points d'ancrage visuels sobres */
+.icon-anchor {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(184, 115, 77, 0.38);
+  border-radius: 999px;
+  background: rgba(214, 167, 131, 0.28);
+  color: var(--emerald-deep);
+}
+.icon-anchor-dark {
+  border-color: rgba(214, 167, 131, 0.5);
+  background: rgba(244, 241, 233, 0.08);
+  color: var(--soft-copper);
+}
+.icon-anchor-small {
+  width: 44px;
+  height: 44px;
+}
+
 /* Étiquette maquette */
 .maquette-tag {
   display: inline-flex;

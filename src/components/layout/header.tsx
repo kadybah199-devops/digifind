@@ -7,7 +7,7 @@ import { useState } from "react";
 const navItems = [
   { label: "Accueil", href: "/" },
   { label: "Nos logiciels", href: "/logiciels" },
-  { label: "Solutions sur mesure", href: "/solutions-sur-mesure" },
+  { label: "Solutions", href: "/solutions-sur-mesure" },
   { label: "Conseil", href: "/conseil" },
   { label: "À propos", href: "/a-propos" },
   { label: "Ressources", href: "/ressources" },
@@ -48,13 +48,13 @@ export function Header() {
 
         <div className="hidden shrink-0 xl:block">
           <Link href="/contact" className="btn-primary">
-            Demander une démonstration
+            Demander une démo
           </Link>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/contact" className="btn-primary !min-h-[42px] !px-4 !py-2 text-sm">
-            Démonstration
+          <Link href="/contact" className="btn-primary !min-h-[42px] whitespace-nowrap !px-3 !py-2 text-sm sm:!px-4">
+            Demander une démo
           </Link>
           <button
             type="button"
@@ -87,7 +87,7 @@ export function Header() {
               </Link>
             ))}
             <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-primary mt-2 sm:col-span-2">
-              Demander une démonstration
+              Demander une démo
             </Link>
           </div>
         </nav>
