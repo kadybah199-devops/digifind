@@ -21,6 +21,8 @@ import {
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Reveal } from "@/components/interactive/reveal";
+import { HeroMedia } from "@/components/interactive/hero-media";
+import { ScrollProgress } from "@/components/interactive/scroll-progress";
 import { PilotOpenBadge, pilotContactHref, products } from "@/components/products";
 import { blogPosts } from "@/lib/blog-content";
 
@@ -37,12 +39,16 @@ const homeProducts = [
   {
     product: products.find((product) => product.slug === "msp")!,
     icon: FileCheck,
+    image: "/motion/msp-terrain.svg",
+    imageAlt: "Technicien informatique en intervention sur un parc d’ordinateurs",
     problem: "Contrats, parc et heures facturables : la rentabilité client reste masquée.",
     promise: "Centralisez contrats, interventions et équipements pour voir ce qui est rentable.",
   },
   {
     product: products.find((product) => product.slug === "siteops")!,
     icon: MapPinned,
+    image: "/motion/siteops-terrain.svg",
+    imageAlt: "Superviseure coordonnant une équipe de services sur le terrain",
     problem: "Équipes dispersées et contrôles non tracés : qui a fait quoi, et quand ?",
     promise: "Suivez chaque site avec des preuves d’intervention claires, même en mobilité.",
   },
@@ -132,18 +138,19 @@ function SectionHeading({
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main>
         {/* 1 — Hero : le programme pilote devient l’action principale */}
         <section className="relative overflow-hidden border-b border-[#E0D8C4]">
-          <div className="pointer-events-none absolute -right-20 top-10 hidden grid-cols-2 gap-3 opacity-25 lg:grid" aria-hidden="true">
+          <div className="pointer-events-none absolute -right-20 top-10 hero-modules hidden grid-cols-2 gap-3 opacity-25 lg:grid" aria-hidden="true">
             <span className="h-16 w-16 rounded-2xl border-2 border-[#087F68]" />
             <span className="h-16 w-16 rounded-2xl bg-[#D6A783]" />
             <span className="h-16 w-16 rounded-2xl bg-[#073F35]" />
             <span className="h-16 w-16 rounded-2xl border-2 border-[#B8734D]" />
           </div>
           <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 pb-24 pt-16 sm:px-6 lg:grid-cols-[1.22fr_0.98fr] lg:px-8 lg:pb-24 lg:pt-20">
-            <div className="animate-digifind-rise">
+            <div className="hero-stagger">
               <p className="eyebrow">Logiciels métier · Conakry</p>
               <h1 className="mt-6 max-w-3xl lg:text-[56px] lg:leading-[1.08]">
                 Pilotez vos opérations avec des outils taillés pour votre métier.
@@ -164,19 +171,9 @@ export default function Home() {
 
             <div className="animate-digifind-rise relative pb-24 [animation-delay:120ms] sm:pb-20">
               <div className="overflow-hidden rounded-[1.5rem] border border-[#E0D8C4] shadow-[0_28px_70px_-24px_rgba(7,63,53,0.35)]">
-                <img
-                  src="/photos/hero-equipe-960.svg"
-                  srcSet="/photos/hero-equipe-640.svg 640w, /photos/hero-equipe-960.svg 960w, /photos/hero-equipe-1280.svg 1280w"
-                  sizes="(max-width: 1023px) calc(100vw - 2rem), 42vw"
-                  width="1280"
-                  height="853"
-                  fetchPriority="high"
-                  decoding="async"
-                  alt="Professionnels africains travaillant ensemble dans un bureau"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <HeroMedia />
               </div>
-              <div className="card absolute bottom-0 left-4 right-4 px-6 py-6 shadow-[0_24px_55px_-24px_rgba(7,63,53,0.45)] sm:left-8 sm:right-8 lg:-left-8">
+              <div className="card hero-float-card absolute bottom-0 left-4 right-4 px-6 py-6 shadow-[0_24px_55px_-24px_rgba(7,63,53,0.45)] sm:left-8 sm:right-8 lg:-left-8">
                 <p className="font-ui text-base font-bold text-[#073F35]">DigiFind MSP · DigiFind SiteOps</p>
                 <div className="mt-4">
                   <PilotOpenBadge />
@@ -203,9 +200,13 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
-            {homeProducts.map(({ product, icon: Icon, problem, promise }, index) => (
+            {homeProducts.map(({ product, icon: Icon, image, imageAlt, problem, promise }, index) => (
               <Reveal key={product.slug} delay={index * 100} className="h-full">
-                <article className="card card-hover flex h-full flex-col p-8 sm:p-10">
+                <article className="card card-hover flex h-full flex-col overflow-hidden">
+                  <div className="card-media">
+                    <img src={image} alt={imageAlt} width="960" height="640" loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-8 sm:p-10">
                   <div className="flex flex-wrap items-start justify-between gap-5">
                     <span className="icon-anchor" aria-hidden="true">
                       <Icon className="h-7 w-7" strokeWidth={1.7} />
@@ -227,6 +228,7 @@ export default function Home() {
                     <Link href={`/produits/${product.slug}`} className="btn-tertiary">
                       Découvrir le produit <span className="btn-arrow" aria-hidden="true">→</span>
                     </Link>
+                  </div>
                   </div>
                 </article>
               </Reveal>
@@ -404,7 +406,12 @@ export default function Home() {
                 <span className="h-20 w-20 rounded-3xl border-2 border-[#D6A783]" />
               </div>
               <div className="relative">
-                <img src="/digifind-logo-ivoire.svg" alt="" className="mx-auto h-14 w-14" />
+                <div className="modules-assemble mx-auto grid h-14 w-14 grid-cols-2 gap-1.5" aria-hidden="true">
+                  <span className="rounded-md bg-[#F4F1E9]" />
+                  <span className="rounded-md bg-[#D6A783]" />
+                  <span className="rounded-md bg-[#087F68]" />
+                  <span className="rounded-md border-2 border-[#D6A783]" />
+                </div>
                 <h2 className="mx-auto mt-8 max-w-3xl !text-[#F4F1E9]">Pas sûr de l’outil qu’il vous faut ?</h2>
                 <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#F4F1E9]/80">
                   Décrivez votre besoin : nous vous orienterons vers la voie la plus pertinente, sans promesse inutile.

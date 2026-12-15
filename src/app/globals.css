@@ -343,29 +343,176 @@ h3 {
   background: #FFFFFF;
 }
 
-/* Animations discrètes */
+/* ============================================================
+   Motion design — élégant, utile, jamais décoratif gratuit.
+   Tout est désactivé sous prefers-reduced-motion (bas de fichier).
+   ============================================================ */
 @keyframes digifind-rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-digifind-rise { animation: digifind-rise 0.8s ease-out both; }
+.animate-digifind-rise { animation: digifind-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Entrée en cascade du hero : surtitre, titre, texte, boutons */
+.hero-stagger > * { animation: digifind-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.hero-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.hero-stagger > *:nth-child(3) { animation-delay: 240ms; }
+.hero-stagger > *:nth-child(4) { animation-delay: 360ms; }
+
+/* Modules décoratifs du hero : assemblage doux à l'arrivée */
+@keyframes digifind-module-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-modules > span { animation: digifind-module-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-modules > span:nth-child(1) { animation-delay: 200ms; }
+.hero-modules > span:nth-child(2) { animation-delay: 320ms; }
+.hero-modules > span:nth-child(3) { animation-delay: 440ms; }
+.hero-modules > span:nth-child(4) { animation-delay: 560ms; }
+
+/* Média hero : parallaxe douce + fondu photo vers vidéo */
+.hero-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.hero-media > img {
+  transform: translateY(var(--parallax, 0px)) scale(1.04);
+  transition: opacity 0.8s ease;
+  will-change: transform;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateY(var(--parallax, 0px)) scale(1.04);
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+.hero-video.is-ready { opacity: 1; }
+
+/* Carte flottante du hero : elle se pose en douceur */
+@keyframes digifind-settle {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-float-card { animation: digifind-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 550ms both; }
+
+/* Badge pilote : un seul pulse subtil à l'arrivée, jamais en boucle */
+@keyframes digifind-badge-pulse {
+  0% { box-shadow: 0 10px 24px -12px rgba(154, 90, 54, 0.85), 0 0 0 0 rgba(184, 115, 77, 0.55); }
+  100% { box-shadow: 0 10px 24px -12px rgba(154, 90, 54, 0.85), 0 0 0 18px rgba(184, 115, 77, 0); }
+}
+.hero-float-card .pilot-open-badge { animation: digifind-badge-pulse 1.1s ease-out 1.2s 1 both; }
 @keyframes digifind-pulse-ring {
   0% { box-shadow: 0 0 0 0 rgba(8, 127, 104, 0.45); }
   70% { box-shadow: 0 0 0 16px rgba(8, 127, 104, 0); }
   100% { box-shadow: 0 0 0 0 rgba(8, 127, 104, 0); }
 }
 .animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
+
+/* Ligne de progression de lecture, cuivre */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Révélations au scroll (scrollcraft) */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(30px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
+/* Le filet cuivre se dessine quand la section apparaît */
+.reveal .rule-copper {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+.reveal.is-visible .rule-copper { transform: scaleX(1); }
+/* Les icônes s'allument en cascade dans la grille */
+.reveal .icon-anchor {
+  transform: scale(0.82);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 200ms, opacity 0.5s ease 200ms;
+}
+.reveal.is-visible .icon-anchor { transform: scale(1); opacity: 1; }
+/* La numérotation 01-04 glisse et se pose */
+.reveal .num-copper {
+  display: inline-block;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 300ms, opacity 0.6s ease 300ms;
+}
+.reveal.is-visible .num-copper { transform: translateY(0); opacity: 1; }
+
+/* Images des cartes produits : zoom lent au survol */
+.card-media { overflow: hidden; }
+.card-media img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .card-media img { transform: scale(1.05); }
+
+/* Micro-interactions boutons et liens */
+.btn-primary:active, .btn-secondary:active { transform: translateY(0) scale(0.98); }
+.btn-primary .btn-arrow, .btn-secondary .btn-arrow { transition: transform 0.25s ease; }
+.btn-primary:hover .btn-arrow { transform: translateX(4px); }
+.btn-tertiary { position: relative; padding-bottom: 3px; }
+.btn-tertiary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-tertiary:hover { text-decoration: none; }
+.btn-tertiary:hover::after { transform: scaleX(1); }
+
+/* Logo Modules de l'appel final : les carrés s'assemblent au scroll */
+@keyframes digifind-assemble {
+  from { opacity: 0; transform: translateY(12px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reveal .modules-assemble > span { opacity: 0; }
+.reveal.is-visible .modules-assemble > span {
+  animation: digifind-assemble 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal.is-visible .modules-assemble > span:nth-child(1) { animation-delay: 100ms; }
+.reveal.is-visible .modules-assemble > span:nth-child(2) { animation-delay: 220ms; }
+.reveal.is-visible .modules-assemble > span:nth-child(3) { animation-delay: 340ms; }
+.reveal.is-visible .modules-assemble > span:nth-child(4) { animation-delay: 460ms; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-digifind-rise, .animate-digifind-pulse { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-digifind-rise, .animate-digifind-pulse, .hero-stagger > *,
+  .hero-modules > span, .hero-float-card,
+  .hero-float-card .pilot-open-badge,
+  .reveal.is-visible .modules-assemble > span { animation: none; }
+  .reveal, .reveal .rule-copper, .reveal .icon-anchor, .reveal .num-copper {
+    opacity: 1; transform: none; transition: none;
+  }
+  .hero-media > img, .hero-video { transform: none; transition: none; }
+  .card-media img, .card-hover, .btn-tertiary { transition: none; }
+  .scroll-progress { display: none; }
   html { scroll-behavior: auto; }
 }
