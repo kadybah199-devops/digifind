@@ -7,9 +7,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { StatusBadge } from "@/components/products";
 
 export const metadata: Metadata = {
-  title: "À propos — DigiFind",
+  title: "À propos de DigiFind, éditeur de logiciel à Conakry",
   description:
-    "DigiFind est un éditeur de solutions numériques métier basé à Conakry : logiciels propriétaires, solutions sur mesure, conseil et formation en développement. La technologie au service de votre métier.",
+    "DigiFind est un éditeur de logiciel basé à Conakry : logiciels métier, solutions sur mesure et conseil pour les entreprises et organisations en Guinée.",
 };
 
 const poles = [

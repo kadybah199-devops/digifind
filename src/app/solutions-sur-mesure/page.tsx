@@ -6,9 +6,9 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/interactive/reveal";
 
 export const metadata: Metadata = {
-  title: "Solutions sur mesure — DigiFind",
+  title: "Développement d’application sur mesure à Conakry",
   description:
-    "Développement d'applications spécifiques, intégration de solutions existantes et déploiement : DigiFind construit l'outil adapté à votre métier, à votre budget et à vos équipes.",
+    "Développement d’application sur mesure à Conakry : DigiFind crée et intègre des outils adaptés à votre métier, à votre budget et à vos équipes en Guinée.",
 };
 
 const offres = [

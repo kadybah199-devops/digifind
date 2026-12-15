@@ -6,9 +6,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { FormStatus } from "@/components/forms/form-status";
 
 export const metadata: Metadata = {
-  title: "Rendez-vous — DigiFind",
+  title: "Rendez-vous avec DigiFind à Conakry",
   description:
-    "Planifiez un échange avec DigiFind, éditeur de solutions numériques métier à Conakry : diagnostic, logiciel métier, développement sur mesure ou conseil.",
+    "Planifiez un échange avec DigiFind à Conakry : programme pilote, logiciel métier, développement d’application sur mesure ou conseil en digitalisation.",
 };
 
 const preparations = [

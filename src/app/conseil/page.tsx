@@ -7,9 +7,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { StatusBadge } from "@/components/products";
 
 export const metadata: Metadata = {
-  title: "Conseil — DigiFind",
+  title: "Conseil en digitalisation d’entreprise en Guinée",
   description:
-    "Diagnostic, organisation et choix technologiques : DigiFind Consulting vous aide à décider avant d'investir, en partant de vos besoins métier et de votre budget.",
+    "Conseil en digitalisation d’entreprise en Guinée : diagnostic, organisation et choix technologiques alignés sur vos besoins métier et votre budget, avant d’investir.",
 };
 
 const domaines = [

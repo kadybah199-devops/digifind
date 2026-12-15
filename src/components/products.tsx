@@ -9,13 +9,17 @@ const statusLabels: Record<ProductStatus, string> = {
   prochainement: "Prochainement",
 };
 
-export function StatusBadge({ status }: { status: ProductStatus }) {
+export function StatusBadge({ status, label }: { status: ProductStatus; label?: string }) {
   return (
     <span className={`status-badge status-${status}`}>
       <span className="dot" aria-hidden="true" />
-      {statusLabels[status]}
+      {label ?? statusLabels[status]}
     </span>
   );
+}
+
+export function PilotBadge() {
+  return <StatusBadge status="developpement" label="En développement · Programme pilote ouvert" />;
 }
 
 export type Product = {
@@ -23,8 +27,12 @@ export type Product = {
   name: string;
   sector: string;
   problem: string;
+  promise: string;
   summary: string;
   status: ProductStatus;
+  pilotCta: string;
+  contactSubject: string;
+  whatsappText: string;
 };
 
 export const products: Product[] = [
@@ -33,22 +41,42 @@ export const products: Product[] = [
     name: "DigiFind MSP",
     sector: "Prestataires informatiques",
     problem:
-      "Contrats clients, équipements couverts, interventions incluses ou facturables, maintenance préventive : tout est suivi à la main, et la rentabilité de chaque contrat reste invisible.",
+      "Contrats de maintenance, parc matériel, heures incluses ou facturables : le suivi manuel masque la rentabilité réelle de chaque client.",
+    promise:
+      "Centralisez vos contrats, interventions et équipements pour savoir exactement ce qui est rentable.",
     summary:
       "La plateforme de gestion commerciale et opérationnelle des prestataires informatiques : contrats, parc client, demandes d'assistance, maintenance préventive et pilotage par client.",
     status: "developpement",
+    pilotCta: "Rejoindre le pilote MSP →",
+    contactSubject: "Candidature au programme pilote DigiFind MSP",
+    whatsappText:
+      "Bonjour DigiFind, je souhaite rejoindre le programme pilote DigiFind MSP. Voici mon activité et mon besoin : ",
   },
   {
     slug: "siteops",
     name: "DigiFind SiteOps",
     sector: "Services multisites",
     problem:
-      "Équipes réparties sur plusieurs sites, prestations à prouver, contrôles oubliés : le dirigeant ne sait pas ce qui a réellement été fait, par qui, ni quand.",
+      "Équipes dispersées sur plusieurs sites, rondes ou contrôles non tracés : difficile de vérifier qui a fait quoi et quand.",
+    promise:
+      "Suivez l'exécution terrain site par site avec des preuves d'intervention claires, même en mobilité.",
     summary:
       "La gestion des équipes, des sites et des prestations réalisées sur le terrain : planning, checklists, preuves d'exécution et rapports pour vos clients.",
     status: "developpement",
+    pilotCta: "Rejoindre le pilote SiteOps →",
+    contactSubject: "Candidature au programme pilote DigiFind SiteOps",
+    whatsappText:
+      "Bonjour DigiFind, je souhaite rejoindre le programme pilote DigiFind SiteOps. Voici mon activité et mon besoin : ",
   },
 ];
+
+export function pilotContactHref(product: Product) {
+  return `/contact?objet=${encodeURIComponent(product.contactSubject)}&service=${encodeURIComponent("Programme pilote")}`;
+}
+
+export function pilotWhatsappHref(product: Product) {
+  return `https://wa.me/224610007561?text=${encodeURIComponent(product.whatsappText)}`;
+}
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
@@ -57,12 +85,20 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <span className="num-copper text-3xl" aria-hidden="true">
           0{index + 1}
         </span>
-        <StatusBadge status={product.status} />
+        <PilotBadge />
       </div>
       <p className="eyebrow mt-6">{product.sector}</p>
       <h3 className="mt-2 text-2xl">{product.name}</h3>
-      <p className="mt-3 leading-7 text-[#4C5A54]">{product.problem}</p>
-      <div className="mt-auto pt-7">
+      <p className="mt-3 leading-7 text-[#4C5A54]">
+        <strong className="text-[#073F35]">Problème :</strong> {product.problem}
+      </p>
+      <p className="mt-3 leading-7 text-[#4C5A54]">
+        <strong className="text-[#073F35]">Promesse :</strong> {product.promise}
+      </p>
+      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+        <Link href={pilotContactHref(product)} className="btn-tertiary">
+          {product.pilotCta}
+        </Link>
         <Link href={`/produits/${product.slug}`} className="btn-tertiary">
           Découvrir le produit <span className="btn-arrow" aria-hidden="true">→</span>
         </Link>

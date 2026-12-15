@@ -7,9 +7,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { blogPosts } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
-  title: "Ressources — DigiFind",
+  title: "Ressources sur la digitalisation des entreprises en Guinée",
   description:
-    "Articles courts et concrets sur les logiciels métier, l'organisation et les choix technologiques, par DigiFind, éditeur de solutions numériques métier à Conakry.",
+    "Guides et articles concrets sur la digitalisation des entreprises en Guinée : logiciels métier, organisation, productivité et choix technologiques.",
 };
 
 export default function RessourcesPage() {

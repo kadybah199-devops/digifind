@@ -6,9 +6,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { ProductCard, StatusBadge, products, type ProductStatus } from "@/components/products";
 
 export const metadata = {
-  title: "Nos logiciels — DigiFind",
+  title: "Nos logiciels métier en Guinée",
   description:
-    "Le catalogue DigiFind : des logiciels métier spécialisés, avec leur statut réel. DigiFind MSP et DigiFind SiteOps sont en développement ; aucun produit n'est encore commercialisé.",
+    "Découvrez les logiciels métier DigiFind en Guinée : gestion des interventions, contrats et équipes multisites. DigiFind MSP et SiteOps sont en développement, programme pilote ouvert.",
 };
 
 const statuses: { status: ProductStatus; meaning: string }[] = [
@@ -102,8 +102,8 @@ export default function LogicielsPage() {
             <Reveal delay={150}>
               <p className="mt-10 max-w-3xl leading-8 text-[#4C5A54]">
                 Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent tous les deux le statut{" "}
-                <strong className="text-[#073F35]">« En développement »</strong>. Quand un produit passera en pilote,
-                puis en disponibilité commerciale, son statut changera ici — et seulement à ce moment-là.
+                <strong className="text-[#073F35]">« En développement · Programme pilote ouvert »</strong>. Les
+                candidatures pilotes sont ouvertes, mais aucun des deux produits n&apos;est encore commercialisé.
               </p>
             </Reveal>
           </div>

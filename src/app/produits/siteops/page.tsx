@@ -3,13 +3,15 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/interactive/reveal";
-import { ProductMockup, StatusBadge } from "@/components/products";
+import { PilotBadge, ProductMockup, pilotContactHref, pilotWhatsappHref, products } from "@/components/products";
 
 export const metadata = {
-  title: "DigiFind SiteOps — Équipes et sites multisites | DigiFind",
+  title: "DigiFind SiteOps — Suivi des équipes et sites en Guinée",
   description:
-    "DigiFind SiteOps, en développement : la gestion des équipes, des sites et des prestations réalisées sur le terrain — planning, checklists, preuves d'exécution et rapports pour les services multisites.",
+    "DigiFind SiteOps, en développement en Guinée : suivi des équipes multisites, planning, checklists, preuves d'exécution et rapports terrain. Programme pilote ouvert aux entreprises de services.",
 };
+
+const product = products[1];
 
 const questions = [
   {
@@ -57,22 +59,23 @@ export default function SiteOpsPage() {
           title="DigiFind SiteOps"
           accent="— savoir ce qui a été fait, partout."
           text="La gestion des équipes, des sites et des prestations réalisées sur le terrain pour les entreprises de nettoyage, d'entretien de bâtiments et de maintenance de locaux qui interviennent sur plusieurs sites."
+          badge={<PilotBadge />}
         />
 
         <section className="border-b border-[#E0D8C4] bg-[#FBF9F3]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-5 px-4 py-8 sm:px-6 lg:px-8">
-            <StatusBadge status="developpement" />
+            <PilotBadge />
             <p className="max-w-2xl leading-7 text-[#4C5A54]">
               <strong className="text-[#073F35]">DigiFind SiteOps est en développement</strong> : il n&apos;est pas
               encore commercialisé et aucun tarif n&apos;est annoncé. Il viendra après la validation commerciale de
               notre premier produit, DigiFind MSP.
             </p>
             <div className="flex flex-wrap gap-4 sm:ml-auto">
-              <Link href="/contact" className="btn-primary">
-                Demander une démonstration
+              <Link href={pilotContactHref(product)} className="btn-primary">
+                Rejoindre le pilote SiteOps
               </Link>
-              <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="btn-secondary">
-                Écrire sur WhatsApp
+              <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
+                Candidature pilote sur WhatsApp
               </a>
             </div>
           </div>
@@ -193,20 +196,21 @@ export default function SiteOpsPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <StatusBadge status="developpement" />
+                <PilotBadge />
                 <h2 className="mt-6 text-3xl sm:text-4xl">
                   Vous gérez des équipes sur plusieurs sites ?
                 </h2>
                 <p className="mt-5 leading-8 text-[#4C5A54]">
-                  Racontez-nous comment vous prouvez aujourd&apos;hui vos prestations à vos clients. Vos retours
-                  prépareront la conception de DigiFind SiteOps, dès que notre premier produit aura fait ses preuves.
+                  Rejoignez le programme pilote et racontez-nous comment vous prouvez aujourd&apos;hui vos prestations
+                  à vos clients. Vos retours prépareront la conception de DigiFind SiteOps, dès que notre premier
+                  produit aura fait ses preuves.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  <Link href="/contact" className="btn-primary">
-                    Demander une démonstration
+                  <Link href={pilotContactHref(product)} className="btn-primary">
+                    Rejoindre le pilote SiteOps
                   </Link>
-                  <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="btn-secondary">
-                    Écrire sur WhatsApp
+                  <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
+                    Candidature pilote sur WhatsApp
                   </a>
                 </div>
               </div>

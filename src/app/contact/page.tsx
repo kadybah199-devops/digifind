@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/sections/page-hero";
@@ -6,12 +7,53 @@ import { Reveal } from "@/components/interactive/reveal";
 import { FormStatus } from "@/components/forms/form-status";
 
 export const metadata: Metadata = {
-  title: "Contact — DigiFind",
+  title: "Contact à Conakry",
   description:
-    "Contactez DigiFind, éditeur de solutions numériques métier à Conakry : logiciels, solutions sur mesure et conseil. Réponse sur WhatsApp du lundi au vendredi.",
+    "Contactez DigiFind, éditeur de logiciel à Conakry : programme pilote, logiciels métier, développement sur mesure, intégration et conseil pour les entreprises en Guinée.",
 };
 
-export default function ContactPage() {
+type ContactSearchParams = {
+  objet?: string | string[];
+  service?: string | string[];
+};
+
+function firstValue(value: string | string[] | undefined, maxLength: number) {
+  const text = Array.isArray(value) ? value[0] : value;
+  return text?.trim().slice(0, maxLength) ?? "";
+}
+
+export default function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<ContactSearchParams>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <>
+          <Header />
+          <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+            <p className="eyebrow">Contact</p>
+            <h1 className="mt-5">Parlons de votre métier.</h1>
+          </main>
+          <Footer />
+        </>
+      }
+    >
+      <ContactContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ContactContent({
+  searchParams,
+}: {
+  searchParams: Promise<ContactSearchParams>;
+}) {
+  const params = await searchParams;
+  const subject = firstValue(params.objet, 160);
+  const service = firstValue(params.service, 80) || "Contact";
+  const isPilot = service === "Programme pilote";
   return (
     <>
       <Header />
@@ -76,8 +118,9 @@ export default function ContactPage() {
                 <FormStatus kind="contact" className="card p-7 sm:p-9">
                   <h2>Écrivez-nous</h2>
                   <p className="mt-3 leading-7 text-[#4C5A54]">
-                    Quelques lignes sur votre activité et ce que vous cherchez
-                    à améliorer suffisent pour commencer.
+                    {isPilot
+                      ? "Présentez votre activité, vos sites ou contrats actuels et ce que vous souhaitez tester pendant le programme pilote."
+                      : "Quelques lignes sur votre activité et ce que vous cherchez à améliorer suffisent pour commencer."}
                   </p>
 
                   <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -132,6 +175,7 @@ export default function ContactPage() {
                         maxLength={160}
                         className="field"
                         placeholder="Par exemple : un outil pour suivre nos interventions"
+                        defaultValue={subject}
                       />
                     </div>
                   </div>
@@ -149,7 +193,7 @@ export default function ContactPage() {
                       placeholder="Décrivez votre activité, votre besoin et ce qui bloque aujourd'hui…"
                     />
                   </div>
-                  <input type="hidden" name="service" value="Contact" />
+                  <input type="hidden" name="service" value={service} />
                 </FormStatus>
               </Reveal>
             </div>

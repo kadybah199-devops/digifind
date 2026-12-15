@@ -2,13 +2,15 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Reveal } from "@/components/interactive/reveal";
-import { ProductMockup, StatusBadge } from "@/components/products";
+import { PilotBadge, ProductMockup, pilotContactHref, pilotWhatsappHref, products } from "@/components/products";
 
 export const metadata = {
-  title: "DigiFind MSP — Gestion des prestataires informatiques | DigiFind",
+  title: "DigiFind MSP — Logiciel de gestion des interventions en Guinée",
   description:
-    "DigiFind MSP, en développement : la plateforme de gestion commerciale et opérationnelle des prestataires informatiques — contrats, équipements couverts, interventions incluses ou facturables, maintenance préventive et rentabilité par client.",
+    "DigiFind MSP, logiciel de gestion des interventions en Guinée pour prestataires informatiques : contrats, équipements couverts, prestations incluses ou facturables et rentabilité par client. Programme pilote ouvert.",
 };
+
+const product = products[0];
 
 const problems = [
   {
@@ -66,7 +68,7 @@ export default function MspPage() {
             <div className="grid items-center gap-12 lg:grid-cols-2">
               <div className="animate-digifind-rise">
                 <div className="flex flex-wrap items-center gap-4">
-                  <StatusBadge status="developpement" />
+                  <PilotBadge />
                   <p className="eyebrow">Prestataires informatiques</p>
                 </div>
                 <h1 className="mt-6">
@@ -84,11 +86,11 @@ export default function MspPage() {
                   conception en cours.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Link href="/contact" className="btn-primary">
-                    Demander une démonstration
+                  <Link href={pilotContactHref(product)} className="btn-primary">
+                    Rejoindre le pilote MSP
                   </Link>
-                  <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="btn-secondary">
-                    Écrire sur WhatsApp
+                  <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
+                    Candidature pilote sur WhatsApp
                   </a>
                 </div>
               </div>
@@ -234,23 +236,22 @@ export default function MspPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-wrap items-center gap-4">
-                <StatusBadge status="developpement" />
+                <PilotBadge />
                 <p className="eyebrow-on-dark">Prestataires informatiques</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl !text-[#F4F1E9] sm:text-4xl">
                 Votre problème principal, ce sont les contrats ou les tickets ?
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#D6A783]">
-                Votre réponse décide de la suite du produit. Demandez une démonstration de la conception en cours, ou
-                écrivez-nous directement : nous cherchons des prestataires prêts à confronter le concept à leur
-                réalité.
+                Votre réponse décide de la suite du produit. Rejoignez le programme pilote pour confronter le concept
+                à votre réalité, ou écrivez-nous directement sur WhatsApp.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact" className="btn-on-dark">
-                  Demander une démonstration
+                <Link href={pilotContactHref(product)} className="btn-on-dark">
+                  Rejoindre le pilote MSP
                 </Link>
-                <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="btn-secondary">
-                  Écrire sur WhatsApp
+                <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
+                  Candidature pilote sur WhatsApp
                 </a>
               </div>
             </Reveal>

@@ -13,11 +13,11 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "DigiFind | Éditeur de solutions numériques métier",
+    default: "Éditeur de logiciel Conakry | DigiFind",
     template: "%s | DigiFind",
   },
   description:
-    "DigiFind conçoit, développe et commercialise des applications professionnelles adaptées aux métiers des entreprises et des organisations. La technologie au service de votre métier.",
+    "DigiFind, éditeur de logiciel à Conakry, conçoit des applications métier pour les entreprises en Guinée. La technologie au service de votre métier.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

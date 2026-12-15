@@ -6,9 +6,9 @@ import { Reveal } from "@/components/interactive/reveal";
 import { FormStatus } from "@/components/forms/form-status";
 
 export const metadata: Metadata = {
-  title: "Demande de devis — DigiFind",
+  title: "Demande de devis logiciel à Conakry",
   description:
-    "Décrivez votre besoin métier : DigiFind, éditeur de solutions numériques à Conakry, revient avec une première étape adaptée à votre budget.",
+    "Demandez un devis à DigiFind à Conakry pour un logiciel métier, une application sur mesure, une intégration ou un conseil en digitalisation en Guinée.",
 };
 
 const etapes = [

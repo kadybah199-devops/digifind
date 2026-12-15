@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Reveal } from "@/components/interactive/reveal";
-import { ProductCard, StatusBadge, products } from "@/components/products";
+import { PilotBadge, ProductCard, products } from "@/components/products";
 import { blogPosts } from "@/lib/blog-content";
+
+export const metadata: Metadata = {
+  title: { absolute: "Éditeur de logiciel Conakry | DigiFind" },
+  description:
+    "DigiFind, éditeur de logiciel à Conakry, conçoit des applications métier pour piloter opérations et équipes en Guinée : gestion en GNF, connexions irrégulières et suivi clair.",
+};
 
 const pourquoi = [
   {
@@ -24,38 +32,40 @@ const pourquoi = [
   },
 ];
 
-const poles = [
+const disponibleMaintenant = [
   {
-    name: "DigiFind Products",
-    text: "Nos logiciels propriétaires, commercialisés par abonnement, avec démonstrations et accompagnement au déploiement.",
-    status: "developpement" as const,
-    note: "Deux produits en développement",
+    title: "Conseil",
+    text: "Audit de vos processus et choix technologique aligné sur votre budget avant d'investir.",
+    href: "/conseil",
   },
   {
-    name: "DigiFind Solutions",
-    text: "Développement d'applications spécifiques et intégration de solutions existantes lorsqu'elles sont plus pertinentes.",
-    status: null,
-    note: "Sur demande",
+    title: "Intégration",
+    text: "Connexion de vos outils actuels pour éliminer les doubles saisies.",
+    href: "/solutions-sur-mesure",
   },
   {
-    name: "DigiFind Consulting",
-    text: "Diagnostic, organisation et choix technologiques : commencer par le besoin métier, choisir une technologie adaptée au budget, mesurer les résultats.",
-    status: null,
-    note: "Sur demande",
+    title: "Développement sur mesure",
+    text: "Création d'une application dédiée lorsqu'aucun logiciel standard ne convient.",
+    href: "/solutions-sur-mesure",
   },
   {
-    name: "DigiFind Academy",
-    text: "Formation à l'utilisation des logiciels et aux compétences numériques. Ce pôle est en préparation : nous ne prétendons pas qu'il est déjà ouvert.",
-    status: "developpement" as const,
-    note: "En préparation",
+    title: "Formation",
+    text: "Prise en main pratique de vos équipes lors du déploiement.",
+    href: "/conseil",
   },
 ];
 
-const services = [
-  { title: "Conseil", text: "Diagnostic et choix d'outils avant tout investissement.", href: "/conseil" },
-  { title: "Intégration", text: "Connecter vos outils existants pour éviter les doubles saisies.", href: "/solutions-sur-mesure" },
-  { title: "Développement sur mesure", text: "Une application spécifique lorsque aucun produit ne couvre votre besoin.", href: "/solutions-sur-mesure" },
-  { title: "Formation", text: "Prise en main pratique de vos équipes lors de chaque déploiement.", href: "/conseil" },
+const enPreparation = [
+  {
+    title: "DigiFind Products (MSP & SiteOps)",
+    text: "Logiciels par abonnement en cours de finalisation.",
+    href: "/logiciels",
+  },
+  {
+    title: "DigiFind Academy",
+    text: "Formation aux outils et compétences numériques (ouverture à venir).",
+    href: "/a-propos",
+  },
 ];
 
 export default function Home() {
@@ -67,26 +77,28 @@ export default function Home() {
         <section className="overflow-hidden border-b border-[#E0D8C4]">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-28 lg:pt-24">
             <div className="animate-digifind-rise">
-              <p className="eyebrow">Logiciels • Solutions • Conseil</p>
+              <p className="eyebrow">LOGICIELS MÉTIER • SOLUTIONS SUR MESURE • CONSEIL — CONAKRY</p>
               <h1 className="mt-6">
-                Solutions numériques métier.
-                <span className="signature mt-3 block text-[#087F68]">Votre métier mérite des outils conçus pour lui.</span>
+                Pilotez vos opérations et vos équipes avec des outils taillés pour votre métier.
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-[#4C5A54]">
-                Des applications professionnelles pour mieux gérer vos opérations, vos équipes et vos activités — conçues à partir du travail réel, pas d&apos;une mode technologique.
+                Des applications pensées pour le terrain — gestion en GNF, connexions irrégulières et suivi clair — afin de remplacer les fichiers éparpillés et les contrôles à l&apos;aveugle.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link href="/logiciels" className="btn-primary">Découvrir nos solutions</Link>
-                <Link href="/contact" className="btn-secondary">Demander une démonstration</Link>
+                <Link href="/contact" className="btn-primary">Demander une démonstration</Link>
+                <Link href="/logiciels" className="btn-secondary">Découvrir nos logiciels</Link>
               </div>
-              <p className="signature mt-10 text-lg text-[#9A5A36]">« La technologie au service de votre métier. »</p>
             </div>
 
             <div className="animate-digifind-rise relative [animation-delay:120ms]">
               <div className="overflow-hidden rounded-[1.5rem] border border-[#E0D8C4] shadow-[0_28px_70px_-24px_rgba(7,63,53,0.35)]">
-                <img
+                <Image
                   src="/photos/hero-equipe.webp"
                   alt="Professionnels africains travaillant ensemble dans un bureau"
+                  width={1920}
+                  height={1280}
+                  sizes="(max-width: 1023px) calc(100vw - 2rem), 46vw"
+                  priority
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -95,7 +107,7 @@ export default function Home() {
                   <p className="font-ui text-sm font-bold text-[#073F35]">DigiFind MSP · DigiFind SiteOps</p>
                   <p className="text-sm text-[#4C5A54]">Nos deux premiers logiciels, en toute transparence.</p>
                 </div>
-                <StatusBadge status="developpement" />
+                <PilotBadge />
               </div>
             </div>
           </div>
@@ -110,9 +122,9 @@ export default function Home() {
                   <span className="rule-copper" aria-hidden="true" />
                   <p className="eyebrow">Nos logiciels</p>
                 </div>
-                <h2 className="mt-5">Des produits pensés autour de votre activité</h2>
+                <h2 className="mt-5">Deux logiciels en préparation, construits avec des métiers exigeants</h2>
                 <p className="mt-4 leading-7 text-[#4C5A54]">
-                  Chaque logiciel répond à un problème métier précis, et son statut réel est affiché : nous ne présentons jamais un produit en développement comme s&apos;il était déjà disponible.
+                  Nous affichons notre avancement en toute transparence. Rejoignez le programme pilote pour tester nos outils sur des cas réels et orienter leurs prochaines évolutions.
                 </p>
               </div>
               <Link href="/logiciels" className="btn-tertiary">
@@ -158,65 +170,58 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4 — Quatre pôles */}
+        {/* 4 — Organisation et services */}
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">
               <div className="flex items-center gap-4">
                 <span className="rule-copper" aria-hidden="true" />
-                <p className="eyebrow">Notre organisation</p>
+                <p className="eyebrow">Organisation &amp; services</p>
               </div>
-              <h2 className="mt-5">Quatre pôles, un même objectif</h2>
+              <h2 className="mt-5">Distinguer l&apos;immédiat du futur</h2>
               <p className="mt-4 leading-7 text-[#4C5A54]">
-                DigiFind s&apos;organise en quatre pôles complémentaires. Tous ne sont pas au même stade : nous l&apos;indiquons clairement plutôt que de donner l&apos;impression d&apos;une offre complète déjà en place.
+                Certains services sont disponibles dès maintenant. Nos logiciels propriétaires et DigiFind Academy
+                sont encore en préparation : nous affichons cette différence clairement.
               </p>
             </div>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {poles.map((pole, index) => (
-              <Reveal key={pole.name} delay={index * 90}>
-                <article className="card flex h-full flex-col p-6">
-                  <span className="num-copper text-2xl" aria-hidden="true">0{index + 1}</span>
-                  <h3 className="mt-3">{pole.name}</h3>
-                  <p className="mt-2 flex-1 leading-7 text-[#4C5A54]">{pole.text}</p>
-                  <div className="mt-5">
-                    {pole.status ? (
-                      <StatusBadge status={pole.status} />
-                    ) : (
-                      <span className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-[#087F68]">{pole.note}</span>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
-        {/* 5 — Services complémentaires */}
-        <section className="border-y border-[#E0D8C4] bg-[#FBF9F3]">
-          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_0.85fr]">
             <Reveal>
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-4">
-                  <span className="rule-copper" aria-hidden="true" />
-                  <p className="eyebrow">Services complémentaires</p>
+              <article className="h-full rounded-[1.25rem] border border-[#087F68]/35 bg-[#FBF9F3] p-7 sm:p-9">
+                <p className="eyebrow">Disponible dès maintenant</p>
+                <h3 className="mt-3 text-2xl">Conseil, intégration &amp; sur mesure</h3>
+                <div className="mt-8 grid gap-7 sm:grid-cols-2">
+                  {disponibleMaintenant.map((service, index) => (
+                    <Link key={service.title} href={service.href} className="group border-t border-[#E0D8C4] pt-5">
+                      <span className="num-copper text-xl" aria-hidden="true">0{index + 1}</span>
+                      <h4 className="mt-2 text-lg font-bold text-[#073F35] group-hover:underline group-hover:decoration-[#B8734D] group-hover:underline-offset-4">
+                        {service.title}
+                      </h4>
+                      <p className="mt-2 leading-7 text-[#4C5A54]">{service.text}</p>
+                    </Link>
+                  ))}
                 </div>
-                <h2 className="mt-5">Au-delà du logiciel, l&apos;accompagnement</h2>
-              </div>
+              </article>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {services.map((service, index) => (
-                <Reveal key={service.title} delay={index * 90}>
-                  <Link href={service.href} className="card card-hover block h-full p-6">
-                    <h3>{service.title}</h3>
-                    <p className="mt-2 leading-7 text-[#4C5A54]">{service.text}</p>
-                    <span className="btn-tertiary mt-4">
-                      En savoir plus <span className="btn-arrow" aria-hidden="true">→</span>
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+
+            <Reveal delay={120}>
+              <article className="h-full rounded-[1.25rem] bg-[#073F35] p-7 text-[#F4F1E9] sm:p-9">
+                <p className="eyebrow eyebrow-on-dark">En préparation</p>
+                <h3 className="mt-3 text-2xl !text-[#F4F1E9]">Produits &amp; académie</h3>
+                <div className="mt-8 space-y-7">
+                  {enPreparation.map((item, index) => (
+                    <Link key={item.title} href={item.href} className="group block border-t border-[#F4F1E9]/20 pt-5">
+                      <span className="num-copper text-xl !text-[#D6A783]" aria-hidden="true">0{index + 1}</span>
+                      <h4 className="mt-2 text-lg font-bold !text-[#F4F1E9] group-hover:underline group-hover:decoration-[#D6A783] group-hover:underline-offset-4">
+                        {item.title}
+                      </h4>
+                      <p className="mt-2 leading-7 text-[#F4F1E9]/80">{item.text}</p>
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
           </div>
         </section>
 
@@ -261,13 +266,14 @@ export default function Home() {
             <div className="mx-auto max-w-7xl rounded-[1.5rem] bg-[#073F35] px-6 py-16 text-center sm:px-10 lg:py-20">
               <img src="/digifind-logo-ivoire.svg" alt="" className="mx-auto h-14 w-14" />
               <h2 className="mx-auto mt-8 max-w-3xl !text-[#F4F1E9]">
-                Vous recherchez un outil adapté à votre activité ? Parlons de votre besoin.
+                Pas sûr de l&apos;outil qu&apos;il vous faut ? Parlons de votre besoin réel.
               </h2>
               <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#F4F1E9]/80">
-                Décrivez votre problème métier : nous vous dirons honnêtement si l&apos;un de nos logiciels y répond, si une solution existante convient mieux, ou si un développement sur mesure s&apos;impose.
+                Décrivez votre organisation et vos contraintes actuelles : nous vous recommandons honnêtement la voie la plus pertinente — un de nos logiciels en préparation, une solution existante bien intégrée, ou un développement spécifique.
               </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <Link href="/contact" className="btn-primary">Demander une démonstration</Link>
+                <Link href="/rendez-vous" className="btn-primary">Prendre rendez-vous</Link>
+                <Link href="/devis" className="btn-secondary btn-on-dark">Demander un devis</Link>
                 <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="btn-secondary btn-on-dark">
                   WhatsApp : +224 610 00 75 61
                 </a>
