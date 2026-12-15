@@ -123,7 +123,7 @@ export default function Home() {
                   <span className="rule-copper" aria-hidden="true" />
                   <p className="eyebrow">Nos logiciels</p>
                 </div>
-                <h2 className="mt-5">Deux logiciels en préparation, construits avec des métiers exigeants</h2>
+                <h2 className="mt-5">Nos logiciels et services, construits avec des métiers exigeants</h2>
                 <p className="mt-4 leading-7 text-[#4C5A54]">
                   Nous affichons notre avancement en toute transparence. Rejoignez le programme pilote pour tester nos outils sur des cas réels et orienter leurs prochaines évolutions.
                 </p>

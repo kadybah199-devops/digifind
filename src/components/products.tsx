@@ -68,6 +68,22 @@ export const products: Product[] = [
     whatsappText:
       "Bonjour DigiFind, je souhaite rejoindre le programme pilote DigiFind SiteOps. Voici mon activité et mon besoin : ",
   },
+  {
+    slug: "yaaden",
+    name: "Yaaden",
+    sector: "Covoiturage en Guinée",
+    problem:
+      "Aux heures de pointe à Conakry, trouver une voiture relève de la course : longues attentes au bord de la route, trajets incertains et conducteurs inconnus.",
+    promise:
+      "Réservez votre place avant de partir, avec un conducteur vérifié et sa plaque affichée.",
+    summary:
+      "Le service de covoiturage de DigiFind en Guinée : réservation de places à Conakry et entre les villes, conducteurs vérifiés avant publication, paiement en espèces ou Orange Money. L'application fonctionne, les premiers conducteurs sont en recrutement.",
+    status: "pilote",
+    pilotCta: "Devenir conducteur pilote →",
+    contactSubject: "Devenir conducteur pilote Yaaden",
+    whatsappText:
+      "Bonjour, je souhaite devenir conducteur pilote Yaaden. Voici mon trajet habituel : ",
+  },
 ];
 
 export function pilotContactHref(product: Product) {
@@ -85,7 +101,11 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <span className="num-copper text-3xl" aria-hidden="true">
           0{index + 1}
         </span>
-        <PilotBadge />
+        {product.status === "developpement" ? (
+          <PilotBadge />
+        ) : (
+          <StatusBadge status={product.status} label="Pilote · Premiers conducteurs en recrutement" />
+        )}
       </div>
       <p className="eyebrow mt-6">{product.sector}</p>
       <h3 className="mt-2 text-2xl">{product.name}</h3>

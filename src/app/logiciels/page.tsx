@@ -54,13 +54,13 @@ export default function LogicielsPage() {
                 <p className="eyebrow">Le catalogue</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">
-                Deux produits en construction, <span className="signature text-[#087F68]">en toute transparence.</span>
+                Trois produits, trois statuts réels, <span className="signature text-[#087F68]">en toute transparence.</span>
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#4C5A54]">
-                Soyons clairs dès le départ : <strong className="text-[#073F35]">aucun produit DigiFind n&apos;est encore commercialisé</strong>.
-                Nos deux premiers logiciels sont en développement. Nous présentons ici les problèmes qu&apos;ils visent à
-                résoudre et l&apos;avancement réel de chacun, pour que les professionnels concernés puissent suivre le
-                projet et nous dire si nous répondons au bon besoin.
+                Soyons clairs dès le départ : <strong className="text-[#073F35]">aucun logiciel DigiFind n&apos;est encore commercialisé</strong>.
+                DigiFind MSP et SiteOps sont en développement ; Yaaden, notre service de covoiturage, fonctionne déjà
+                en pilote avec ses premiers conducteurs en recrutement. Nous présentons ici les problèmes visés et
+                l&apos;avancement réel de chacun.
               </p>
             </Reveal>
 
@@ -101,9 +101,10 @@ export default function LogicielsPage() {
 
             <Reveal delay={150}>
               <p className="mt-10 max-w-3xl leading-8 text-[#4C5A54]">
-                Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent tous les deux le statut{" "}
-                <strong className="text-[#073F35]">« En développement · Programme pilote ouvert »</strong>. Les
-                candidatures pilotes sont ouvertes, mais aucun des deux produits n&apos;est encore commercialisé.
+                Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent le statut{" "}
+                <strong className="text-[#073F35]">« En développement · Programme pilote ouvert »</strong>, et Yaaden
+                le statut <strong className="text-[#073F35]">« Pilote »</strong> : l&apos;application fonctionne, les
+                premiers conducteurs sont en recrutement.
               </p>
             </Reveal>
           </div>
