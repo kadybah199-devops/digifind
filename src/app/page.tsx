@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -92,13 +91,15 @@ export default function Home() {
 
             <div className="animate-digifind-rise relative [animation-delay:120ms]">
               <div className="overflow-hidden rounded-[1.5rem] border border-[#E0D8C4] shadow-[0_28px_70px_-24px_rgba(7,63,53,0.35)]">
-                <Image
-                  src="/photos/hero-equipe.webp"
-                  alt="Professionnels africains travaillant ensemble dans un bureau"
-                  width={1920}
-                  height={1280}
+                <img
+                  src="/photos/hero-equipe-960.svg"
+                  srcSet="/photos/hero-equipe-640.svg 640w, /photos/hero-equipe-960.svg 960w, /photos/hero-equipe-1280.svg 1280w"
                   sizes="(max-width: 1023px) calc(100vw - 2rem), 46vw"
-                  priority
+                  width="1280"
+                  height="853"
+                  fetchPriority="high"
+                  decoding="async"
+                  alt="Professionnels africains travaillant ensemble dans un bureau"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
