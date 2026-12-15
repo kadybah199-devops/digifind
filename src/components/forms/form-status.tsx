@@ -64,12 +64,12 @@ export function FormStatus({ kind, children, className }: Props) {
   return (
     <form onSubmit={submit} className={className}>
       {children}
-      <button disabled={state === "sending"} type="submit" className="mt-6 inline-flex rounded-lg bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#C2410C] disabled:cursor-wait disabled:opacity-60">
+      <button disabled={state === "sending"} type="submit" className="mt-6 inline-flex rounded-lg bg-[#087F68] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#073F35] disabled:cursor-wait disabled:opacity-60">
         {state === "sending" ? "Envoi en cours…" : kind === "contact" ? "Envoyer le message" : kind === "quote" ? "Envoyer la demande" : "Demander un rendez-vous"}
       </button>
-      {message && <p role="status" aria-live="polite" className={`mt-4 text-sm font-medium ${state === "error" ? "text-red-700" : "text-[#0D9488]"}`}>{message}</p>}
+      {message && <p role="status" aria-live="polite" className={`mt-4 text-sm font-medium ${state === "error" ? "text-[#B3402E]" : "text-[#087F68]"}`}>{message}</p>}
       {whatsappUrl && (
-        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-lg bg-[#25D366] px-7 py-3.5 text-sm font-bold text-[#0F172A] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#1EBE5D]">
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-lg bg-[#073F35] px-7 py-3.5 text-sm font-bold text-[#F4F1E9] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#087F68]">
           Envoyer sur WhatsApp
         </a>
       )}

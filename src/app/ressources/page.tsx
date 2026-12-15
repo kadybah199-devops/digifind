@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/sections/page-hero";
+import { Reveal } from "@/components/interactive/reveal";
+import { blogPosts } from "@/lib/blog-content";
+
+export const metadata: Metadata = {
+  title: "Ressources — DigiFind",
+  description:
+    "Articles courts et concrets sur les logiciels métier, l'organisation et les choix technologiques, par DigiFind, éditeur de solutions numériques métier à Conakry.",
+};
+
+export default function RessourcesPage() {
+  const [premier, ...autres] = blogPosts;
+
+  return (
+    <>
+      <Header />
+      <main>
+        <PageHero
+          eyebrow="Ressources"
+          title="Comprendre avant"
+          accent="de choisir un outil."
+          text="Des articles courts, écrits à partir de situations réelles de travail : processus, mesure, données, choix technologiques. Pas de promesses de résultats, pas de chiffres inventés — des repères pour décider juste."
+        />
+
+        <section className="py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {premier ? (
+              <Reveal>
+                <article className="card card-hover overflow-hidden">
+                  <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+                    <div className="flex min-h-56 flex-col justify-between bg-[#073F35] p-7 sm:p-10">
+                      <p className="eyebrow eyebrow-on-dark">{premier.category}</p>
+                      <p className="signature mt-10 text-2xl leading-snug text-[#F4F1E9] sm:text-3xl">
+                        « Le numérique devient utile quand il répond à un
+                        besoin réel. »
+                      </p>
+                    </div>
+                    <div className="flex flex-col p-7 sm:p-10">
+                      <p className="font-ui text-sm text-[#4C5A54]">
+                        {premier.publishedAt} · {premier.readingTime} min de
+                        lecture
+                      </p>
+                      <h2 className="mt-4">{premier.title}</h2>
+                      <p className="mt-4 text-lg leading-8 text-[#4C5A54]">
+                        {premier.excerpt}
+                      </p>
+                      <Link
+                        href={`/ressources/${premier.slug}`}
+                        className="btn-tertiary mt-auto pt-8"
+                      >
+                        Lire l'article
+                        <span className="btn-arrow" aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ) : null}
+
+            {autres.length > 0 ? (
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {autres.map((post, index) => (
+                  <Reveal key={post.slug} delay={(index % 3) * 120} className="h-full">
+                    <article className="card card-hover flex h-full flex-col p-7 sm:p-8">
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="eyebrow">{post.category}</p>
+                        <span className="num-copper text-2xl" aria-hidden="true">
+                          0{index + 2}
+                        </span>
+                      </div>
+                      <h3 className="mt-5">{post.title}</h3>
+                      <p className="mt-3 leading-7 text-[#4C5A54]">{post.excerpt}</p>
+                      <p className="font-ui mt-5 text-sm text-[#4C5A54]">
+                        {post.publishedAt} · {post.readingTime} min de lecture
+                      </p>
+                      <Link
+                        href={`/ressources/${post.slug}`}
+                        className="btn-tertiary mt-auto pt-6"
+                      >
+                        Lire l'article
+                        <span className="btn-arrow" aria-hidden="true">→</span>
+                      </Link>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            ) : null}
+
+            <Reveal>
+              <div className="mt-16 flex flex-col gap-6 border-t border-[#E0D8C4] pt-12 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <h2>Un sujet que vous aimeriez voir traité ?</h2>
+                  <p className="mt-3 text-lg leading-8 text-[#4C5A54]">
+                    Ces ressources grandissent avec les questions réelles des
+                    entreprises que nous rencontrons. Dites-nous la vôtre.
+                  </p>
+                </div>
+                <Link href="/contact" className="btn-secondary shrink-0">
+                  Nous écrire
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

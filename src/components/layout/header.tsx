@@ -6,9 +6,11 @@ import { useState } from "react";
 
 const navItems = [
   { label: "Accueil", href: "/" },
+  { label: "Nos logiciels", href: "/logiciels" },
+  { label: "Solutions sur mesure", href: "/solutions-sur-mesure" },
+  { label: "Conseil", href: "/conseil" },
   { label: "À propos", href: "/a-propos" },
-  { label: "Expertises", href: "/expertises" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Ressources", href: "/ressources" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -16,56 +18,77 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
   return (
-    <header className="sticky top-3 z-50 px-3 sm:px-5">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-[#0F172A]/10 bg-white/90 px-4 py-3 shadow-[0_18px_50px_rgba(15, 23, 42,0.12)] backdrop-blur-xl sm:px-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="Digifind Accueil">
-          <img src="/digifind-d-seul-emeraude.svg" alt="Digifind" className="h-11 w-auto" />
-          <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-slate-500 2xl:block">La bonne technologie au bon coût</span>
+    <header className="sticky top-0 z-50 border-b border-[#E0D8C4] bg-[#F4F1E9]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="DigiFind — Accueil">
+          <img src="/digifind-logo.svg" alt="DigiFind" className="h-11 w-11" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-6 xl:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-              className={"whitespace-nowrap text-sm font-medium transition hover:text-[#EA580C] " + (pathname === item.href ? "text-[#0F172A]" : "text-slate-700")}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={
+                "font-ui whitespace-nowrap text-[15px] transition hover:text-[#087F68] " +
+                (isActive(item.href)
+                  ? "font-bold text-[#073F35] underline decoration-[#B8734D] decoration-2 underline-offset-8"
+                  : "font-medium text-[#202C29]")
+              }
+            >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/devis" className="inline-flex rounded-lg bg-[#EA580C] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(234, 88, 12,0.35)] transition hover:-translate-y-0.5 hover:bg-[#C2410C]">
-            Demander un devis
-          </Link>
-          <Link href="/rendez-vous" className="whitespace-nowrap rounded-lg border border-[#0F172A]/25 px-4 py-2 text-sm font-medium text-[#0F172A] transition hover:bg-[#F1F5F9]">
-            Prendre rendez-vous
+        <div className="hidden shrink-0 xl:block">
+          <Link href="/contact" className="btn-primary">
+            Demander une démonstration
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link href="/devis" className="inline-flex rounded-lg bg-[#EA580C] px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_rgba(234, 88, 12,0.30)]">
-            Devis
+        <div className="flex items-center gap-2 xl:hidden">
+          <Link href="/contact" className="btn-primary !min-h-[42px] !px-4 !py-2 text-sm">
+            Démonstration
           </Link>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0F172A]/20 text-[#0F172A]"
-          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}>
-          <span aria-hidden="true" className="text-xl leading-none">{menuOpen ? "×" : "☰"}</span>
+          <button
+            type="button"
+            className="font-ui inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#073F35]/30 text-[#073F35]"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true" className="text-xl leading-none">{menuOpen ? "×" : "☰"}</span>
           </button>
         </div>
       </div>
 
       {menuOpen ? (
-        <nav id="mobile-navigation" aria-label="Navigation mobile" className="border-t border-[#0F172A]/10 bg-[#F8FAFC] px-4 py-4 lg:hidden">
+        <nav id="mobile-navigation" aria-label="Navigation mobile" className="border-t border-[#E0D8C4] bg-[#F4F1E9] px-4 py-4 xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] hover:bg-[#F1F5F9]">
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={
+                  "font-ui rounded-lg px-4 py-3 text-[15px] hover:bg-white " +
+                  (isActive(item.href) ? "font-bold text-[#073F35]" : "font-medium text-[#202C29]")
+                }
+              >
                 {item.label}
               </Link>
             ))}
-            <Link href="/rendez-vous" onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]">Prendre rendez-vous</Link>
-            <Link href="/devis" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#EA580C] px-4 py-3 text-sm font-semibold text-white">Demander un devis</Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-primary mt-2 sm:col-span-2">
+              Demander une démonstration
+            </Link>
           </div>
         </nav>
       ) : null}

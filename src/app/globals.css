@@ -1,24 +1,40 @@
 @import "tailwindcss";
 @source "../";
 
+/* ============================================================
+   DigiFind — Éditeur de solutions numériques métier
+   Charte du 15 décembre 2026 : Emerald Tech + Cuivre, Georgia
+   Palette : #073F35 / #087F68 / #B8734D / #D6A783 / #F4F1E9 / #202C29
+   Couleurs plates uniquement, aucun dégradé.
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #0F172A;
-  --primary: #0F172A;
-  --primary-soft: #F8FAFC;
-  --secondary: #EA580C;
-  --secondary-soft: #F8FAFC;
-  --muted: #F8FAFC;
-  --text-soft: #475569;
+  --ivory: #F4F1E9;
+  --ivory-soft: #FBF9F3;
+  --emerald-deep: #073F35;
+  --emerald-tech: #087F68;
+  --copper: #B8734D;
+  --copper-dark: #9A5A36;
+  --soft-copper: #D6A783;
+  --graphite: #202C29;
+  --graphite-soft: #4C5A54;
+  --border-soft: #E0D8C4;
+  --error: #B3402E;
+  --font-brand: Georgia, "Times New Roman", Times, serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
-  --font-heading: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains);
+  --color-ivory: var(--ivory);
+  --color-ivory-soft: var(--ivory-soft);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-tech: var(--emerald-tech);
+  --color-copper: var(--copper);
+  --color-copper-dark: var(--copper-dark);
+  --color-soft-copper: var(--soft-copper);
+  --color-graphite: var(--graphite);
+  --color-graphite-soft: var(--graphite-soft);
+  --color-border-soft: var(--border-soft);
+  --font-brand: var(--font-brand);
+  --font-ui: var(--font-dm-sans);
 }
 
 html {
@@ -26,10 +42,13 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--graphite);
+  font-family: var(--font-brand);
+  font-size: 17px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -46,456 +65,260 @@ a {
 }
 
 ::selection {
-  background: rgba(234, 88, 12, 0.24);
+  background: rgba(214, 167, 131, 0.45);
 }
 
 :focus-visible {
-  outline: 3px solid #EA580C;
+  outline: 3px solid var(--emerald-tech);
   outline-offset: 3px;
 }
 
-h1, h2 {
-  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
-}
-
-@keyframes digifind-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes digifind-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
-}
-@keyframes digifind-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes digifind-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes digifind-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(234, 88, 12, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
-}
-.animate-digifind-float { animation: digifind-float 6s ease-in-out infinite; }
-.animate-digifind-drift { animation: digifind-drift 12s ease-in-out infinite; }
-.animate-digifind-rise { animation: digifind-rise 0.8s ease-out both; }
-.animate-digifind-marquee { animation: digifind-marquee 26s linear infinite; }
-.animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
-.text-digifind-accent {
-  color: #EA580C;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-digifind-float, .animate-digifind-drift, .animate-digifind-rise, .animate-digifind-marquee, .animate-digifind-pulse {
-    animation: none;
-  }
-}
-
-h1, h2 {
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-  letter-spacing: -0.035em;
-}
-.serif-accent {
-  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-@keyframes digifind-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.animate-digifind-bar {
-  transform-origin: left;
-  animation: digifind-bar 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes digifind-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-digifind-orbit { animation: digifind-orbit 22s linear infinite; }
-.digifind-card-tilt {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
-}
-.digifind-card-tilt:hover {
-  transform: translateY(-8px) rotate(-0.4deg);
-  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
-}
-.digifind-glass-dark {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(18px);
-}
-input[type="range"].digifind-range {
-  accent-color: #EA580C;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-digifind-bar, .animate-digifind-orbit { animation: none; }
-}
-
-@keyframes digifind-kenburns {
-  from { transform: scale(1.08) translateY(0); }
-  to { transform: scale(1.18) translateY(-18px); }
-}
-.animate-digifind-kenburns { animation: digifind-kenburns 30s ease-in-out infinite alternate; }
-@keyframes digifind-pin {
-  0%, 100% { opacity: 0.45; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.35); }
-}
-.animate-digifind-pin { animation: digifind-pin 3.2s ease-in-out infinite; }
-@keyframes digifind-scan {
-  from { transform: translateY(-12%); opacity: 0; }
-  35% { opacity: 0.75; }
-  to { transform: translateY(112%); opacity: 0; }
-}
-.animate-digifind-scan { animation: digifind-scan 4.8s ease-in-out infinite; }
-.digifind-aerial-bg {
-  background-image: url('/conakry-aerial.svg');
-  background-size: cover;
-  background-position: center;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-digifind-kenburns, .animate-digifind-pin, .animate-digifind-scan { animation: none; }
-}
-
-
-:root {
-  --digi-night: #0F172A;
-  --digi-blue: #EA580C;
-  --digi-coral: #EA580C;
-  --digi-cream: #F8FAFC;
-}
-body { background: var(--digi-cream); }
-.digifind-shell {
-  margin-inline: 0.75rem;
-  border-radius: 3rem;
-  overflow: hidden;
-  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.10);
-}
-.digifind-pop-bg {
-  background: #F8FAFC;
-}
-.digifind-accent-line {
-  height: 6px;
-  border-radius: 999px;
-  background: #EA580C;
-}
-.digifind-coral-glow { box-shadow: 0 24px 70px rgba(234, 88, 12,0.28); }
-@media (min-width: 640px) { .digifind-shell { margin-inline: 1.5rem; } }
-
-
-.digifind-future-bg {
-  background: #F1F5F9;
-}
-.digifind-glass-panel {
-  background: rgba(255,255,255,0.10);
-  border: 1px solid rgba(255,255,255,0.18);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 24px 80px rgba(0,0,0,0.28);
-}
-
-
-/* Emerald Tech + Cuivre preview */
-:root {
-  --night-deep: #0F172A;
-  --accent: #EA580C;
-  --page-bg: #F8FAFC;
-  --soft-bg: #F1F5F9;
-  --copper: #EA580C;
-  --copper-light: #FFEDD5;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --primary: #0F172A;
-  --primary-soft: #F1F5F9;
-  --secondary: #EA580C;
-  --secondary-soft: #F8FAFC;
-  --muted: #F1F5F9;
-  --text-soft: #475569;
-  --digi-night: #0F172A;
-  --digi-blue: #EA580C;
-  --digi-coral: #EA580C;
-  --digi-cream: #F8FAFC;
-}
-body {
-  background: var(--page-bg);
-  color: var(--night-deep);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+/* Typographie de marque : Georgia */
+h1, h2, h3, h4 {
+  font-family: var(--font-brand);
+  color: var(--emerald-deep);
+  font-weight: 700;
 }
 h1 {
-  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
-  letter-spacing: -0.045em;
-}
-h2, h3 {
-  font-family: var(--font-display), var(--font-inter), Arial, sans-serif;
-  letter-spacing: -0.03em;
-}
-.serif-accent {
-  font-family: var(--font-display), var(--font-display), Arial, sans-serif;
-  font-style: normal;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-::selection { background: rgba(234, 88, 12, 0.28); }
-:focus-visible { outline-color: var(--copper); }
-.text-digifind-accent {
-  color: #EA580C;
-}
-.digifind-accent-line {
-  background: #EA580C;
-}
-.digifind-pop-bg, .digifind-future-bg {
-  background: #F1F5F9;
-}
-.digifind-shell {
-  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.10);
-}
-.digifind-shell:nth-of-type(2n) { border-radius: 3.5rem 2rem 3.5rem 2rem; }
-.digifind-shell:nth-of-type(3n) { border-radius: 2rem 3.5rem 2rem 3.5rem; }
-.digifind-card-tilt:hover {
-  border-color: rgba(234, 88, 12, 0.55);
-  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
-}
-.digifind-coral-glow { box-shadow: 0 24px 70px rgba(234, 88, 12,0.28); }
-input[type="range"].digifind-range { accent-color: var(--copper); }
-
-/* Retouche 2026-12-08 — netteté, verre miroir, ombres */
-/* Couleurs franches, contrastes renforcés, aucun dégradé */
-:root {
-  --text-soft: #475569;
-}
-body {
-  color: #0F172A;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-/* Verre miroir : transparence + flou d'arrière-plan, texte lisible */
-.digifind-glass {
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-.digifind-glass-dark {
-  background: rgba(15, 23, 42, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-/* Ombres nettes sur les boutons et le contenu des sections */
-.digifind-btn-shadow {
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22), 0 3px 8px rgba(15, 23, 42, 0.12);
-}
-.digifind-btn-shadow-copper {
-  box-shadow: 0 14px 34px rgba(234, 88, 12, 0.40), 0 3px 8px rgba(234, 88, 12, 0.20);
-}
-.digifind-section-shadow {
-  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.08);
-}
-.digifind-card-tilt {
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), 0 3px 10px rgba(15, 23, 42, 0.08);
-}
-.digifind-shell {
-  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.16), 0 6px 18px rgba(15, 23, 42, 0.08);
-}
-
-/* ============================================================
-   Système de design Digifind — 2026-12-08
-   Palette : Bleu Nuit #0F172A / Terracotta #EA580C / Brique #C2410C
-   Fond #F8FAFC / Carte #FFFFFF / Bordure #E2E8F0 / Texte #475569
-   Succès #0D9488 / Alerte #B45309 — couleurs plates, aucun dégradé
-   ============================================================ */
-:root {
-  --night: #0F172A;
-  --accent: #EA580C;
-  --accent-hover: #C2410C;
-  --page-bg: #F8FAFC;
-  --card-bg: #FFFFFF;
-  --border: #E2E8F0;
-  --text-soft: #475569;
-  --success: #0D9488;
-  --alert: #B45309;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --primary: #0F172A;
-  --secondary: #EA580C;
-  --muted: #F1F5F9;
-}
-body {
-  background: var(--page-bg);
-  color: var(--night);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-}
-@media (max-width: 640px) {
-  body { font-size: 15px; }
-}
-/* Échelle typographique : titres Plus Jakarta Sans, corps Inter */
-h1 {
-  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
-  font-weight: 800;
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: clamp(32px, 4.5vw, 46px);
   line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 h2 {
-  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
-  font-weight: 700;
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: clamp(26px, 3.2vw, 34px);
   line-height: 1.2;
-  letter-spacing: -0.02em;
 }
 h3 {
-  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
-  font-weight: 700;
-  font-size: clamp(18px, 2vw, 20px);
+  font-size: clamp(19px, 2vw, 21px);
   line-height: 1.3;
-  letter-spacing: -0.01em;
 }
-small, .text-legend {
-  font-size: 14px;
-  line-height: 1.45;
-  font-weight: 500;
+.signature {
+  font-family: var(--font-brand);
+  font-style: italic;
 }
-@media (max-width: 640px) {
-  small, .text-legend { font-size: 13px; }
+
+/* Éléments fonctionnels : sans-serif */
+.font-ui, button, input, select, textarea, label {
+  font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
 }
-/* Chiffres & codes : JetBrains Mono, chiffres tabulaires */
-.kpi-number, .font-mono {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-.kpi-number {
+
+/* Surtitre de rubrique */
+.eyebrow {
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-size: 12px;
   font-weight: 700;
-  font-size: clamp(24px, 3vw, 36px);
-  line-height: 1.1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--copper-dark);
 }
-/* Boutons — 3 variantes maximum par écran */
+.eyebrow-on-dark {
+  color: var(--soft-copper);
+}
+
+/* Numérotation cuivre, marqueur de la marque */
+.num-copper {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  color: var(--copper);
+  line-height: 1;
+}
+
+/* Filet cuivre */
+.rule-copper {
+  height: 2px;
+  width: 56px;
+  background: var(--copper);
+  border-radius: 999px;
+}
+
+/* Boutons — action Emerald Tech, texte blanc (4,95:1) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.75rem 1.5rem;
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--emerald-tech);
   color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--emerald-deep);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.75rem 1.5rem;
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
   border-radius: 8px;
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  color: var(--night);
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  background: transparent;
+  border: 1.5px solid var(--emerald-deep);
+  color: var(--emerald-deep);
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .btn-secondary:hover {
-  background: #F1F5F9;
-  border-color: #94A3B8;
+  background: var(--emerald-deep);
+  color: var(--ivory);
   transform: translateY(-2px);
+}
+.btn-on-dark {
+  border-color: var(--ivory);
+  color: var(--ivory);
+}
+.btn-on-dark:hover {
+  background: var(--ivory);
+  color: var(--emerald-deep);
 }
 .btn-tertiary {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--night);
+  gap: 0.35rem;
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--emerald-deep);
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
 }
-.btn-tertiary:hover { text-decoration: underline; }
-.btn-tertiary .btn-arrow { transition: transform 0.2s ease; }
+.btn-tertiary:hover { text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 4px; }
+.btn-tertiary .btn-arrow { transition: transform 0.2s ease; color: var(--copper-dark); }
 .btn-tertiary:hover .btn-arrow { transform: translateX(4px); }
-/* Rayons nets : coques de section 16px, cartes 12-16px */
-.digifind-shell,
-.digifind-shell:nth-of-type(2n),
-.digifind-shell:nth-of-type(3n) {
-  border-radius: 1rem;
+
+/* Cartes */
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(7, 63, 53, 0.06);
 }
-/* Élévation : bordures fines + ombres très légères, douce au survol */
-.digifind-btn-shadow,
-.digifind-btn-shadow-copper {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.digifind-section-shadow {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--soft-copper);
+  box-shadow: 0 16px 40px -12px rgba(7, 63, 53, 0.18);
 }
-.digifind-card-tilt {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+/* Badges de statut produits — code fixe de la charte */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.digifind-card-tilt:hover {
-  border-color: #E2E8F0;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-  transform: translateY(-4px);
+.status-badge .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
-.digifind-shell {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+.status-disponible {
+  background: var(--emerald-tech);
+  color: #FFFFFF;
 }
-.digifind-coral-glow { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
-/* Verre miroir adapté à la nouvelle palette */
-.digifind-glass {
-  background: rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+.status-disponible .dot { background: #FFFFFF; }
+.status-pilote {
+  background: #FFFFFF;
+  border: 1.5px solid var(--emerald-tech);
+  color: var(--emerald-deep);
 }
-.digifind-glass-dark {
-  background: rgba(15, 23, 42, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+.status-pilote .dot { background: transparent; border: 2px solid var(--emerald-tech); }
+.status-developpement {
+  background: #FFFFFF;
+  border: 1.5px solid var(--copper);
+  color: var(--graphite);
 }
-.digifind-glass-panel {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+.status-developpement .dot { background: var(--copper); }
+.status-prochainement {
+  background: #FFFFFF;
+  border: 1.5px solid var(--graphite-soft);
+  color: var(--graphite);
 }
-/* Accent et focus */
-.text-digifind-accent { color: #EA580C; }
-::selection { background: rgba(234, 88, 12, 0.24); }
-:focus-visible { outline: 3px solid #EA580C; outline-offset: 3px; }
-input[type="range"].digifind-range { accent-color: #EA580C; }
-.animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
+.status-prochainement .dot { background: var(--graphite-soft); }
+
+/* Étiquette maquette */
+.maquette-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  background: var(--emerald-deep);
+  color: var(--ivory);
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Champs de formulaire */
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.field {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--ivory-soft);
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: var(--graphite);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.field:focus {
+  border-color: var(--emerald-tech);
+  background: #FFFFFF;
+}
+
+/* Animations discrètes */
+@keyframes digifind-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-digifind-rise { animation: digifind-rise 0.8s ease-out both; }
 @keyframes digifind-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(234, 88, 12, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(8, 127, 104, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(8, 127, 104, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(8, 127, 104, 0); }
+}
+.animate-digifind-pulse { animation: digifind-pulse-ring 2.4s ease-out infinite; }
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-digifind-rise, .animate-digifind-pulse { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
 }
