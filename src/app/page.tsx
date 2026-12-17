@@ -282,7 +282,9 @@ export default function HomePage() {
                 className="group mt-20 flex flex-col gap-4 border-2 border-[#092F29] bg-[#092F29] p-7 text-[#F8F8F5] transition-colors hover:bg-[#116B53] sm:flex-row sm:items-center sm:justify-between sm:p-9">
                 <span>
                   <span className="flex flex-wrap items-center gap-4">
-                    <span className="index-title text-3xl uppercase text-[#F8F8F5] sm:text-4xl">Yaaden</span>
+                    {/* Pas .index-title ici : sa couleur forêt rendait le titre
+                        invisible sur ce bloc sombre. */}
+                    <span className="font-display text-3xl font-bold uppercase tracking-tight text-[#F8F8F5] sm:text-4xl">Yaaden</span>
                     <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                   </span>
                   <span className="mt-2 block max-w-xl text-[15px] text-[#C9D8CE]">{yaaden.promise}</span>
