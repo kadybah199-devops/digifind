@@ -285,3 +285,45 @@ a:hover .btn-arrow, button:hover .btn-arrow { transform: translateX(3px); }
   .index-row:hover { padding-left: .75rem; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* ============================================================
+   Proposition C — Éditorial clair ivoire (page d'accueil).
+   Serif magazine anthracite, italiques cuivre, filets fins,
+   colonnes repérées. N'affecte que les classes propc-*.
+   ============================================================ */
+.propc-serif {
+  font-family: Georgia, "Times New Roman", "Nimbus Roman", serif;
+  font-weight: 400; letter-spacing: -0.015em; color: var(--anthracite);
+}
+.propc-italic-copper { font-style: italic; color: var(--copper); }
+.propc-columns {
+  background-image: linear-gradient(90deg, rgba(32,42,38,.055) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+.propc-btn {
+  font-family: var(--font-mono); font-weight: 600; font-size: .86rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: .55rem;
+  min-height: 52px; padding: .85rem 1.25rem; white-space: nowrap;
+  background: var(--forest); color: var(--ivory); border: 1.5px solid var(--forest);
+  transition: background-color .18s ease, color .18s ease;
+}
+.propc-btn:hover { background: var(--emerald); border-color: var(--emerald); }
+.propc-index {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline;
+  gap: .5rem 1.25rem; border-top: 1px solid rgba(32,42,38,.45);
+  padding: 2rem .5rem; transition: background-color .22s ease, padding-left .22s ease;
+}
+@media (min-width: 768px) {
+  .propc-index { grid-template-columns: 120px 1fr auto 40px; gap: .5rem 2rem; }
+}
+.propc-index:last-child { border-bottom: 1px solid rgba(32,42,38,.45); }
+.propc-index:hover, .propc-index:focus-visible { background: var(--sage); padding-left: 1.25rem; }
+.propc-index-num {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.2px var(--copper); user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .propc-index:hover { padding-left: .5rem; }
+}

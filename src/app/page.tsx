@@ -14,35 +14,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* Proposition C — Éditorial clair ivoire (16 décembre 2026).
+   Magazine premium sur fond ivoire : grands titres serif anthracite,
+   accents cuivre en italique, grille éditoriale visible (filets fins,
+   colonnes repérées), annotations monospace, grandes zones de vide.
+   Une seule section sombre forêt : le manifeste. */
+
 const domaines = [
-  {
-    num: "01",
-    title: "Conseil & stratégie",
-    desc: "Diagnostic, audit, feuille de route. Avant tout outil.",
-    href: "/expertises",
-    tag: "Disponible",
-  },
-  {
-    num: "02",
-    title: "Digitalisation & intégration",
-    desc: "Processus, documents, outils connectés à votre réalité.",
-    href: "/solutions-sur-mesure",
-    tag: "Disponible",
-  },
-  {
-    num: "03",
-    title: "Automatisation & IA",
-    desc: "Les tâches répétitives disparaissent. Vos équipes respirent.",
-    href: "/expertises",
-    tag: "Disponible",
-  },
-  {
-    num: "04",
-    title: "Formation & accompagnement",
-    desc: "Vos équipes maîtrisent. Vous devenez autonomes.",
-    href: "/expertises",
-    tag: "Academy — ouverture à venir",
-  },
+  { num: "01", title: "Conseil & stratégie", desc: "Diagnostic, audit, feuille de route. Avant tout outil.", href: "/expertises", tag: "Disponible" },
+  { num: "02", title: "Digitalisation & intégration", desc: "Processus, documents, outils connectés à votre réalité.", href: "/solutions-sur-mesure", tag: "Disponible" },
+  { num: "03", title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent. Vos équipes respirent.", href: "/expertises", tag: "Disponible" },
+  { num: "04", title: "Formation & accompagnement", desc: "Vos équipes maîtrisent. Vous devenez autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
 ];
 
 const methode = [
@@ -52,46 +34,54 @@ const methode = [
   { num: "04", step: "Accompagner", desc: "Mesurer. Ajuster. Durcir dans le temps." },
 ];
 
-const ticker = [
-  "Conseil", "Diagnostic", "GED", "Automatisation", "Intelligence artificielle",
-  "Logiciels métier", "Intégration", "Formation", "Open source", "Guinée",
-];
-
-/* Cartographie propriétaire : flux, nœuds et tracés techniques.
-   Aucune illustration générique, aucun robot. */
-function CartoFlux() {
+/* Cartographie de flux en tracé fin émeraude / cuivre sur fond clair. */
+function CartoClaire() {
+  const nodes = [
+    { x: 210, y: 250, label: "PROCESSUS", anchor: "start" as const },
+    { x: 470, y: 130, label: "DONNÉES", anchor: "start" as const },
+    { x: 730, y: 250, label: "DOCUMENTS", anchor: "start" as const },
+    { x: 990, y: 130, label: "ÉQUIPES", anchor: "start" as const },
+    { x: 1210, y: 250, label: "CLIENTS", anchor: "end" as const },
+  ];
   return (
-    <svg
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <path className="draw-path" d="M-40 720 L320 720 L320 480 L700 480 L700 260 L1080 260 L1080 120 L1500 120"
-        fill="none" stroke="#C78C5B" strokeWidth="2" />
-      <path className="draw-path" style={{ animationDelay: ".5s" }}
-        d="M-40 180 L240 180 L240 560 L620 560 L620 780 L1020 780 L1020 420 L1500 420"
-        fill="none" stroke="rgba(233,239,234,.35)" strokeWidth="1.5" strokeDasharray="6 8" />
-      <path className="draw-path" style={{ animationDelay: "1s" }}
-        d="M180 940 L180 640 L520 640 L520 340 L900 340 L900 640 L1260 640 L1260 940"
-        fill="none" stroke="rgba(17,107,83,.8)" strokeWidth="1.5" />
-      {[
-        { x: 320, y: 480, label: "PROCESSUS" },
-        { x: 700, y: 260, label: "DONNÉES" },
-        { x: 1080, y: 120, label: "ÉQUIPES" },
-        { x: 620, y: 780, label: "DOCUMENTS" },
-        { x: 1020, y: 420, label: "CLIENTS" },
-      ].map((n, i) => (
+    <svg className="block h-auto w-full" viewBox="0 0 1440 360" role="img"
+      aria-label="Cartographie des flux DigiFind : processus, données, documents, équipes et clients reliés par un tracé unique.">
+      {[180, 360, 540, 720, 900, 1080, 1260].map((x) => (
+        <line key={x} x1={x} y1="0" x2={x} y2="360" stroke="rgba(32,42,38,.08)" strokeWidth="1" />
+      ))}
+      <path className="draw-path" d="M0 300 L210 300 L210 250 L470 250 L470 130 L730 130 L730 250 L990 250 L990 130 L1210 130 L1210 250 L1440 250"
+        fill="none" stroke="#116B53" strokeWidth="1.6" />
+      <path className="draw-path" style={{ animationDelay: ".6s" }}
+        d="M0 90 L330 90 L330 310 L600 310 L600 60 L870 60 L870 310 L1120 310 L1120 90 L1440 90"
+        fill="none" stroke="#C78C5B" strokeWidth="1.2" strokeDasharray="5 7" />
+      {nodes.map((n, i) => (
         <g key={n.label}>
-          <rect x={n.x - 7} y={n.y - 7} width="14" height="14" fill="#092F29" stroke="#C78C5B" strokeWidth="2" />
-          <circle className="route-dot" cx={n.x} cy={n.y} r="3" fill="#C78C5B" style={{ animationDelay: `${i * 0.6}s` }} />
-          <text x={n.x + 18} y={n.y + 4} fill="rgba(233,239,234,.75)" fontSize="13" letterSpacing="3"
-            style={{ fontFamily: "var(--font-mono)" }}>
+          <rect x={n.x - 6} y={n.y - 6} width="12" height="12" fill="#F8F8F5" stroke="#C78C5B" strokeWidth="1.6" />
+          <circle className="route-dot" cx={n.x} cy={n.y} r="2.6" fill="#116B53" style={{ animationDelay: `${i * 0.6}s` }} />
+          <text x={n.anchor === "end" ? n.x - 16 : n.x + 16} y={n.y + 4} textAnchor={n.anchor}
+            fill="#4A5750" fontSize="13" letterSpacing="3" style={{ fontFamily: "var(--font-mono)" }}>
             {n.label}
+          </text>
+          <text x={n.anchor === "end" ? n.x - 16 : n.x + 16} y={n.y - 16} textAnchor={n.anchor}
+            fill="#C78C5B" fontSize="12" style={{ fontFamily: "var(--font-mono)" }}>
+            {`0${i + 1}`}
           </text>
         </g>
       ))}
     </svg>
+  );
+}
+
+function SectionHead({ num, label, note }: { num: string; label: string; note?: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[#202A26]/70 pt-4">
+      <p className="coord text-[#202A26]">
+        <span className="text-[#C78C5B]">{num}</span>
+        <span className="mx-3 text-[#202A26]/40">/</span>
+        {label}
+      </p>
+      {note ? <p className="coord text-[#4A5750]">{note}</p> : null}
+    </div>
   );
 }
 
@@ -103,83 +93,73 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <main>
-        {/* ── HERO : typographie monumentale sur cartographie ── */}
-        <section className="carto-grid-dark relative overflow-hidden bg-[#092F29] text-[#F8F8F5]">
-          <CartoFlux />
-          <div className="relative mx-auto max-w-[1400px] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-10 lg:pb-24">
-            <div className="coord flex flex-wrap justify-between gap-3 text-[#C9D8CE]">
+      <main className="bg-[#F8F8F5] text-[#202A26]">
+        {/* ── HERO éditorial clair, asymétrique ── */}
+        <section className="propc-columns relative overflow-hidden" aria-labelledby="hero-titre">
+          <div className="relative mx-auto max-w-[1400px] px-4 pb-14 pt-10 sm:px-6 lg:px-10 lg:pb-20 lg:pt-14">
+            <div className="coord flex flex-wrap justify-between gap-3 border-b border-[#202A26]/25 pb-4 text-[#4A5750]">
               <span>Cabinet d’ingénierie numérique</span>
-              <span className="hidden sm:block">Conakry — 9.6412° N / 13.5784° O</span>
-              <span className="text-[#C78C5B]">Est. Guinée</span>
+              <span className="hidden md:block">N° 01 — Édition Guinée</span>
+              <span>Conakry — 9.6412° N / 13.5784° O</span>
             </div>
 
-            <h1 className="mt-14 uppercase leading-[0.92] text-[#F8F8F5] sm:mt-20"
-              style={{ fontSize: "clamp(3.2rem, 11.5vw, 10.5rem)" }}>
-              <span className="hero-line"><span>Vos</span></span>
-              <span className="hero-line"><span style={{ animationDelay: ".12s" }}>opérations</span></span>
-              <span className="hero-line">
-                <span style={{ animationDelay: ".24s" }}>
-                  méritent <span className="outline-copper">mieux.</span>
-                </span>
-              </span>
-            </h1>
-
-            <div className="mt-12 flex flex-col gap-10 border-t border-[#F8F8F5]/25 pt-8 lg:flex-row lg:items-end lg:justify-between">
-              <p className="max-w-xl text-xl leading-8 text-[#D7E3DA]">
-                Nous transformons vos défis métiers en solutions numériques concrètes.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/expertises" className="btn-on-dark">
-                  Explorer nos expertises <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
-                </Link>
-                <Link href="/contact" className="btn-hero-ghost">Parlons de votre projet</Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative border-t-2 border-[#C78C5B] bg-[#C78C5B] py-2.5 text-[#092F29]" aria-hidden="true">
-            <div className="marquee">
-              <div className="marquee-track">
-                {[0, 1].map((copy) => (
-                  <span key={copy} className="coord flex shrink-0 items-center font-semibold">
-                    {ticker.map((word) => (
-                      <span key={word} className="flex items-center">
-                        <span className="px-5">{word}</span>
-                        <span aria-hidden="true">◆</span>
-                      </span>
-                    ))}
+            <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12">
+              <h1 id="hero-titre" className="propc-serif lg:col-span-9"
+                style={{ fontSize: "clamp(3rem, 8.6vw, 8.2rem)", lineHeight: 0.98 }}>
+                <span className="hero-line"><span>Vos opérations</span></span>
+                <span className="hero-line">
+                  <span style={{ animationDelay: ".14s" }}>
+                    méritent <em className="propc-italic-copper">mieux.</em>
                   </span>
-                ))}
+                </span>
+              </h1>
+              <div className="flex flex-col justify-end lg:col-span-3 lg:border-l lg:border-[#202A26]/25 lg:pl-8">
+                <p className="coord text-[#C78C5B]">§ 00 — Le propos</p>
+                <p className="mt-4 text-lg leading-8 text-[#4A5750]">
+                  Nous transformons vos défis métiers en solutions numériques concrètes.
+                </p>
+                <div className="mt-8 flex flex-col items-start gap-4">
+                  <Link href="/expertises" className="propc-btn">
+                    Explorer nos expertises <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
+                  </Link>
+                  <Link href="/contact" className="btn-tertiary">
+                    Parlons de votre projet <span className="btn-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             </div>
+
+            <figure className="mt-16 border-y border-[#202A26]/25 py-6 lg:mt-24">
+              <CartoClaire />
+              <figcaption className="coord mt-4 flex flex-wrap justify-between gap-2 text-[#4A5750]">
+                <span>Fig. 01 — Cartographie des flux</span>
+                <span className="hidden sm:block">Un tracé, cinq nœuds, zéro angle mort</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* ── APPROCHE : index éditorial, pas de cartes ── */}
-        <section className="carto-grid-light bg-[#F8F8F5]" aria-labelledby="approche">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+        {/* ── EXPERTISES : index éditorial clair ── */}
+        <section className="propc-columns" aria-labelledby="expertises">
+          <div className="relative mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-32">
             <Reveal>
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="eyebrow">01 — Notre approche</p>
-                <p className="coord text-[#4A5750]">Quatre domaines / une exigence</p>
-              </div>
-              <h2 id="approche" className="mt-6 max-w-3xl uppercase">
-                Ce que nous <span className="outline-forest">transformons</span>
+              <SectionHead num="01" label="Nos expertises" note="Quatre domaines / une exigence" />
+              <h2 id="expertises" className="propc-serif mt-10 max-w-3xl"
+                style={{ fontSize: "clamp(2.4rem, 5vw, 4.6rem)", lineHeight: 1.02 }}>
+                Ce que nous <em className="propc-italic-copper">transformons</em>
               </h2>
             </Reveal>
-
-            <div className="mt-14">
+            <div className="mt-16">
               {domaines.map((d, i) => (
                 <Reveal key={d.num} delay={i * 70}>
-                  <Link href={d.href} className="index-row group grid-cols-[auto_1fr_auto] sm:grid-cols-[90px_1fr_auto_40px]">
-                    <span className="index-num text-lg">{d.num}</span>
+                  <Link href={d.href} className="propc-index group">
+                    <span className="propc-index-num" aria-hidden="true">{d.num}</span>
                     <span className="min-w-0">
-                      <span className="index-title block break-words text-[1.6rem] uppercase sm:text-5xl">{d.title}</span>
-                      <span className="index-desc mt-2 block max-w-xl text-[15px]">{d.desc}</span>
+                      <span className="propc-serif block break-words text-3xl sm:text-5xl">{d.title}</span>
+                      <span className="mt-2 block max-w-xl text-[15px] text-[#4A5750]">{d.desc}</span>
                     </span>
-                    <span className="coord index-desc hidden self-center sm:block">{d.tag}</span>
-                    <ArrowUpRight aria-hidden="true" className="index-arrow h-7 w-7 self-center text-[#092F29]" />
+                    <span className="coord hidden self-center text-[#4A5750] md:block">{d.tag}</span>
+                    <ArrowUpRight aria-hidden="true" className="h-7 w-7 self-center text-[#116B53] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                   </Link>
                 </Reveal>
               ))}
@@ -187,157 +167,161 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── MÉTHODE : parcours en escalier sur tracé ── */}
+        {/* ── MÉTHODE : parcours vertical finement tracé ── */}
         <section className="bg-[#E9EFEA]" aria-labelledby="methode">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-32">
             <Reveal>
-              <p className="eyebrow">02 — Notre méthode</p>
-              <h2 id="methode" className="mt-6 max-w-3xl uppercase">
-                Un parcours, <span className="outline-forest">pas un catalogue</span>
+              <SectionHead num="02" label="Notre méthode" note="Quatre temps" />
+              <h2 id="methode" className="propc-serif mt-10 max-w-3xl"
+                style={{ fontSize: "clamp(2.4rem, 5vw, 4.6rem)", lineHeight: 1.02 }}>
+                Un parcours, <em className="propc-italic-copper">pas un catalogue</em>
               </h2>
             </Reveal>
-
-            <div className="relative mt-16">
-              <svg className="pointer-events-none absolute inset-x-0 top-6 hidden h-40 w-full lg:block"
-                viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 140 L300 140 L300 95 L600 95 L600 50 L900 50 L900 8 L1200 8"
-                  fill="none" stroke="#C78C5B" strokeWidth="2.5" />
-              </svg>
-              <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-                {methode.map((m, i) => (
-                  <Reveal key={m.num} delay={i * 110} className={["", "lg:mt-12", "lg:mt-24", "lg:mt-36"][i]}>
-                    <div className="border-l-2 border-[#092F29] pl-5">
-                      <span className="ghost-num block text-7xl" aria-hidden="true">{m.num}</span>
-                      <h3 className="mt-3 text-2xl uppercase">{m.step}</h3>
-                      <p className="mt-2 max-w-[240px] text-[15px] text-[#4A5750]">{m.desc}</p>
+            <ol className="relative mt-20 space-y-14 border-l border-[#116B53]/50 pl-8 sm:pl-14 lg:ml-[16.666%]">
+              {methode.map((m, i) => (
+                <Reveal key={m.num} delay={i * 100}>
+                  <li className="relative">
+                    <span className="absolute -left-8 top-3 h-px w-6 bg-[#C78C5B] sm:-left-14 sm:w-11" aria-hidden="true" />
+                    <span className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rotate-45 border border-[#C78C5B] bg-[#E9EFEA] sm:-left-[61px]" aria-hidden="true" />
+                    <div className="grid items-baseline gap-2 sm:grid-cols-[110px_1fr] lg:grid-cols-[160px_420px_1fr]">
+                      <span className="propc-serif text-5xl text-[#C78C5B]" aria-hidden="true">{m.num}</span>
+                      <h3 className="propc-serif text-3xl sm:text-4xl">{m.step}</h3>
+                      <p className="max-w-sm text-[15px] leading-7 text-[#4A5750]">{m.desc}</p>
                     </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* ── SOLUTIONS : studio, compositions décalées ── */}
-        <section className="carto-grid-light bg-[#F8F8F5]" aria-labelledby="solutions">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+        {/* ── PRODUITS : pleines pages éditoriales décalées ── */}
+        <section className="propc-columns" aria-labelledby="produits">
+          <div className="relative mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-32">
             <Reveal>
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="eyebrow">03 — Nos solutions</p>
-                <p className="coord text-[#4A5750]">Statuts réels, rien d’inventé</p>
-              </div>
-              <h2 id="solutions" className="mt-6 uppercase">
-                Logiciels <span className="outline-forest">métier</span>
+              <SectionHead num="03" label="Nos logiciels métier" note="Statuts réels, rien d’inventé" />
+              <h2 id="produits" className="propc-serif mt-10"
+                style={{ fontSize: "clamp(2.4rem, 5vw, 4.6rem)", lineHeight: 1.02 }}>
+                Des produits, <em className="propc-italic-copper">en toute honnêteté</em>
               </h2>
             </Reveal>
 
-            <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-8">
-              <Reveal className="lg:col-span-7">
-                <article>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="text-4xl uppercase sm:text-5xl">{msp.name}</h3>
-                    <PilotBadge />
-                  </div>
-                  <p className="coord mt-3 text-[#C78C5B]">{msp.sector}</p>
-                  <p className="mt-4 max-w-lg text-lg leading-8 text-[#4A5750]">{msp.promise}</p>
-                  <div className="mt-8 shadow-[10px_10px_0_#092F29]">
-                    <ProductMockup title={msp.name} rows={[
-                      { label: "Contrat de maintenance — Client A", state: "Actif" },
-                      { label: "Intervention incluse ou facturable", state: "À qualifier" },
-                      { label: "Rentabilité par client", state: "Suivie" },
-                    ]} />
-                  </div>
-                  <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-                    <Link href={pilotContactHref(msp)} className="btn-tertiary">{msp.pilotCta}</Link>
-                    <Link href="/produits/msp" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
-                  </div>
-                </article>
-              </Reveal>
+            <Reveal className="mt-20 lg:w-8/12">
+              <article>
+                <p className="coord text-[#4A5750]">Planche A — {msp.sector}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <h3 className="propc-serif text-5xl sm:text-6xl">{msp.name}</h3>
+                  <PilotBadge />
+                </div>
+                <p className="mt-5 max-w-lg text-lg leading-8 text-[#4A5750]">{msp.promise}</p>
+                <div className="mt-10">
+                  <ProductMockup title={msp.name} rows={[
+                    { label: "Contrat de maintenance — Client A", state: "Actif" },
+                    { label: "Intervention incluse ou facturable", state: "À qualifier" },
+                    { label: "Rentabilité par client", state: "Suivie" },
+                  ]} />
+                </div>
+                <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+                  <Link href={pilotContactHref(msp)} className="btn-tertiary">{msp.pilotCta}</Link>
+                  <Link href="/produits/msp" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            </Reveal>
 
-              <Reveal className="lg:col-span-5 lg:mt-32" delay={120}>
-                <article>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="text-4xl uppercase sm:text-5xl">{siteops.name}</h3>
-                    <PilotBadge />
-                  </div>
-                  <p className="coord mt-3 text-[#C78C5B]">{siteops.sector}</p>
-                  <p className="mt-4 max-w-lg text-lg leading-8 text-[#4A5750]">{siteops.promise}</p>
-                  <div className="mt-8 shadow-[10px_10px_0_#C78C5B]">
-                    <ProductMockup title={siteops.name} rows={[
-                      { label: "Site de Kaloum — équipe du matin", state: "En cours" },
-                      { label: "Preuve d'exécution photo", state: "Reçue" },
-                      { label: "Rapport client hebdomadaire", state: "Prêt" },
-                    ]} />
-                  </div>
-                  <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-                    <Link href={pilotContactHref(siteops)} className="btn-tertiary">{siteops.pilotCta}</Link>
-                    <Link href="/produits/siteops" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
-                  </div>
-                </article>
-              </Reveal>
-            </div>
+            <Reveal className="mt-28 lg:ml-auto lg:w-8/12" delay={100}>
+              <article>
+                <p className="coord text-[#4A5750]">Planche B — {siteops.sector}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <h3 className="propc-serif text-5xl sm:text-6xl">{siteops.name}</h3>
+                  <PilotBadge />
+                </div>
+                <p className="mt-5 max-w-lg text-lg leading-8 text-[#4A5750]">{siteops.promise}</p>
+                <div className="mt-10">
+                  <ProductMockup title={siteops.name} rows={[
+                    { label: "Site de Kaloum — équipe du matin", state: "En cours" },
+                    { label: "Preuve d'exécution photo", state: "Reçue" },
+                    { label: "Rapport client hebdomadaire", state: "Prêt" },
+                  ]} />
+                </div>
+                <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+                  <Link href={pilotContactHref(siteops)} className="btn-tertiary">{siteops.pilotCta}</Link>
+                  <Link href="/produits/siteops" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            </Reveal>
 
             <Reveal>
-              <Link href="/produits/yaaden"
-                className="group mt-20 flex flex-col gap-4 border-2 border-[#092F29] bg-[#092F29] p-7 text-[#F8F8F5] transition-colors hover:bg-[#116B53] sm:flex-row sm:items-center sm:justify-between sm:p-9">
-                <span>
-                  <span className="flex flex-wrap items-center gap-4">
-                    <span className="index-title text-3xl uppercase text-[#F8F8F5] sm:text-4xl">Yaaden</span>
+              <Link href="/produits/yaaden" className="propc-index group mt-28">
+                <span className="propc-index-num" aria-hidden="true">C</span>
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <span className="propc-serif text-4xl sm:text-5xl">Yaaden</span>
                     <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                   </span>
-                  <span className="mt-2 block max-w-xl text-[15px] text-[#C9D8CE]">{yaaden.promise}</span>
+                  <span className="mt-2 block max-w-xl text-[15px] text-[#4A5750]">{yaaden.promise}</span>
                 </span>
-                <ArrowUpRight aria-hidden="true" className="h-10 w-10 shrink-0 text-[#C78C5B] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <span className="coord hidden self-center text-[#4A5750] md:block">{yaaden.sector}</span>
+                <ArrowUpRight aria-hidden="true" className="h-7 w-7 self-center text-[#116B53] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </Link>
             </Reveal>
           </div>
         </section>
 
-        {/* ── MANIFESTE ── */}
-        <section className="bg-[#116B53] text-[#F8F8F5]" aria-labelledby="manifeste">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+        {/* ── MANIFESTE : unique section sombre forêt ── */}
+        <section className="bg-[#092F29] text-[#F8F8F5]" aria-labelledby="manifeste">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <Reveal>
-              <p className="eyebrow eyebrow-on-dark">04 — Notre principe</p>
-              <h2 id="manifeste" className="mt-8 max-w-5xl uppercase leading-[1.02] text-[#F8F8F5]"
-                style={{ fontSize: "clamp(2rem, 5vw, 4.3rem)" }}>
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[#F8F8F5]/40 pt-4">
+                <p className="coord"><span className="text-[#C78C5B]">04</span><span className="mx-3 text-[#F8F8F5]/40">/</span>Notre principe</p>
+                <p className="coord text-[#C9D8CE]">Manifeste</p>
+              </div>
+              <h2 id="manifeste" className="propc-serif mt-14 max-w-5xl text-[#F8F8F5]"
+                style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.8rem)", lineHeight: 1.08 }}>
                 La bonne technologie, au bon coût, pour un{" "}
-                <span className="outline-ivory">vrai problème</span> métier.
+                <em className="propc-italic-copper">vrai problème</em> métier.
               </h2>
             </Reveal>
-            <div className="coord mt-14 grid gap-6 border-t border-[#F8F8F5]/30 pt-8 text-[#E9EFEA] sm:grid-cols-3">
-              <p><span className="text-[#C78C5B]">A —</span> Jamais l’outil à la mode. Le besoin d’abord.</p>
-              <p><span className="text-[#C78C5B]">B —</span> Open source et interopérabilité quand c’est pertinent.</p>
-              <p><span className="text-[#C78C5B]">C —</span> Des résultats mesurés, définis dès le départ.</p>
+            <div className="mt-16 grid gap-8 border-t border-[#F8F8F5]/25 pt-10 sm:grid-cols-3">
+              {[
+                ["A", "Jamais l’outil à la mode. Le besoin d’abord."],
+                ["B", "Open source et interopérabilité quand c’est pertinent."],
+                ["C", "Des résultats mesurés, définis dès le départ."],
+              ].map(([letter, text]) => (
+                <p key={letter} className="text-[15px] leading-7 text-[#E9EFEA]">
+                  <span className="propc-serif mr-3 text-2xl text-[#C78C5B]">{letter}.</span>
+                  {text}
+                </p>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── RESSOURCES : index ── */}
-        <section className="bg-[#F8F8F5]" aria-labelledby="ressources">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
+        {/* ── RESSOURCES : sommaire ── */}
+        <section className="propc-columns" aria-labelledby="ressources">
+          <div className="relative mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
             <Reveal>
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="eyebrow">05 — Ressources</p>
+              <SectionHead num="05" label="Ressources" note="Sommaire" />
+              <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+                <h2 id="ressources" className="propc-serif max-w-2xl"
+                  style={{ fontSize: "clamp(2.4rem, 5vw, 4.6rem)", lineHeight: 1.02 }}>
+                  Comprendre <em className="propc-italic-copper">avant d’investir</em>
+                </h2>
                 <Link href="/ressources" className="btn-tertiary">
                   Tout lire <span className="btn-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
-              <h2 id="ressources" className="mt-6 uppercase">
-                Comprendre <span className="outline-forest">avant d’investir</span>
-              </h2>
             </Reveal>
-            <div className="mt-12">
+            <div className="mt-14">
               {blogPosts.map((post, i) => (
                 <Reveal key={post.slug} delay={i * 70}>
-                  <Link href={`/ressources/${post.slug}`}
-                    className="index-row grid-cols-[auto_1fr_auto] sm:grid-cols-[90px_1fr_auto_40px]">
-                    <span className="index-num text-lg">0{i + 1}</span>
+                  <Link href={`/ressources/${post.slug}`} className="propc-index group">
+                    <span className="propc-index-num" aria-hidden="true">0{i + 1}</span>
                     <span className="min-w-0">
-                      <span className="index-title block break-words text-2xl sm:text-3xl">{post.title}</span>
-                      <span className="index-desc coord mt-2 block">{post.category} — {post.readingTime} min</span>
+                      <span className="propc-serif block break-words text-2xl sm:text-4xl">{post.title}</span>
+                      <span className="coord mt-2 block text-[#4A5750]">{post.category} — {post.readingTime} min</span>
                     </span>
-                    <span className="coord index-desc hidden self-center sm:block">{post.publishedAt}</span>
-                    <ArrowUpRight aria-hidden="true" className="index-arrow h-7 w-7 self-center text-[#092F29]" />
+                    <span className="coord hidden self-center text-[#4A5750] md:block">{post.publishedAt}</span>
+                    <ArrowUpRight aria-hidden="true" className="h-7 w-7 self-center text-[#116B53] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                   </Link>
                 </Reveal>
               ))}
@@ -345,25 +329,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── CONCLUSION ── */}
-        <section className="carto-grid-dark relative overflow-hidden bg-[#092F29] text-[#F8F8F5]" aria-labelledby="conclusion">
-          <div className="relative mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+        {/* ── CONCLUSION claire, forte ── */}
+        <section className="propc-columns border-t border-[#202A26]/25" aria-labelledby="conclusion">
+          <div className="relative mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <Reveal>
-              <p className="eyebrow eyebrow-on-dark">06 — À vous</p>
-              <h2 id="conclusion" className="mt-8 uppercase leading-[0.95] text-[#F8F8F5]"
-                style={{ fontSize: "clamp(2.6rem, 8vw, 7rem)" }}>
-                Simplifions votre<br />
-                manière de <span className="outline-copper">travailler.</span>
+              <SectionHead num="06" label="À vous" note="Fin de l’édition — début de la conversation" />
+              <h2 id="conclusion" className="propc-serif mt-14 max-w-5xl"
+                style={{ fontSize: "clamp(2.8rem, 7.5vw, 6.8rem)", lineHeight: 1.0 }}>
+                Simplifions votre manière de <em className="propc-italic-copper">travailler.</em>
               </h2>
-              <div className="mt-12 flex flex-wrap items-center gap-5">
-                <Link href="/contact" className="btn-on-dark">
+              <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5">
+                <Link href="/contact" className="propc-btn">
                   Démarrer une conversation <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
                 </Link>
-                <a href="https://wa.me/224610007561" target="_blank" rel="noopener noreferrer" className="btn-hero-ghost">
+                <a href="https://wa.me/224610007561" target="_blank" rel="noopener noreferrer" className="btn-tertiary">
                   WhatsApp +224 610 00 75 61
                 </a>
               </div>
-              <p className="coord mt-12 text-[#C9D8CE]">
+              <p className="coord mt-16 border-t border-[#202A26]/25 pt-5 text-[#4A5750]">
                 Diagnostic d’abord — technologie ensuite.
               </p>
             </Reveal>

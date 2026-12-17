@@ -41,7 +41,7 @@ export function Header() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={
-                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/15 px-4 transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5] " +
+                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/15 px-3 transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5] " +
                 (isActive(item.href) ? "bg-[#E9EFEA] font-semibold text-[#092F29]" : "text-[#202A26]")
               }
             >
@@ -51,7 +51,7 @@ export function Header() {
           ))}
           <Link
             href="/contact"
-            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-5 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
+            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-4 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
           >
             Discutons de votre projet
           </Link>
