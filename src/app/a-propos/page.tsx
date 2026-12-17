@@ -81,9 +81,12 @@ export default function AProposPage() {
       <main>
         <PageHero
           eyebrow="À propos"
-          title="DigiFind, partenaire de votre transformation"
-          accent="numériques métier."
-          text="Basés à Conakry, nous concevons des logiciels spécialisés pour simplifier et piloter les activités des entreprises et des organisations. Des solutions concrètes, pensées autour de votre activité."
+          title="DigiFind, partenaire de votre"
+          accent="transformation."
+          text="Basés à Conakry. Des solutions concrètes, pensées autour de votre activité."
+          image="/photos/prop-b-pme-1200.svg"
+          imageAlt="Professionnels africains au travail dans un bureau"
+          caption="Conakry. Votre métier. Nos logiciels."
         />
 
         {/* Mission, vision, promesse */}
@@ -156,7 +159,7 @@ export default function AProposPage() {
               <h2 className="mt-6 max-w-2xl">
                 Où en est chaque pôle, sans enjoliver
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#4A5750]">
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#37443C]">
                 DigiFind se construit par étapes. Voici l'état réel de chaque
                 pôle aujourd'hui : ce qui est en cours, et ce qui est encore en
                 développement.
@@ -176,7 +179,7 @@ export default function AProposPage() {
                       </div>
                       {pole.badge}
                     </div>
-                    <p className="mt-4 leading-7 text-[#4A5750]">{pole.texte}</p>
+                    <p className="mt-4 leading-7 text-[#37443C]">{pole.texte}</p>
                   </article>
                 </Reveal>
               ))}
@@ -185,7 +188,7 @@ export default function AProposPage() {
         </section>
 
         {/* Principes */}
-        <section className="border-y border-[#DCE5DE] bg-[#F8F8F5] py-20">
+        <section className="border-y border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center gap-4">
@@ -205,7 +208,7 @@ export default function AProposPage() {
                       {principe.numero}
                     </span>
                     <h3 className="mt-5">{principe.titre}</h3>
-                    <p className="mt-3 leading-7 text-[#4A5750]">{principe.texte}</p>
+                    <p className="mt-3 leading-7 text-[#37443C]">{principe.texte}</p>
                   </article>
                 </Reveal>
               ))}
@@ -219,7 +222,7 @@ export default function AProposPage() {
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
                 <h2>Parlons de votre besoin</h2>
-                <p className="mt-4 text-lg leading-8 text-[#4A5750]">
+                <p className="mt-4 text-lg leading-8 text-[#37443C]">
                   Que vous cherchiez un logiciel adapté à votre métier, un
                   développement spécifique ou un avis avant d'investir, la
                   première étape est la même : décrire votre activité.
@@ -234,6 +237,17 @@ export default function AProposPage() {
                 </div>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="bg-[#E9EFEA]" aria-label="Illustration">
+          <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10">
+            <figure>
+              <div className="photo-frame photo-shadow-forest aspect-[21/9] w-full">
+                <img src="/photos/prop-b-ong-1200.svg" width="1024" height="683" loading="lazy" decoding="async" alt="Professionnels africains collaborant autour d'une table" />
+              </div>
+              <figcaption className="photo-caption mt-4">Travailler avec les équipes, pas à leur place.</figcaption>
+            </figure>
           </div>
         </section>
       </main>

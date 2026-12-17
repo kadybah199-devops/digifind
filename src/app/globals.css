@@ -357,3 +357,22 @@ a:hover .btn-arrow, button:hover .btn-arrow { transform: translateX(3px); }
   .hero-bg-video { transition: none; }
   .overlap-block:hover { transform: none; }
 }
+
+/* ============================================================
+   Proposition B finale — nuances plus nettes (16 déc. 2026).
+   Contrastes francs, voile maîtrisé, photos lumineuses.
+   Polices inchangées : Space Grotesk / Inter / IBM Plex Mono.
+   ============================================================ */
+:root { --anthracite-soft:#37443C; --copper-dark:#8A5A2B; --border-soft:#A9BFAE; }
+.hero-veil { background: rgba(9,47,41,.40); }
+.hero-veil-bottom { background: transparent; }
+.hero-frame { border-color: rgba(199,140,91,.85); }
+.hero-bg-media, .photo-frame img { filter: saturate(1.14) contrast(1.07) brightness(1.03); }
+.hero-text-shadow { text-shadow: 0 2px 18px rgba(9,47,41,.65), 0 1px 3px rgba(9,47,41,.8); }
+.hero-text-shadow .outline-copper { -webkit-text-stroke-color:#E0AC7C; }
+.eyebrow { color: var(--copper-dark); }
+.index-desc { color: #37443C; }
+.card { border-width: 2px; }
+.photo-frame { border-width: 2.5px; }
+.photo-caption { color: #37443C; }
+.page-hero-title { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: .98; }

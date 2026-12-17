@@ -63,7 +63,7 @@ export default function MspPage() {
     <>
       <Header />
       <main>
-        <section className="border-b border-[#DCE5DE] bg-[#F8F8F5]">
+        <section className="border-b border-[#092F29]/40 bg-[#F8F8F5]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-2">
               <div className="animate-digifind-rise">
@@ -71,19 +71,14 @@ export default function MspPage() {
                   <PilotBadge />
                   <p className="eyebrow">Prestataires informatiques</p>
                 </div>
-                <h1 className="mt-6">
+                <h1 className="page-hero-title mt-6 uppercase">
                   DigiFind MSP <span className="signature text-[#116B53]">— vos contrats clients, enfin pilotés.</span>
                 </h1>
-                <p className="mt-6 max-w-xl text-lg leading-8 text-[#4A5750]">
-                  La plateforme de gestion commerciale et opérationnelle des petites sociétés informatiques :
-                  maintenance, infogérance, dépannage. Elle gère la relation de service entre le prestataire et ses
-                  entreprises clientes — contrats actifs, équipements couverts, interventions incluses ou facturables,
-                  maintenance préventive due et rentabilité par client.
+                <p className="mt-6 max-w-xl text-lg leading-8 text-[#37443C]">
+                  Contrats, équipements couverts, interventions, rentabilité par client.
                 </p>
-                <p className="mt-4 max-w-xl leading-8 text-[#4A5750]">
-                  <strong className="text-[#092F29]">DigiFind MSP est en développement</strong> : il n&apos;est pas
-                  encore commercialisé et aucun tarif n&apos;est annoncé. Cette page présente le problème étudié et la
-                  conception en cours.
+                <p className="mt-4 max-w-xl leading-8 text-[#37443C]">
+                  <strong className="text-[#092F29]">En développement</strong> — pas encore commercialisé, aucun tarif annoncé.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link href={pilotContactHref(product)} className="btn-primary">
@@ -95,6 +90,12 @@ export default function MspPage() {
                 </div>
               </div>
               <Reveal delay={150}>
+                <figure className="mb-8">
+                  <div className="photo-frame photo-shadow-copper aspect-[16/10] w-full">
+                    <img src="/motion/msp-terrain.svg" loading="eager" decoding="async" alt="Technicien informatique en intervention chez un client" />
+                  </div>
+                  <figcaption className="photo-caption mt-4">Illustration du terrain — pas une capture produit.</figcaption>
+                </figure>
                 <ProductMockup
                   title="DigiFind MSP — Contrats clients"
                   rows={[
@@ -120,7 +121,7 @@ export default function MspPage() {
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">
                 Cinq questions auxquelles un prestataire doit pouvoir répondre
               </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#4A5750]">
+              <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
                 Les tickets et les interventions ne sont qu&apos;une partie du métier. Le cœur commercial d&apos;un
                 prestataire informatique, ce sont ses contrats — et les réponses à ces cinq questions conditionnent sa
                 rentabilité.
@@ -135,7 +136,7 @@ export default function MspPage() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-4 text-xl">{problem.title}</h3>
-                    <p className="mt-3 leading-7 text-[#4A5750]">{problem.text}</p>
+                    <p className="mt-3 leading-7 text-[#37443C]">{problem.text}</p>
                   </article>
                 </Reveal>
               ))}
@@ -152,7 +153,7 @@ export default function MspPage() {
           </div>
         </section>
 
-        <section className="border-y border-[#DCE5DE] bg-[#F8F8F5] py-20">
+        <section className="border-y border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center gap-4">
@@ -160,7 +161,7 @@ export default function MspPage() {
                 <p className="eyebrow">Conception en cours</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">Les dix modules prévus</h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#4A5750]">
+              <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
                 Voici le périmètre fonctionnel sur lequel nous travaillons. Il évoluera avec les retours des
                 prestataires que nous rencontrons pendant la phase de validation.
               </p>
@@ -169,13 +170,13 @@ export default function MspPage() {
             <ol className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
               {modules.map((module, index) => (
                 <Reveal key={module.name} delay={(index % 2) * 100}>
-                  <li className="flex gap-5 border-t border-[#DCE5DE] pt-6">
+                  <li className="flex gap-5 border-t border-[#092F29]/40 pt-6">
                     <span className="num-copper shrink-0 text-2xl" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="text-lg">{module.name}</h3>
-                      <p className="mt-1 leading-7 text-[#4A5750]">{module.text}</p>
+                      <p className="mt-1 leading-7 text-[#37443C]">{module.text}</p>
                     </div>
                   </li>
                 </Reveal>
@@ -193,7 +194,7 @@ export default function MspPage() {
                   <p className="eyebrow">En toute honnêteté</p>
                 </div>
                 <h2 className="mt-5 text-3xl sm:text-4xl">Et face à GLPI ou Odoo Field Service ?</h2>
-                <div className="mt-5 space-y-4 leading-8 text-[#4A5750]">
+                <div className="mt-5 space-y-4 leading-8 text-[#37443C]">
                   <p>
                     Disons-le clairement : des outils établis comme <strong className="text-[#092F29]">GLPI</strong>{" "}
                     (inventaire, tickets, planification, contrats, engagements de service, rapports) et{" "}
@@ -214,7 +215,7 @@ export default function MspPage() {
                   <h3 className="text-xl">La différenciation que nous cherchons à valider</h3>
                   <ul className="mt-5 space-y-4">
                     {differentiation.map((item) => (
-                      <li key={item} className="flex gap-3 leading-7 text-[#4A5750]">
+                      <li key={item} className="flex gap-3 leading-7 text-[#37443C]">
                         <span className="mt-1 shrink-0 font-bold text-[#C78C5B]" aria-hidden="true">
                           —
                         </span>
@@ -222,7 +223,7 @@ export default function MspPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 border-t border-[#DCE5DE] pt-5 text-sm italic leading-7 text-[#4A5750]">
+                  <p className="mt-6 border-t border-[#092F29]/40 pt-5 text-sm italic leading-7 text-[#37443C]">
                     Statut de cette liste : hypothèses de conception en cours de validation, pas des fonctionnalités
                     disponibles.
                   </p>

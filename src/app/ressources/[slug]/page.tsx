@@ -41,7 +41,7 @@ export default async function RessourceArticlePage({
       <main>
         <article>
           {/* En-tête d'article */}
-          <header className="border-b border-[#DCE5DE] bg-[#F8F8F5]">
+          <header className="border-b border-[#092F29]/40 bg-[#F8F8F5]">
             <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
               <Link href="/ressources" className="btn-tertiary">
                 <span className="btn-arrow" aria-hidden="true">←</span>
@@ -52,16 +52,22 @@ export default async function RessourceArticlePage({
                   <span className="rule-copper" aria-hidden="true" />
                   <p className="eyebrow">{post.category}</p>
                 </div>
-                <h1 className="mt-6">{post.title}</h1>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-[#4A5750]">
+                <h1 className="page-hero-title mt-6">{post.title}</h1>
+                <p className="mt-6 max-w-2xl text-lg leading-8 text-[#37443C]">
                   {post.excerpt}
                 </p>
-                <p className="font-ui mt-6 text-sm text-[#4A5750]">
+                <p className="font-ui mt-6 text-sm text-[#37443C]">
                   {post.publishedAt} · {post.readingTime} min de lecture
                 </p>
               </div>
             </div>
           </header>
+
+          <figure className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
+            <div className="photo-frame photo-shadow-copper aspect-[21/9] w-full">
+              <img src="/photos/prop-b-analyse-1200.svg" width="1024" height="683" loading="eager" decoding="async" alt="Professionnels africains étudiant des graphiques ensemble" />
+            </div>
+          </figure>
 
           {/* Corps de l'article */}
           <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -100,7 +106,7 @@ export default async function RessourceArticlePage({
 
         {/* Autres ressources */}
         {autres.length > 0 ? (
-          <section className="border-t border-[#DCE5DE] bg-[#F8F8F5] py-20">
+          <section className="border-t border-[#092F29]/40 bg-[#F8F8F5] py-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <Reveal>
                 <div className="flex items-center gap-4">
@@ -116,8 +122,8 @@ export default async function RessourceArticlePage({
                     <article className="card card-hover flex h-full flex-col p-7">
                       <p className="eyebrow">{autre.category}</p>
                       <h3 className="mt-4">{autre.title}</h3>
-                      <p className="mt-3 leading-7 text-[#4A5750]">{autre.excerpt}</p>
-                      <p className="font-ui mt-5 text-sm text-[#4A5750]">
+                      <p className="mt-3 leading-7 text-[#37443C]">{autre.excerpt}</p>
+                      <p className="font-ui mt-5 text-sm text-[#37443C]">
                         {autre.publishedAt} · {autre.readingTime} min de lecture
                       </p>
                       <Link

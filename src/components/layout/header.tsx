@@ -24,10 +24,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-[#092F29] bg-[#F8F8F5]">
-      <div className="mx-auto flex max-w-[1400px] items-stretch justify-between gap-4 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1400px] items-stretch justify-between gap-2 px-4 sm:px-6 lg:px-6 2xl:px-10">
         <Link href="/" className="flex shrink-0 items-center gap-3 py-3" aria-label="DigiFind — Accueil">
           <img src="/digifind-logo.svg" alt="DigiFind" className="h-10 w-10" />
-          <span className="coord hidden text-[#4A5750] md:block">
+          <span className="coord hidden text-[#37443C] 2xl:block">
             Conakry
             <br />
             9.6412° N — 13.5784° O
@@ -41,7 +41,7 @@ export function Header() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={
-                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/15 px-4 transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5] " +
+                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/25 px-3 transition-colors 2xl:px-4 hover:bg-[#092F29] hover:text-[#F8F8F5] " +
                 (isActive(item.href) ? "bg-[#E9EFEA] font-semibold text-[#092F29]" : "text-[#202A26]")
               }
             >
@@ -51,7 +51,7 @@ export function Header() {
           ))}
           <Link
             href="/contact"
-            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-5 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
+            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-4 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
           >
             Discutons de votre projet
           </Link>

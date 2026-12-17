@@ -69,7 +69,10 @@ export default function ExpertisesPage() {
           eyebrow="Nos expertises"
           title="Des expertises au service de votre transformation,"
           accent="pas l'inverse."
-          text="Conseil, diagnostic, digitalisation, automatisation, intelligence artificielle, intégration et formation : chaque mission commence par vos besoins métier et se termine par des résultats mesurés."
+          text="Chaque mission commence par votre métier. Elle se termine par des résultats mesurés."
+          image="/photos/prop-b-formation-1200.svg"
+          imageAlt="Professionnels africains en session de formation numérique devant un écran de bord"
+          caption="Former. Digitaliser. Automatiser."
         />
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-label="Liste des expertises">
           <div className="grid gap-5 md:grid-cols-2">
@@ -78,7 +81,7 @@ export default function ExpertisesPage() {
                 <article className="card card-hover h-full p-7">
                   <span className="icon-anchor"><e.icon aria-hidden="true" className="h-6 w-6" /></span>
                   <h2 className="mt-5 text-xl">{e.title}</h2>
-                  <p className="mt-2.5 leading-7 text-[#4A5750]">{e.text}</p>
+                  <p className="mt-2.5 leading-7 text-[#37443C]">{e.text}</p>
                   <ul className="mt-4 space-y-1.5">
                     {e.points.map((point) => (
                       <li key={point} className="flex items-center gap-2.5 text-[15px] text-[#202A26]">
@@ -104,6 +107,17 @@ export default function ExpertisesPage() {
               </Link>
             </div>
           </Reveal>
+        </section>
+
+        <section className="bg-[#E9EFEA]" aria-label="Illustration">
+          <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10">
+            <figure>
+              <div className="photo-frame photo-shadow-forest aspect-[21/9] w-full">
+                <img src="/photos/prop-b-documents-1200.svg" width="1024" height="683" loading="lazy" decoding="async" alt="Professionnelle numérisant des dossiers dans un bureau" />
+              </div>
+              <figcaption className="photo-caption mt-4">Documents. Processus. Automatisation.</figcaption>
+            </figure>
+          </div>
         </section>
       </main>
       <Footer />

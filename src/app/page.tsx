@@ -24,17 +24,17 @@ export const metadata: Metadata = {
    les pages internes restent celles de la branche refonte-radicale. */
 
 const domaines = [
-  { num: "01", title: "Conseil & stratégie", desc: "Diagnostic, audit, feuille de route. Avant tout outil.", href: "/expertises", tag: "Disponible" },
-  { num: "02", title: "Digitalisation & intégration", desc: "Processus, documents, outils connectés à votre réalité.", href: "/solutions-sur-mesure", tag: "Disponible" },
-  { num: "03", title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent. Vos équipes respirent.", href: "/expertises", tag: "Disponible" },
-  { num: "04", title: "Formation & accompagnement", desc: "Vos équipes maîtrisent. Vous devenez autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
+  { num: "01", title: "Conseil & stratégie", desc: "Diagnostic. Audit. Feuille de route.", href: "/expertises", tag: "Disponible" },
+  { num: "02", title: "Digitalisation & intégration", desc: "Processus et documents connectés.", href: "/solutions-sur-mesure", tag: "Disponible" },
+  { num: "03", title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent.", href: "/expertises", tag: "Disponible" },
+  { num: "04", title: "Formation & accompagnement", desc: "Vos équipes deviennent autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
 ];
 
 const methode = [
-  { num: "01", step: "Comprendre", desc: "Votre métier, vos contraintes, le terrain." },
+  { num: "01", step: "Comprendre", desc: "Votre métier, le terrain." },
   { num: "02", step: "Concevoir", desc: "La solution juste, au juste coût." },
-  { num: "03", step: "Transformer", desc: "Déployer, intégrer, faire adopter." },
-  { num: "04", step: "Accompagner", desc: "Mesurer. Ajuster. Durcir dans le temps." },
+  { num: "03", step: "Transformer", desc: "Déployer. Faire adopter." },
+  { num: "04", step: "Accompagner", desc: "Mesurer. Ajuster." },
 ];
 
 export default function HomePage() {
@@ -51,7 +51,7 @@ export default function HomePage() {
           <HeroBackground />
           <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-28 pt-16 sm:px-6 lg:px-10 lg:pb-36">
             <div className="coord flex flex-wrap items-center justify-between gap-3 text-[#E9EFEA]">
-              <span>Cabinet d’ingénierie numérique — Guinée</span>
+              <span className="hero-text-shadow">Ingénierie numérique — Guinée</span>
               <span className="hidden sm:block">9.6412° N / 13.5784° O</span>
             </div>
 
@@ -62,7 +62,7 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-7 uppercase leading-[0.92] text-[#F8F8F5]"
+            <h1 className="hero-text-shadow mt-7 uppercase leading-[0.92] text-[#F8F8F5]"
               style={{ fontSize: "clamp(3rem, 10.5vw, 9.5rem)" }}>
               <span className="hero-line"><span>Vos opérations</span></span>
               <span className="hero-line">
@@ -73,9 +73,8 @@ export default function HomePage() {
             </h1>
 
             <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-              <p className="max-w-xl text-xl leading-8 text-[#F8F8F5]">
-                Nous transformons vos défis métiers en solutions numériques concrètes.
-                La technologie au service de votre métier.
+              <p className="hero-text-shadow max-w-xl text-xl leading-8 text-[#F8F8F5]">
+                Vos défis métiers, en solutions numériques concrètes.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/expertises" className="btn-on-dark">
@@ -99,8 +98,8 @@ export default function HomePage() {
               <Link href="/expertises" className="overlap-block block h-full bg-[#F8F8F5]">
                 <p className="coord text-[#9A6A3F]">Disponible dès maintenant</p>
                 <p className="index-title mt-3 text-3xl uppercase">Expertises</p>
-                <p className="mt-2 text-[15px] text-[#4A5750]">
-                  Conseil, digitalisation, automatisation et IA pour vos opérations.
+                <p className="mt-2 text-[15px] text-[#37443C]">
+                  Conseil. Digitalisation. IA.
                 </p>
                 <span className="btn-tertiary mt-5">Voir les expertises <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -110,7 +109,7 @@ export default function HomePage() {
                 <p className="coord text-[#C78C5B]">En développement · Pilote ouvert</p>
                 <p className="index-title mt-3 text-3xl uppercase text-[#F8F8F5]">Logiciels métier</p>
                 <p className="mt-2 text-[15px] text-[#C9D8CE]">
-                  DigiFind MSP et DigiFind SiteOps cherchent leurs premiers utilisateurs pilotes.
+                  MSP et SiteOps cherchent leurs pilotes.
                 </p>
                 <span className="btn-tertiary mt-5 !text-[#C78C5B]">Rejoindre un pilote <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -119,8 +118,8 @@ export default function HomePage() {
               <Link href="/produits/yaaden" className="overlap-block block h-full bg-[#E9EFEA]">
                 <p className="coord text-[#9A6A3F]">Pilote · Conducteurs en recrutement</p>
                 <p className="index-title mt-3 text-3xl uppercase">Yaaden</p>
-                <p className="mt-2 text-[15px] text-[#4A5750]">
-                  Le covoiturage en Guinée : réservez votre place avant de partir.
+                <p className="mt-2 text-[15px] text-[#37443C]">
+                  Réservez votre place avant de partir.
                 </p>
                 <span className="btn-tertiary mt-5">Découvrir Yaaden <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -146,7 +145,7 @@ export default function HomePage() {
                       alt="Professionnels africains au travail dans un bureau, devant leurs écrans" />
                   </div>
                   <figcaption className="photo-caption mt-5">
-                    Des équipes, des processus, des outils — dans cet ordre.
+                    Équipes. Processus. Outils.
                   </figcaption>
                 </figure>
               </Reveal>
@@ -176,7 +175,7 @@ export default function HomePage() {
             <Reveal>
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <p className="eyebrow">02 — Nos logiciels</p>
-                <p className="coord text-[#4A5750]">Statuts réels, rien d’inventé</p>
+                <p className="coord text-[#37443C]">Statuts réels</p>
               </div>
               <h2 id="solutions" className="mt-6 uppercase">
                 Logiciels <span className="outline-forest">métier</span>
@@ -191,7 +190,7 @@ export default function HomePage() {
                     <img src="/motion/msp-terrain.svg" loading="lazy" decoding="async"
                       alt="Technicien informatique en intervention chez un client" />
                   </div>
-                  <figcaption className="photo-caption mt-5">Illustration du terrain MSP — pas une capture produit.</figcaption>
+                  <figcaption className="photo-caption mt-5">Illustration — pas une capture.</figcaption>
                 </figure>
               </Reveal>
               <Reveal className="lg:col-span-5 lg:-ml-16 lg:mt-24" delay={120}>
@@ -201,7 +200,7 @@ export default function HomePage() {
                     <PilotBadge />
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{msp.sector}</p>
-                  <p className="mt-4 text-lg leading-8 text-[#4A5750]">{msp.promise}</p>
+                  <p className="mt-4 text-lg leading-8 text-[#37443C]">{msp.promise}</p>
                   <div className="mt-7">
                     <ProductMockup title={msp.name} rows={[
                       { label: "Contrat de maintenance — Client A", state: "Actif" },
@@ -226,7 +225,7 @@ export default function HomePage() {
                     <PilotBadge />
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{siteops.sector}</p>
-                  <p className="mt-4 text-lg leading-8 text-[#4A5750]">{siteops.promise}</p>
+                  <p className="mt-4 text-lg leading-8 text-[#37443C]">{siteops.promise}</p>
                   <div className="mt-7">
                     <ProductMockup title={siteops.name} rows={[
                       { label: "Site de Kaloum — équipe du matin", state: "En cours" },
@@ -246,7 +245,7 @@ export default function HomePage() {
                     <img src="/motion/siteops-terrain.svg" loading="lazy" decoding="async"
                       alt="Équipe de terrain en ronde sur un site, preuve d'exécution à la main" />
                   </div>
-                  <figcaption className="photo-caption mt-5 lg:ml-28">Illustration du terrain SiteOps — pas une capture produit.</figcaption>
+                  <figcaption className="photo-caption mt-5 lg:ml-28">Illustration — pas une capture.</figcaption>
                 </figure>
               </Reveal>
             </div>
@@ -284,7 +283,7 @@ export default function HomePage() {
                       <div className="border-l-2 border-[#092F29] pl-5">
                         <span className="ghost-num block text-6xl" aria-hidden="true">{m.num}</span>
                         <h3 className="mt-3 text-2xl uppercase">{m.step}</h3>
-                        <p className="mt-2 max-w-[260px] text-[15px] text-[#4A5750]">{m.desc}</p>
+                        <p className="mt-2 max-w-[260px] text-[15px] text-[#37443C]">{m.desc}</p>
                       </div>
                     </Reveal>
                   ))}
@@ -293,10 +292,10 @@ export default function HomePage() {
               <Reveal className="lg:col-span-5 lg:mt-32" delay={140}>
                 <figure>
                   <div className="photo-frame photo-shadow-forest aspect-[4/5] max-h-[600px] w-full">
-                    <img src="/photos/prop-b-contact-1200.svg" width="1200" height="800" loading="lazy" decoding="async"
-                      alt="Entrepreneur africain au travail, concentré sur son activité" />
+                    <img src="/photos/prop-b-formation-1200.svg" width="1200" height="800" loading="lazy" decoding="async"
+                      alt="Professionnels africains en session de formation numérique" />
                   </div>
-                  <figcaption className="photo-caption mt-5">Diagnostic d’abord — technologie ensuite.</figcaption>
+                  <figcaption className="photo-caption mt-5">Diagnostic d’abord.</figcaption>
                 </figure>
               </Reveal>
             </div>
@@ -323,9 +322,9 @@ export default function HomePage() {
               </figure>
             </Reveal>
             <div className="coord mt-12 grid gap-6 border-t border-[#F8F8F5]/30 pt-8 text-[#E9EFEA] sm:grid-cols-3">
-              <p><span className="text-[#C78C5B]">A —</span> Jamais l’outil à la mode. Le besoin d’abord.</p>
-              <p><span className="text-[#C78C5B]">B —</span> Open source et interopérabilité quand c’est pertinent.</p>
-              <p><span className="text-[#C78C5B]">C —</span> Des résultats mesurés, définis dès le départ.</p>
+              <p><span className="text-[#C78C5B]">A —</span> Le besoin d’abord.</p>
+              <p><span className="text-[#C78C5B]">B —</span> Open source quand c’est pertinent.</p>
+              <p><span className="text-[#C78C5B]">C —</span> Résultats mesurés.</p>
             </div>
           </div>
         </section>
@@ -381,9 +380,6 @@ export default function HomePage() {
                   WhatsApp +224 610 00 75 61
                 </a>
               </div>
-              <p className="coord mt-12 text-[#C9D8CE]">
-                Diagnostic d’abord — technologie ensuite.
-              </p>
             </Reveal>
           </div>
         </section>

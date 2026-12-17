@@ -23,13 +23,16 @@ export default function RessourcesPage() {
           eyebrow="Ressources"
           title="Comprendre avant"
           accent="de choisir un outil."
-          text="Des articles courts, écrits à partir de situations réelles de travail : processus, mesure, données, choix technologiques. Pas de promesses de résultats, pas de chiffres inventés — des repères pour décider juste."
+          text="Articles courts, situations réelles. Aucun chiffre inventé."
+          image="/photos/prop-b-analyse-1200.svg"
+          imageAlt="Professionnels africains étudiant des graphiques ensemble"
+          caption="Des repères pour décider juste."
         />
 
-        <section className="border-b border-[#DCE5DE] bg-white" aria-label="Catégories">
+        <section className="border-b border-[#092F29]/40 bg-white" aria-label="Catégories">
           <div className="mx-auto flex max-w-7xl flex-wrap gap-2.5 px-4 py-6 sm:px-6 lg:px-8">
             {["Transformation numérique", "Intelligence artificielle", "Automatisation", "Productivité", "Solutions open source", "Cybersécurité", "Gestion des entreprises", "Guides pratiques et comparatifs"].map((categorie) => (
-              <span key={categorie} className="font-ui rounded-full border border-[#DCE5DE] bg-[#F8F8F5] px-4 py-2 text-sm font-medium text-[#092F29]">
+              <span key={categorie} className="font-ui rounded-full border border-[#092F29]/40 bg-[#F8F8F5] px-4 py-2 text-sm font-medium text-[#092F29]">
                 {categorie}
               </span>
             ))}
@@ -50,12 +53,12 @@ export default function RessourcesPage() {
                       </p>
                     </div>
                     <div className="flex flex-col p-7 sm:p-10">
-                      <p className="font-ui text-sm text-[#4A5750]">
+                      <p className="font-ui text-sm text-[#37443C]">
                         {premier.publishedAt} · {premier.readingTime} min de
                         lecture
                       </p>
                       <h2 className="mt-4">{premier.title}</h2>
-                      <p className="mt-4 text-lg leading-8 text-[#4A5750]">
+                      <p className="mt-4 text-lg leading-8 text-[#37443C]">
                         {premier.excerpt}
                       </p>
                       <Link
@@ -83,8 +86,8 @@ export default function RessourcesPage() {
                         </span>
                       </div>
                       <h3 className="mt-5">{post.title}</h3>
-                      <p className="mt-3 leading-7 text-[#4A5750]">{post.excerpt}</p>
-                      <p className="font-ui mt-5 text-sm text-[#4A5750]">
+                      <p className="mt-3 leading-7 text-[#37443C]">{post.excerpt}</p>
+                      <p className="font-ui mt-5 text-sm text-[#37443C]">
                         {post.publishedAt} · {post.readingTime} min de lecture
                       </p>
                       <Link
@@ -101,10 +104,10 @@ export default function RessourcesPage() {
             ) : null}
 
             <Reveal>
-              <div className="mt-16 flex flex-col gap-6 border-t border-[#DCE5DE] pt-12 lg:flex-row lg:items-center lg:justify-between">
+              <div className="mt-16 flex flex-col gap-6 border-t border-[#092F29]/40 pt-12 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <h2>Un sujet que vous aimeriez voir traité ?</h2>
-                  <p className="mt-3 text-lg leading-8 text-[#4A5750]">
+                  <p className="mt-3 text-lg leading-8 text-[#37443C]">
                     Ces ressources grandissent avec les questions réelles des
                     entreprises que nous rencontrons. Dites-nous la vôtre.
                   </p>
@@ -114,6 +117,17 @@ export default function RessourcesPage() {
                 </Link>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="bg-[#E9EFEA]" aria-label="Illustration">
+          <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10">
+            <figure>
+              <div className="photo-frame photo-shadow-forest aspect-[21/9] w-full">
+                <img src="/photos/prop-b-formation-1200.svg" width="1024" height="683" loading="lazy" decoding="async" alt="Professionnels africains en session de formation numérique" />
+              </div>
+              <figcaption className="photo-caption mt-4">Apprendre avant d'investir.</figcaption>
+            </figure>
           </div>
         </section>
       </main>

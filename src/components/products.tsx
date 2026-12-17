@@ -52,7 +52,7 @@ export const products: Product[] = [
     problem:
       "Contrats de maintenance, parc matériel, heures incluses ou facturables : le suivi manuel masque la rentabilité réelle de chaque client.",
     promise:
-      "Centralisez vos contrats, interventions et équipements pour savoir exactement ce qui est rentable.",
+      "Contrats, interventions, équipements : ce qui est rentable, en un coup d’œil.",
     summary:
       "La plateforme de gestion commerciale et opérationnelle des prestataires informatiques : contrats, parc client, demandes d'assistance, maintenance préventive et pilotage par client.",
     status: "developpement",
@@ -68,7 +68,7 @@ export const products: Product[] = [
     problem:
       "Équipes dispersées sur plusieurs sites, rondes ou contrôles non tracés : difficile de vérifier qui a fait quoi et quand.",
     promise:
-      "Suivez l'exécution terrain site par site avec des preuves d'intervention claires, même en mobilité.",
+      "L'exécution terrain, site par site, avec preuves.",
     summary:
       "La gestion des équipes, des sites et des prestations réalisées sur le terrain : planning, checklists, preuves d'exécution et rapports pour vos clients.",
     status: "developpement",
@@ -84,7 +84,7 @@ export const products: Product[] = [
     problem:
       "Aux heures de pointe à Conakry, trouver une voiture relève de la course : longues attentes au bord de la route, trajets incertains et conducteurs inconnus.",
     promise:
-      "Réservez votre place avant de partir, avec un conducteur vérifié et sa plaque affichée.",
+      "Votre place réservée. Conducteur vérifié, plaque affichée.",
     summary:
       "Le service de covoiturage de DigiFind en Guinée : réservation de places à Conakry et entre les villes, conducteurs vérifiés avant publication, paiement en espèces ou Orange Money. L'application fonctionne, les premiers conducteurs sont en recrutement.",
     status: "pilote",

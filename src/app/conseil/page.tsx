@@ -59,7 +59,10 @@ export default function ConseilPage() {
           eyebrow="DigiFind Consulting"
           title="Décider juste avant"
           accent="d'investir."
-          text="Le conseil DigiFind sert à une chose : éviter les achats d'outils qui ne correspondent pas au travail réel. Diagnostic, organisation, choix technologiques — nous partons de votre métier et de votre budget, pas d'un catalogue."
+          text="Éviter les outils qui ne correspondent pas au travail réel. Votre métier et votre budget d'abord."
+          image="/photos/prop-b-diagnostic-1200.svg"
+          imageAlt="Consultant et dirigeant observant un atelier de production"
+          caption="Diagnostic avant tout achat d'outil."
         />
 
         {/* Trois domaines, en lignes éditoriales */}
@@ -78,7 +81,7 @@ export default function ConseilPage() {
             <div className="mt-12">
               {domaines.map((domaine, index) => (
                 <Reveal key={domaine.numero} delay={index * 80}>
-                  <article className="grid gap-4 border-t border-[#DCE5DE] py-9 last:border-b md:grid-cols-[120px_1fr_1.4fr] md:gap-8">
+                  <article className="grid gap-4 border-t border-[#092F29]/40 py-9 last:border-b md:grid-cols-[120px_1fr_1.4fr] md:gap-8">
                     <span className="num-copper text-5xl" aria-hidden="true">
                       {domaine.numero}
                     </span>
@@ -88,7 +91,7 @@ export default function ConseilPage() {
                         {domaine.exemples}
                       </p>
                     </div>
-                    <p className="leading-8 text-[#4A5750]">{domaine.texte}</p>
+                    <p className="leading-8 text-[#37443C]">{domaine.texte}</p>
                   </article>
                 </Reveal>
               ))}
@@ -97,7 +100,7 @@ export default function ConseilPage() {
         </section>
 
         {/* Le diagnostic en détail */}
-        <section className="border-y border-[#DCE5DE] bg-[#F8F8F5] py-20">
+        <section className="border-y border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="max-w-2xl">
@@ -106,7 +109,7 @@ export default function ConseilPage() {
                   <p className="eyebrow">Le diagnostic</p>
                 </div>
                 <h2 className="mt-6">Ce que comprend un diagnostic DigiFind</h2>
-                <p className="mt-5 text-lg leading-8 text-[#4A5750]">
+                <p className="mt-5 text-lg leading-8 text-[#37443C]">
                   Le diagnostic est le point de départ de tout le reste. Il ne
                   débouche pas automatiquement sur un développement : il
                   débouche sur une décision éclairée, qui peut être d'adopter
@@ -122,7 +125,7 @@ export default function ConseilPage() {
                   <h3>Ce que nous examinons ensemble</h3>
                   <ul className="mt-6 space-y-4">
                     {diagnosticComprend.map((item) => (
-                      <li key={item} className="flex gap-3 leading-7 text-[#4A5750]">
+                      <li key={item} className="flex gap-3 leading-7 text-[#37443C]">
                         <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C78C5B]" aria-hidden="true" />
                         {item}
                       </li>
@@ -136,7 +139,7 @@ export default function ConseilPage() {
                   <h3>Ce que vous en retirez</h3>
                   <ul className="mt-6 space-y-4">
                     {diagnosticProduit.map((item) => (
-                      <li key={item} className="flex gap-3 leading-7 text-[#4A5750]">
+                      <li key={item} className="flex gap-3 leading-7 text-[#37443C]">
                         <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#116B53]" aria-hidden="true" />
                         {item}
                       </li>
@@ -147,7 +150,7 @@ export default function ConseilPage() {
             </div>
 
             <Reveal>
-              <p className="mt-10 max-w-3xl leading-8 text-[#4A5750]">
+              <p className="mt-10 max-w-3xl leading-8 text-[#37443C]">
                 Notre engagement dans ce travail : dire aussi ce qu'il ne faut
                 pas faire. Si un produit du marché suffit, nous le disons. Si
                 le problème est d'abord organisationnel, nous le disons. Le
@@ -162,14 +165,14 @@ export default function ConseilPage() {
         <section className="py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="grid gap-8 rounded-2xl border border-[#DCE5DE] bg-[#F8F8F5] p-7 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+              <div className="grid gap-8 rounded-2xl border border-[#092F29]/40 bg-[#F8F8F5] p-7 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-4">
                     <p className="eyebrow">DigiFind Academy</p>
                     <StatusBadge status="developpement" />
                   </div>
                   <h2 className="mt-5">La formation, en préparation</h2>
-                  <p className="mt-4 max-w-2xl leading-8 text-[#4A5750]">
+                  <p className="mt-4 max-w-2xl leading-8 text-[#37443C]">
                     DigiFind Academy est le pôle formation de DigiFind. Il est
                     en développement : aucun programme n'est encore ouvert aux
                     inscriptions, et nous préférons le dire clairement plutôt
@@ -177,7 +180,7 @@ export default function ConseilPage() {
                     à terme : former vos équipes aux outils qu'elles utilisent
                     chaque jour, à partir de situations réelles de leur métier.
                   </p>
-                  <p className="mt-4 max-w-2xl leading-8 text-[#4A5750]">
+                  <p className="mt-4 max-w-2xl leading-8 text-[#37443C]">
                     En attendant, la formation des utilisateurs fait partie de
                     nos déploiements : quand nous mettons un outil en service,
                     vos équipes apprennent à s'en servir sur leurs cas réels.
@@ -201,10 +204,10 @@ export default function ConseilPage() {
         <section className="pb-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="flex flex-col gap-8 border-t border-[#DCE5DE] pt-14 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-8 border-t border-[#092F29]/40 pt-14 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <h2>Commencez par un échange sur votre situation</h2>
-                  <p className="mt-4 text-lg leading-8 text-[#4A5750]">
+                  <p className="mt-4 text-lg leading-8 text-[#37443C]">
                     Montrez-nous vos cahiers, vos fichiers et vos outils
                     actuels : nous repartons de là pour vous proposer un
                     premier cap clair.
@@ -220,6 +223,17 @@ export default function ConseilPage() {
                 </div>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="bg-[#E9EFEA]" aria-label="Illustration">
+          <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10">
+            <figure>
+              <div className="photo-frame photo-shadow-forest aspect-[21/9] w-full">
+                <img src="/photos/prop-b-analyse-1200.svg" width="1024" height="683" loading="lazy" decoding="async" alt="Professionnels africains étudiant des graphiques ensemble" />
+              </div>
+              <figcaption className="photo-caption mt-4">Mesurer avant de décider.</figcaption>
+            </figure>
           </div>
         </section>
       </main>

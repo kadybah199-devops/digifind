@@ -22,7 +22,7 @@ export default function MentionsLegalesPage() {
           text="Informations relatives à l'éditeur de ce site."
         />
         <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="space-y-8 leading-7 text-[#4A5750]">
+          <div className="space-y-8 leading-7 text-[#37443C]">
             <div>
               <h2 className="text-xl">Éditeur du site</h2>
               <p className="mt-2">

@@ -65,7 +65,10 @@ export default function RealisationsPage() {
           eyebrow="Nos réalisations"
           title="Des démonstrations concrètes,"
           accent="en toute transparence."
-          text="Chaque présentation indique le problème, le contexte, la solution et les technologies. Quand il s'agit d'une démonstration, c'est écrit. Nous ne publions ni clients ni résultats inventés."
+          text="Problème, contexte, solution. Une démonstration est étiquetée démonstration. Rien d'inventé."
+          image="/photos/prop-b-diagnostic-1200.svg"
+          imageAlt="Consultant et dirigeant observant un atelier de production"
+          caption="Le terrain d'abord, la démo ensuite."
         />
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-label="Démonstrations">
           <div className="space-y-14">
@@ -78,23 +81,23 @@ export default function RealisationsPage() {
                     <dl className="mt-5 space-y-4 leading-7">
                       <div>
                         <dt className="font-ui font-semibold text-[#092F29]">Contexte</dt>
-                        <dd className="text-[#4A5750]">{d.context}</dd>
+                        <dd className="text-[#37443C]">{d.context}</dd>
                       </div>
                       <div>
                         <dt className="font-ui font-semibold text-[#092F29]">Problème</dt>
-                        <dd className="text-[#4A5750]">{d.problem}</dd>
+                        <dd className="text-[#37443C]">{d.problem}</dd>
                       </div>
                       <div>
                         <dt className="font-ui font-semibold text-[#092F29]">Solution</dt>
-                        <dd className="text-[#4A5750]">{d.solution}</dd>
+                        <dd className="text-[#37443C]">{d.solution}</dd>
                       </div>
                       <div>
                         <dt className="font-ui font-semibold text-[#092F29]">Technologies</dt>
-                        <dd className="text-[#4A5750]">{d.technologies}</dd>
+                        <dd className="text-[#37443C]">{d.technologies}</dd>
                       </div>
                       <div>
                         <dt className="font-ui font-semibold text-[#092F29]">Résultats</dt>
-                        <dd className="text-[#4A5750]">{d.results}</dd>
+                        <dd className="text-[#37443C]">{d.results}</dd>
                       </div>
                     </dl>
                   </div>
@@ -107,7 +110,7 @@ export default function RealisationsPage() {
           <Reveal>
             <div className="mt-16 rounded-2xl bg-[#E9EFEA] p-8 text-center sm:p-12">
               <h2>Votre organisation pourrait être la prochaine étude de cas.</h2>
-              <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#4A5750]">
+              <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#37443C]">
                 Nous commençons par un diagnostic, nous mesurons avant et après, et nous
                 ne publions qu'avec votre accord.
               </p>

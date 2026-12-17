@@ -62,7 +62,10 @@ async function ContactContent({
           eyebrow="Contact"
           title="Parlons de"
           accent="votre métier."
-          text="Un diagnostic à mener, un processus à digitaliser, un outil à intégrer : décrivez votre activité et votre besoin. Nous répondons sur WhatsApp, du lundi au vendredi."
+          text="Décrivez votre activité et votre besoin. Réponse sur WhatsApp, du lundi au vendredi."
+          image="/photos/prop-b-contact-1200.svg"
+          imageAlt="Entrepreneur africain au travail, concentré sur son activité"
+          caption="Écrivez. On répond sur WhatsApp."
         />
 
         <section className="py-20">
@@ -96,15 +99,15 @@ async function ContactContent({
                         Conakry, Guinée
                       </dd>
                     </div>
-                    <div className="border-t border-[#DCE5DE] pt-5">
+                    <div className="border-t border-[#092F29]/40 pt-5">
                       <dt className="eyebrow">Disponibilité</dt>
                       <dd className="mt-2 text-lg text-[#202A26]">
                         Du lundi au vendredi, sur WhatsApp
                       </dd>
                     </div>
-                    <div className="border-t border-[#DCE5DE] pt-5">
+                    <div className="border-t border-[#092F29]/40 pt-5">
                       <dt className="eyebrow">Sujets</dt>
-                      <dd className="mt-2 leading-7 text-[#4A5750]">
+                      <dd className="mt-2 leading-7 text-[#37443C]">
                         Diagnostic numérique, conseil, automatisation, intelligence
                         artificielle, développement logiciel, formation, partenariat.
                       </dd>
@@ -117,7 +120,7 @@ async function ContactContent({
               <Reveal delay={120}>
                 <FormStatus kind="contact" className="card p-7 sm:p-9">
                   <h2>Écrivez-nous</h2>
-                  <p className="mt-3 leading-7 text-[#4A5750]">
+                  <p className="mt-3 leading-7 text-[#37443C]">
                     {isPilot
                       ? "Présentez votre activité, vos sites ou contrats actuels et ce que vous souhaitez tester pendant le programme pilote."
                       : "Quelques lignes sur votre activité et ce que vous cherchez à améliorer suffisent pour commencer."}
