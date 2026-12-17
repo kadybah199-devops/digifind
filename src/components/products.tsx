@@ -118,11 +118,11 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
       </div>
       <p className="eyebrow mt-6">{product.sector}</p>
       <h3 className="mt-2 text-2xl">{product.name}</h3>
-      <p className="mt-3 leading-7 text-[#4C5A54]">
-        <strong className="text-[#073F35]">Problème :</strong> {product.problem}
+      <p className="mt-3 leading-7 text-[#4A5750]">
+        <strong className="text-[#092F29]">Problème :</strong> {product.problem}
       </p>
-      <p className="mt-3 leading-7 text-[#4C5A54]">
-        <strong className="text-[#073F35]">Promesse :</strong> {product.promise}
+      <p className="mt-3 leading-7 text-[#4A5750]">
+        <strong className="text-[#092F29]">Promesse :</strong> {product.promise}
       </p>
       <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
         <Link href={pilotContactHref(product)} className="btn-tertiary">
@@ -141,19 +141,19 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 export function ProductMockup({ title, rows }: { title: string; rows: { label: string; state: string }[] }) {
   return (
     <figure className="card overflow-hidden" aria-label={`Maquette d'interface ${title}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-[#E0D8C4] bg-[#FBF9F3] px-5 py-3">
-        <span className="font-ui text-sm font-bold text-[#073F35]">{title}</span>
+      <div className="flex items-center justify-between gap-3 border-b border-[#DCE5DE] bg-[#F8F8F5] px-5 py-3">
+        <span className="font-ui text-sm font-bold text-[#092F29]">{title}</span>
         <span className="maquette-tag">Maquette</span>
       </div>
       <div className="space-y-3 px-5 py-5">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center justify-between gap-4 rounded-lg border border-[#E0D8C4] bg-white px-4 py-3">
-            <span className="font-ui text-sm font-medium text-[#202C29]">{row.label}</span>
-            <span className="font-ui shrink-0 text-xs font-bold uppercase tracking-wide text-[#087F68]">{row.state}</span>
+          <div key={row.label} className="flex items-center justify-between gap-4 rounded-lg border border-[#DCE5DE] bg-white px-4 py-3">
+            <span className="font-ui text-sm font-medium text-[#202A26]">{row.label}</span>
+            <span className="font-ui shrink-0 text-xs font-bold uppercase tracking-wide text-[#116B53]">{row.state}</span>
           </div>
         ))}
       </div>
-      <figcaption className="border-t border-[#E0D8C4] px-5 py-3 text-sm italic text-[#4C5A54]">
+      <figcaption className="border-t border-[#DCE5DE] px-5 py-3 text-sm italic text-[#4A5750]">
         Maquette de conception — le produit est en développement, ceci n&apos;est pas une capture d&apos;écran.
       </figcaption>
     </figure>

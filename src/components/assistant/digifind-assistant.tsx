@@ -59,21 +59,21 @@ export function DigifindAssistant() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <section aria-label="Assistant DigiFind" className="animate-digifind-rise w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-[#E0D8C4] bg-white shadow-2xl">
-          <div className="flex items-center gap-3 bg-[#073F35] px-5 py-4 text-[#F4F1E9]">
+        <section aria-label="Assistant DigiFind" className="animate-digifind-rise w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-[#DCE5DE] bg-white shadow-2xl">
+          <div className="flex items-center gap-3 bg-[#092F29] px-5 py-4 text-[#F8F8F5]">
             <img src="/digifind-logo-ivoire.svg" alt="" className="h-9 w-9" />
             <div>
               <p className="font-ui text-sm font-bold">Assistant DigiFind</p>
-              <p className="signature text-sm text-[#D6A783]">La technologie au service de votre métier.</p>
+              <p className="signature text-sm text-[#D9A97E]">La technologie au service de votre métier.</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Fermer l'assistant" className="font-ui ml-auto rounded-full border border-[#F4F1E9]/30 px-3 py-1 text-sm hover:bg-white/10">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Fermer l'assistant" className="font-ui ml-auto rounded-full border border-[#F8F8F5]/30 px-3 py-1 text-sm hover:bg-white/10">
               ×
             </button>
           </div>
 
           <div className="max-h-80 space-y-3 overflow-y-auto px-5 py-4">
             {messages.map((message, index) => (
-              <p key={index} className={message.from === "assistant" ? "rounded-2xl bg-[#F4F1E9] px-4 py-3 text-[15px] leading-6 text-[#202C29]" : "ml-10 rounded-2xl bg-[#073F35] px-4 py-3 text-[15px] leading-6 text-[#F4F1E9]"}>
+              <p key={index} className={message.from === "assistant" ? "rounded-2xl bg-[#F8F8F5] px-4 py-3 text-[15px] leading-6 text-[#202A26]" : "ml-10 rounded-2xl bg-[#092F29] px-4 py-3 text-[15px] leading-6 text-[#F8F8F5]"}>
                 {message.text}
               </p>
             ))}
@@ -81,30 +81,30 @@ export function DigifindAssistant() {
 
           <div className="flex flex-wrap gap-2 px-5 pb-3">
             {quickQuestions.map((question) => (
-              <button key={question} type="button" onClick={() => ask(question)} className="font-ui rounded-full border border-[#B8734D]/50 bg-white px-3 py-1.5 text-xs font-bold text-[#073F35] transition hover:bg-[#F4F1E9]">
+              <button key={question} type="button" onClick={() => ask(question)} className="font-ui rounded-full border border-[#C78C5B]/50 bg-white px-3 py-1.5 text-xs font-bold text-[#092F29] transition hover:bg-[#F8F8F5]">
                 {question}
               </button>
             ))}
           </div>
 
           <form
-            className="flex gap-2 border-t border-[#E0D8C4] px-5 py-4"
+            className="flex gap-2 border-t border-[#DCE5DE] px-5 py-4"
             onSubmit={(event) => {
               event.preventDefault();
               ask(input);
             }}
           >
-            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Votre question…" className="font-ui min-w-0 flex-1 rounded-full border border-[#E0D8C4] bg-[#FBF9F3] px-4 py-2.5 text-sm outline-none focus:border-[#087F68]" />
-            <button type="submit" className="font-ui rounded-lg bg-[#087F68] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#073F35]">
+            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Votre question…" className="font-ui min-w-0 flex-1 rounded-full border border-[#DCE5DE] bg-[#F8F8F5] px-4 py-2.5 text-sm outline-none focus:border-[#116B53]" />
+            <button type="submit" className="font-ui rounded-lg bg-[#116B53] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#092F29]">
               Envoyer
             </button>
           </form>
 
           <div className="flex gap-2 px-5 pb-5">
-            <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="font-ui flex-1 rounded-lg bg-[#073F35] px-4 py-2.5 text-center text-sm font-bold text-[#F4F1E9] hover:bg-[#087F68]">
+            <a href="https://wa.me/224610007561" target="_blank" rel="noreferrer" className="font-ui flex-1 rounded-lg bg-[#092F29] px-4 py-2.5 text-center text-sm font-bold text-[#F8F8F5] hover:bg-[#116B53]">
               WhatsApp
             </a>
-            <a href="/contact" className="font-ui flex-1 rounded-lg border border-[#073F35]/30 px-4 py-2.5 text-center text-sm font-bold text-[#073F35] hover:bg-[#F4F1E9]">
+            <a href="/contact" className="font-ui flex-1 rounded-lg border border-[#092F29]/30 px-4 py-2.5 text-center text-sm font-bold text-[#092F29] hover:bg-[#F8F8F5]">
               Démonstration
             </a>
           </div>
@@ -116,7 +116,7 @@ export function DigifindAssistant() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Fermer l'assistant DigiFind" : "Ouvrir l'assistant DigiFind"}
         aria-expanded={open}
-        className="animate-digifind-pulse flex h-16 w-16 items-center justify-center rounded-full bg-[#087F68] text-white shadow-[0_16px_40px_rgba(7,63,53,0.35)] transition hover:-translate-y-0.5 hover:bg-[#073F35]"
+        className="animate-digifind-pulse flex h-16 w-16 items-center justify-center rounded-full bg-[#116B53] text-white shadow-[0_16px_40px_rgba(7,63,53,0.35)] transition hover:-translate-y-0.5 hover:bg-[#092F29]"
       >
         <WhatsAppIcon />
       </button>
