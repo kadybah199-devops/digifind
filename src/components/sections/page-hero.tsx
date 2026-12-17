@@ -5,8 +5,8 @@ export function PageHero({
   badge?: React.ReactNode; image?: string; imageAlt?: string; caption?: string;
 }) {
   return (
-    <section className="border-b-2 border-[#092F29] bg-[#F8F8F5]">
-      <div className="mx-auto max-w-[1400px] px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:px-10">
+    <section className="bg-[#F8F8F5]">
+      <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-32 sm:px-6 sm:pt-40 lg:px-10">
         <div className="animate-digifind-rise">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <span className="crosshair" aria-hidden="true" />
@@ -18,11 +18,11 @@ export function PageHero({
           </div>
           <div className={image ? "mt-8 grid items-end gap-10 lg:grid-cols-12" : "mt-8"}>
             <div className={image ? "lg:col-span-7" : ""}>
-              <h1 className="page-hero-title max-w-4xl uppercase">
+              <h1 className="page-hero-title max-w-4xl">
                 {title}{" "}
-                {accent ? <span className="outline-forest">{accent}</span> : null}
+                {accent ? <em className="accent-italic">{accent}</em> : null}
               </h1>
-              <p className="mt-6 max-w-xl border-t-2 border-[#092F29] pt-5 text-lg leading-8 text-[#37443C]">{text}</p>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-[#37443C]">{text}</p>
             </div>
             {image ? (
               <figure className="lg:col-span-5 lg:-mb-24">
@@ -35,7 +35,7 @@ export function PageHero({
           </div>
         </div>
       </div>
-      {image ? <div className="hidden h-16 bg-[#E9EFEA] lg:block" aria-hidden="true" /> : null}
+      {image ? <div className="hidden h-24 lg:block" aria-hidden="true" /> : null}
     </section>
   );
 }

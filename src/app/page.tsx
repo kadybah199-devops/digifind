@@ -6,7 +6,6 @@ import { Header } from "@/components/layout/header";
 import { HeroBackground } from "@/components/interactive/hero-media";
 import { Reveal } from "@/components/interactive/reveal";
 import { PilotBadge, ProductMockup, StatusBadge, pilotContactHref, products } from "@/components/products";
-import { blogPosts } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
   title: "Transformation numérique des entreprises en Guinée",
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 
 const domaines = [
   { num: "01", title: "Conseil & stratégie", desc: "Diagnostic. Audit. Feuille de route.", href: "/expertises", tag: "Disponible" },
-  { num: "02", title: "Digitalisation & intégration", desc: "Processus et documents connectés.", href: "/solutions-sur-mesure", tag: "Disponible" },
+  { num: "02", title: "Digitalisation & intégration", desc: "Processus et documents connectés.", href: "/expertises", tag: "Disponible" },
   { num: "03", title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent.", href: "/expertises", tag: "Disponible" },
   { num: "04", title: "Formation & accompagnement", desc: "Vos équipes deviennent autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
 ];
@@ -47,9 +46,9 @@ export default function HomePage() {
       <Header />
       <main>
         {/* ── HERO IMMERSIF : vidéo plein écran, texte posé dessus ── */}
-        <section className="relative flex min-h-[calc(100svh-66px)] flex-col overflow-hidden bg-[#092F29] text-[#F8F8F5]">
+        <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#092F29] text-[#F8F8F5]">
           <HeroBackground />
-          <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-28 pt-16 sm:px-6 lg:px-10 lg:pb-36">
+          <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-32 pt-36 sm:px-6 lg:px-10 lg:pb-40">
             <div className="coord flex flex-wrap items-center justify-between gap-3 text-[#E9EFEA]">
               <span className="hero-text-shadow">Ingénierie numérique — Guinée</span>
               <span className="hidden sm:block">9.6412° N / 13.5784° O</span>
@@ -62,19 +61,19 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="hero-text-shadow mt-7 uppercase leading-[0.92] text-[#F8F8F5]"
+            <h1 className="hero-text-shadow mt-7 leading-[0.98] text-[#F8F8F5]"
               style={{ fontSize: "clamp(3rem, 10.5vw, 9.5rem)" }}>
               <span className="hero-line"><span>Vos opérations</span></span>
               <span className="hero-line">
                 <span style={{ animationDelay: ".14s" }}>
-                  méritent <span className="outline-copper">mieux.</span>
+                  méritent <em className="accent-italic-light">mieux.</em>
                 </span>
               </span>
             </h1>
 
             <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <p className="hero-text-shadow max-w-xl text-xl leading-8 text-[#F8F8F5]">
-                Vos défis métiers, en solutions numériques concrètes.
+                Vos défis métiers, transformés en solutions concrètes.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/expertises" className="btn-on-dark">
@@ -97,9 +96,9 @@ export default function HomePage() {
             <Reveal>
               <Link href="/expertises" className="overlap-block block h-full bg-[#F8F8F5]">
                 <p className="coord text-[#9A6A3F]">Disponible dès maintenant</p>
-                <p className="index-title mt-3 text-3xl uppercase">Expertises</p>
+                <p className="index-title mt-3 text-3xl">Expertises</p>
                 <p className="mt-2 text-[15px] text-[#37443C]">
-                  Conseil. Digitalisation. IA.
+                  Conseil, digitalisation, IA.
                 </p>
                 <span className="btn-tertiary mt-5">Voir les expertises <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -107,9 +106,9 @@ export default function HomePage() {
             <Reveal delay={110}>
               <Link href="/logiciels" className="overlap-block block h-full bg-[#092F29] text-[#F8F8F5]">
                 <p className="coord text-[#C78C5B]">En développement · Pilote ouvert</p>
-                <p className="index-title mt-3 text-3xl uppercase text-[#F8F8F5]">Logiciels métier</p>
+                <p className="index-title mt-3 text-3xl text-[#F8F8F5]">Logiciels métier</p>
                 <p className="mt-2 text-[15px] text-[#C9D8CE]">
-                  MSP et SiteOps cherchent leurs pilotes.
+                  Deux pilotes ouverts. À vous de tester.
                 </p>
                 <span className="btn-tertiary mt-5 !text-[#C78C5B]">Rejoindre un pilote <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -117,9 +116,9 @@ export default function HomePage() {
             <Reveal delay={220}>
               <Link href="/produits/yaaden" className="overlap-block block h-full bg-[#E9EFEA]">
                 <p className="coord text-[#9A6A3F]">Pilote · Conducteurs en recrutement</p>
-                <p className="index-title mt-3 text-3xl uppercase">Yaaden</p>
+                <p className="index-title mt-3 text-3xl">Yaaden</p>
                 <p className="mt-2 text-[15px] text-[#37443C]">
-                  Réservez votre place avant de partir.
+                  Votre place, réservée avant le départ.
                 </p>
                 <span className="btn-tertiary mt-5">Découvrir Yaaden <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
@@ -129,11 +128,11 @@ export default function HomePage() {
 
         {/* ── EXPERTISES : grande photo + index éditorial ── */}
         <section className="bg-[#F8F8F5]" aria-labelledby="approche">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <Reveal>
               <p className="eyebrow">01 — Notre approche</p>
-              <h2 id="approche" className="mt-6 max-w-3xl uppercase">
-                Ce que nous <span className="outline-forest">transformons</span>
+              <h2 id="approche" className="mt-6 max-w-3xl">
+                Ce que nous <em className="accent-italic">transformons</em>
               </h2>
             </Reveal>
 
@@ -145,7 +144,7 @@ export default function HomePage() {
                       alt="Professionnels africains au travail dans un bureau, devant leurs écrans" />
                   </div>
                   <figcaption className="photo-caption mt-5">
-                    Équipes. Processus. Outils.
+                    Vos équipes, vos processus, vos outils.
                   </figcaption>
                 </figure>
               </Reveal>
@@ -156,7 +155,7 @@ export default function HomePage() {
                     <Link href={d.href} className="index-row grid-cols-[auto_1fr_auto] sm:grid-cols-[70px_1fr_auto_36px]">
                       <span className="index-num text-lg">{d.num}</span>
                       <span className="min-w-0">
-                        <span className="index-title block break-words text-[1.45rem] uppercase leading-[1.05] sm:text-[2.05rem]">{d.title}</span>
+                        <span className="index-title block break-words text-[1.6rem] leading-[1.1] sm:text-[2.05rem]">{d.title}</span>
                         <span className="index-desc mt-2 block max-w-xl text-[15px]">{d.desc}</span>
                       </span>
                       <span className="coord index-desc hidden self-center sm:block">{d.tag}</span>
@@ -171,14 +170,14 @@ export default function HomePage() {
 
         {/* ── PRODUITS : grandes compositions décalées, statuts honnêtes ── */}
         <section className="bg-[#E9EFEA]" aria-labelledby="solutions">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <Reveal>
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <p className="eyebrow">02 — Nos logiciels</p>
                 <p className="coord text-[#37443C]">Statuts réels</p>
               </div>
-              <h2 id="solutions" className="mt-6 uppercase">
-                Logiciels <span className="outline-forest">métier</span>
+              <h2 id="solutions" className="mt-6">
+                Des logiciels <em className="accent-italic">métier</em>
               </h2>
             </Reveal>
 
@@ -190,13 +189,13 @@ export default function HomePage() {
                     <img src="/motion/msp-terrain.svg" loading="lazy" decoding="async"
                       alt="Technicien informatique en intervention chez un client" />
                   </div>
-                  <figcaption className="photo-caption mt-5">Illustration — pas une capture.</figcaption>
+                  <figcaption className="photo-caption mt-5">Illustration, pas une capture.</figcaption>
                 </figure>
               </Reveal>
               <Reveal className="lg:col-span-5 lg:-ml-16 lg:mt-24" delay={120}>
-                <article className="relative z-10 border-2 border-[#092F29] bg-[#F8F8F5] p-7 shadow-[10px_10px_0_#C78C5B] sm:p-9">
+                <article className="relative z-10 float-card bg-[#F8F8F5] p-7 sm:p-9">
                   <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="text-4xl uppercase">{msp.name}</h3>
+                    <h3 className="text-4xl">{msp.name}</h3>
                     <PilotBadge />
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{msp.sector}</p>
@@ -219,9 +218,9 @@ export default function HomePage() {
             {/* SiteOps : composition inversée, décalée vers le bas */}
             <div className="mt-24 grid items-start gap-10 lg:grid-cols-12">
               <Reveal className="order-2 lg:order-1 lg:col-span-5 lg:-mr-16 lg:mt-24">
-                <article className="relative z-10 border-2 border-[#092F29] bg-[#F8F8F5] p-7 shadow-[10px_10px_0_#092F29] sm:p-9">
+                <article className="relative z-10 float-card bg-[#F8F8F5] p-7 sm:p-9">
                   <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="text-4xl uppercase">{siteops.name}</h3>
+                    <h3 className="text-4xl">{siteops.name}</h3>
                     <PilotBadge />
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{siteops.sector}</p>
@@ -245,17 +244,17 @@ export default function HomePage() {
                     <img src="/motion/siteops-terrain.svg" loading="lazy" decoding="async"
                       alt="Équipe de terrain en ronde sur un site, preuve d'exécution à la main" />
                   </div>
-                  <figcaption className="photo-caption mt-5 lg:ml-28">Illustration — pas une capture.</figcaption>
+                  <figcaption className="photo-caption mt-5 lg:ml-28">Illustration, pas une capture.</figcaption>
                 </figure>
               </Reveal>
             </div>
 
             <Reveal>
               <Link href="/produits/yaaden"
-                className="group mt-24 flex flex-col gap-4 border-2 border-[#092F29] bg-[#092F29] p-7 text-[#F8F8F5] transition-colors hover:bg-[#116B53] sm:flex-row sm:items-center sm:justify-between sm:p-9">
+                className="group mt-24 flex flex-col gap-4 float-card-dark bg-[#092F29] p-7 text-[#F8F8F5] transition-colors hover:bg-[#116B53] sm:flex-row sm:items-center sm:justify-between sm:p-9">
                 <span>
                   <span className="flex flex-wrap items-center gap-4">
-                    <span className="index-title text-3xl uppercase !text-[#F8F8F5] sm:text-4xl">Yaaden</span>
+                    <span className="index-title text-3xl !text-[#F8F8F5] sm:text-4xl">Yaaden</span>
                     <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                   </span>
                   <span className="mt-2 block max-w-xl text-[15px] text-[#C9D8CE]">{yaaden.promise}</span>
@@ -268,13 +267,13 @@ export default function HomePage() {
 
         {/* ── MÉTHODE : photo décalée + parcours éditorial ── */}
         <section className="bg-[#F8F8F5]" aria-labelledby="methode">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
                 <Reveal>
                   <p className="eyebrow">03 — Notre méthode</p>
-                  <h2 id="methode" className="mt-6 max-w-2xl uppercase">
-                    Un parcours, <span className="outline-forest">pas un catalogue</span>
+                  <h2 id="methode" className="mt-6 max-w-2xl">
+                    Un parcours, <em className="accent-italic">pas un catalogue</em>
                   </h2>
                 </Reveal>
                 <div className="mt-12 grid gap-10 sm:grid-cols-2">
@@ -282,7 +281,7 @@ export default function HomePage() {
                     <Reveal key={m.num} delay={i * 90} className={i % 2 === 1 ? "sm:mt-10" : ""}>
                       <div className="border-l-2 border-[#092F29] pl-5">
                         <span className="ghost-num block text-6xl" aria-hidden="true">{m.num}</span>
-                        <h3 className="mt-3 text-2xl uppercase">{m.step}</h3>
+                        <h3 className="mt-3 text-2xl">{m.step}</h3>
                         <p className="mt-2 max-w-[260px] text-[15px] text-[#37443C]">{m.desc}</p>
                       </div>
                     </Reveal>
@@ -295,7 +294,7 @@ export default function HomePage() {
                     <img src="/photos/prop-b-formation-1200.svg" width="1200" height="800" loading="lazy" decoding="async"
                       alt="Professionnels africains en session de formation numérique" />
                   </div>
-                  <figcaption className="photo-caption mt-5">Diagnostic d’abord.</figcaption>
+                  <figcaption className="photo-caption mt-5">Le diagnostic, d’abord.</figcaption>
                 </figure>
               </Reveal>
             </div>
@@ -304,13 +303,12 @@ export default function HomePage() {
 
         {/* ── MANIFESTE : photo pleine largeur, principe monumental ── */}
         <section className="bg-[#116B53] text-[#F8F8F5]" aria-labelledby="manifeste">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36">
             <Reveal>
               <p className="eyebrow eyebrow-on-dark">04 — Notre principe</p>
-              <h2 id="manifeste" className="mt-8 max-w-5xl uppercase leading-[1.02] text-[#F8F8F5]"
+              <h2 id="manifeste" className="mt-8 max-w-5xl leading-[1.08] text-[#F8F8F5]"
                 style={{ fontSize: "clamp(2rem, 5vw, 4.3rem)" }}>
-                La bonne technologie, au bon coût, pour un{" "}
-                <span className="outline-ivory">vrai problème</span> métier.
+                La bonne technologie, au bon coût, pour un <em className="accent-italic-light">vrai problème</em> métier.
               </h2>
             </Reveal>
             <Reveal delay={120}>
@@ -329,48 +327,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── RESSOURCES : index ── */}
-        <section className="bg-[#F8F8F5]" aria-labelledby="ressources">
-          <div className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
-            <Reveal>
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="eyebrow">05 — Ressources</p>
-                <Link href="/ressources" className="btn-tertiary">
-                  Tout lire <span className="btn-arrow" aria-hidden="true">→</span>
-                </Link>
-              </div>
-              <h2 id="ressources" className="mt-6 uppercase">
-                Comprendre <span className="outline-forest">avant d’investir</span>
-              </h2>
-            </Reveal>
-            <div className="mt-12">
-              {blogPosts.map((post, i) => (
-                <Reveal key={post.slug} delay={i * 70}>
-                  <Link href={`/ressources/${post.slug}`}
-                    className="index-row grid-cols-[auto_1fr_auto] sm:grid-cols-[90px_1fr_auto_40px]">
-                    <span className="index-num text-lg">0{i + 1}</span>
-                    <span className="min-w-0">
-                      <span className="index-title block break-words text-2xl sm:text-3xl">{post.title}</span>
-                      <span className="index-desc coord mt-2 block">{post.category} — {post.readingTime} min</span>
-                    </span>
-                    <span className="coord index-desc hidden self-center sm:block">{post.publishedAt}</span>
-                    <ArrowUpRight aria-hidden="true" className="index-arrow h-7 w-7 self-center text-[#092F29]" />
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── CONCLUSION FORTE ── */}
         <section className="relative overflow-hidden bg-[#092F29] text-[#F8F8F5]" aria-labelledby="conclusion">
-          <div className="relative mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+          <div className="relative mx-auto max-w-[1400px] px-4 py-28 sm:px-6 lg:px-10 lg:py-40">
             <Reveal>
-              <p className="eyebrow eyebrow-on-dark">06 — À vous</p>
-              <h2 id="conclusion" className="mt-8 uppercase leading-[0.95] text-[#F8F8F5]"
+              <p className="eyebrow eyebrow-on-dark">05 — À vous</p>
+              <h2 id="conclusion" className="mt-8 leading-[1.0] text-[#F8F8F5]"
                 style={{ fontSize: "clamp(2.6rem, 8vw, 7rem)" }}>
-                Simplifions votre<br />
-                manière de <span className="outline-copper">travailler.</span>
+                Simplifions votre<br />manière de <em className="accent-italic-light">travailler.</em>
               </h2>
               <div className="mt-12 flex flex-wrap items-center gap-5">
                 <Link href="/contact" className="btn-on-dark">

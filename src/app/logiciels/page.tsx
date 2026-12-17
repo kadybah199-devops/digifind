@@ -129,7 +129,7 @@ export default function LogicielsPage() {
                 <Link href="/contact" className="btn-on-dark">
                   Parlons de votre besoin
                 </Link>
-                <Link href="/solutions-sur-mesure" className="btn-secondary">
+                <Link href="/expertises" className="btn-secondary">
                   Découvrir nos solutions sur mesure
                 </Link>
               </div>

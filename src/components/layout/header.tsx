@@ -2,101 +2,150 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
+/* Menu intégré à la bannière : sur l'accueil, il flotte en transparence
+   par-dessus la vidéo plein écran, puis se pose en barre ivoire arrondie
+   au scroll. Sur les pages internes, la barre flottante est visible
+   d'emblée. Arborescence réduite : pages nécessaires seulement. */
 const navItems = [
-  { label: "Accueil", href: "/" },
   { label: "Expertises", href: "/expertises" },
   { label: "Logiciels", href: "/logiciels" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "Ressources", href: "/ressources" },
   { label: "À propos", href: "/a-propos" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isHome = pathname === "/";
+  const solid = !isHome || scrolled || menuOpen;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+    pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-[#092F29] bg-[#F8F8F5]">
-      <div className="mx-auto flex max-w-[1400px] items-stretch justify-between gap-2 px-4 sm:px-6 lg:px-6 2xl:px-10">
-        <Link href="/" className="flex shrink-0 items-center gap-3 py-3" aria-label="DigiFind — Accueil">
-          <img src="/digifind-logo.svg" alt="DigiFind" className="h-10 w-10" />
-          <span className="coord hidden text-[#37443C] 2xl:block">
-            Conakry
-            <br />
-            9.6412° N — 13.5784° O
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={
+          "mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-full py-2 pl-4 pr-2 transition-all duration-500 sm:pl-5 " +
+          (solid
+            ? "bg-[#F8F8F5]/92 shadow-[0_18px_50px_-18px_rgba(9,47,41,.45)] ring-1 ring-[#092F29]/10 backdrop-blur-md"
+            : "bg-transparent ring-1 ring-transparent")
+        }
+      >
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-3"
+          aria-label="DigiFind — Accueil"
+        >
+          <img
+            src={solid ? "/digifind-logo.svg" : "/digifind-logo-ivoire.svg"}
+            alt="DigiFind"
+            className="h-10 w-10 transition-opacity duration-300"
+          />
+          <span
+            className={
+              "hidden text-[15px] font-semibold tracking-wide sm:block " +
+              (solid ? "text-[#092F29]" : "text-[#F8F8F5] hero-text-shadow")
+            }
+          >
+            DigiFind
           </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-stretch xl:flex">
-          {navItems.map((item, i) => (
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={
-                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/25 px-3 transition-colors 2xl:px-4 hover:bg-[#092F29] hover:text-[#F8F8F5] " +
-                (isActive(item.href) ? "bg-[#E9EFEA] font-semibold text-[#092F29]" : "text-[#202A26]")
+                "rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors " +
+                (solid
+                  ? isActive(item.href)
+                    ? "bg-[#E9EFEA] text-[#092F29]"
+                    : "text-[#37443C] hover:bg-[#E9EFEA] hover:text-[#092F29]"
+                  : "text-[#F8F8F5] hero-text-shadow hover:bg-white/15")
               }
             >
-              <span className="text-[#C78C5B]" aria-hidden="true">0{i + 1}</span>
               {item.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-4 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
+            className="ml-2 inline-flex items-center gap-2 rounded-full bg-[#C78C5B] px-5 py-3 text-[15px] font-semibold text-[#092F29] shadow-[0_12px_30px_-10px_rgba(199,140,91,.9)] transition hover:bg-[#D9A97E]"
           >
-            Discutons de votre projet
+            Parlons de votre projet
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3 py-3 xl:hidden">
-          <Link href="/contact" className="coord bg-[#C78C5B] px-3 py-2.5 font-semibold text-[#092F29] sm:px-4">
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            href="/contact"
+            className="rounded-full bg-[#C78C5B] px-4 py-2.5 text-sm font-semibold text-[#092F29]"
+          >
             Votre projet
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border-2 border-[#092F29] text-[#092F29]"
+            className={
+              "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors " +
+              (solid
+                ? "bg-[#E9EFEA] text-[#092F29]"
+                : "bg-white/15 text-[#F8F8F5] backdrop-blur-sm")
+            }
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
+            {menuOpen ? (
+              <X aria-hidden="true" className="h-5 w-5" />
+            ) : (
+              <Menu aria-hidden="true" className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
       {menuOpen ? (
-        <nav id="mobile-navigation" aria-label="Navigation mobile" className="border-t-2 border-[#092F29] bg-[#F8F8F5] xl:hidden">
-          {navItems.map((item, i) => (
+        <nav
+          id="mobile-navigation"
+          aria-label="Navigation mobile"
+          className="mx-auto mt-2 max-w-[1320px] rounded-[1.75rem] bg-[#F8F8F5]/97 p-3 shadow-[0_24px_60px_-20px_rgba(9,47,41,.5)] ring-1 ring-[#092F29]/10 backdrop-blur-md lg:hidden"
+        >
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={
-                "flex items-baseline gap-3 border-b border-[#092F29]/15 px-5 py-4 " +
-                (isActive(item.href) ? "bg-[#E9EFEA]" : "")
+                "block rounded-2xl px-5 py-4 text-xl font-medium text-[#092F29] transition-colors " +
+                (isActive(item.href) ? "bg-[#E9EFEA]" : "hover:bg-[#E9EFEA]")
               }
             >
-              <span className="coord text-[#C78C5B]" aria-hidden="true">0{i + 1}</span>
-              <span className="index-title text-2xl">{item.label}</span>
+              {item.label}
             </Link>
           ))}
           <Link
             href="/contact"
             onClick={() => setMenuOpen(false)}
-            className="coord block bg-[#C78C5B] px-5 py-4 text-center font-semibold text-[#092F29]"
+            className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#C78C5B] px-5 py-4 font-semibold text-[#092F29]"
           >
-            Discutons de votre projet
+            Parlons de votre projet
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </nav>
       ) : null}

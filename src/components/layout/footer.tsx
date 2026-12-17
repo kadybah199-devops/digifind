@@ -29,11 +29,11 @@ const columns = [
     ],
   },
   {
-    title: "Ressources",
+    title: "Contact",
     links: [
-      { label: "Guides et articles", href: "/ressources" },
-      { label: "Demander un devis", href: "/devis" },
-      { label: "Prendre rendez-vous", href: "/rendez-vous" },
+      { label: "Parlons de votre projet", href: "/contact" },
+      { label: "Demander un devis", href: "/contact?objet=Demande%20de%20devis" },
+      { label: "Prendre rendez-vous", href: "/contact?objet=Prise%20de%20rendez-vous" },
     ],
   },
 ];
@@ -57,8 +57,7 @@ export function Footer() {
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <p className="max-w-sm text-[15px] leading-relaxed text-[#C9D8CE]">
-              Cabinet de conseil et d’ingénierie technologique. Transformation
-              numérique des organisations, en Guinée et en Afrique de l’Ouest.
+              Conseil et ingénierie numérique, en Guinée et en Afrique de l’Ouest.
             </p>
             <p className="coord mt-6">
               WhatsApp{" "}

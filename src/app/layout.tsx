@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { DigifindAssistant } from "@/components/assistant/digifind-assistant";
 
-/* Refonte radicale : Space Grotesk (titres monumentaux), Inter (corps),
-   IBM Plex Mono (annotations techniques et numérotation). */
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["500", "600", "700"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
+/* Proposition B affinée : Fraunces (titres éditoriaux fins, italique),
+   Manrope (corps sobre), IBM Plex Mono (annotations discrètes). */
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
@@ -54,7 +54,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${grotesk.variable} ${inter.variable} ${plexMono.variable} h-full antialiased`}>
+    <html lang="fr" className={`${fraunces.variable} ${manrope.variable} ${plexMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#F8F8F5] text-[#202A26]">
         <script
           type="application/ld+json"

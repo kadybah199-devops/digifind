@@ -13,10 +13,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Ancienne arborescence (avant la refonte du 15 décembre 2026)
-      { source: "/solutions", destination: "/solutions-sur-mesure", permanent: true },
-      { source: "/blog", destination: "/ressources", permanent: true },
-      { source: "/blog/:slug", destination: "/ressources/:slug", permanent: true },
+      // Arborescence réduite (16 décembre 2026) : pages nécessaires seulement.
+      // Le code des pages retirées reste dans le dépôt, hors navigation.
+      { source: "/solutions", destination: "/expertises", permanent: true },
+      { source: "/solutions-sur-mesure", destination: "/expertises", permanent: true },
+      { source: "/conseil", destination: "/expertises", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:slug", destination: "/", permanent: true },
+      { source: "/ressources", destination: "/", permanent: true },
+      { source: "/ressources/:slug", destination: "/", permanent: true },
+      { source: "/devis", destination: "/contact?objet=Demande%20de%20devis", permanent: true },
+      { source: "/rendez-vous", destination: "/contact?objet=Prise%20de%20rendez-vous", permanent: true },
     ];
   },
 };

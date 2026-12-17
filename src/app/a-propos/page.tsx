@@ -231,7 +231,7 @@ export default function AProposPage() {
                   <Link href="/contact" className="btn-primary">
                     Nous contacter
                   </Link>
-                  <Link href="/solutions-sur-mesure" className="btn-secondary">
+                  <Link href="/expertises" className="btn-secondary">
                     Découvrir nos solutions
                   </Link>
                 </div>

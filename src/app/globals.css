@@ -376,3 +376,121 @@ a:hover .btn-arrow, button:hover .btn-arrow { transform: translateX(3px); }
 .photo-frame { border-width: 2.5px; }
 .photo-caption { color: #37443C; }
 .page-hero-title { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: .98; }
+
+/* ============================================================
+   Proposition B affinée (16 déc. 2026, retour de Shahid).
+   Police plus fine : Fraunces (titres) + Manrope (corps).
+   Finesse : border-radius généreux, bordures fines, ombres
+   douces et profondes. Sections qui décollent du fond :
+   chevauchements, cartes flottantes, relief au survol.
+   Pages aérées, nuances nettes conservées.
+   ============================================================ */
+:root {
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --shadow-soft: 0 24px 60px -24px rgba(9,47,41,.35);
+  --shadow-lift: 0 36px 80px -28px rgba(9,47,41,.45);
+  --radius-card: 1.75rem;
+  --radius-media: 2rem;
+}
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
+h1 { line-height: 1.04; }
+h2 { line-height: 1.1; }
+.index-title, .signature { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+.accent-italic { font-style: italic; color: var(--copper-dark); }
+.accent-italic-light { font-style: italic; color: #E0AC7C; }
+.ghost-num { font-weight: 500; -webkit-text-stroke: 1px rgba(199,140,91,.6); }
+
+/* Finesse : on annule les angles vifs systématiques */
+[class*="rounded-2xl"], [class*="rounded-xl"], [class*="rounded-lg"],
+[class*="rounded-md"], [class*="rounded-tl"], [class*="rounded-tr"] {
+  border-radius: 1.5rem !important;
+}
+
+/* Boutons pilule, ombres douces */
+.btn-primary, .btn-secondary, .btn-on-dark, .btn-hero-primary, .btn-hero-ghost {
+  font-family: var(--font-body); font-size: .95rem; font-weight: 600;
+  letter-spacing: .01em; text-transform: none;
+  border: 1px solid transparent; border-radius: 999px;
+  padding: .95rem 1.9rem;
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+}
+.btn-primary, .btn-hero-primary { background: var(--emerald); box-shadow: 0 16px 36px -14px rgba(17,107,83,.75); }
+.btn-primary:hover, .btn-hero-primary:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 22px 44px -16px rgba(17,107,83,.8); }
+.btn-primary:active, .btn-hero-primary:active { transform: translateY(0); }
+.btn-secondary { background: #fff; border-color: rgba(9,47,41,.16); box-shadow: var(--shadow-soft); }
+.btn-secondary:hover { background: var(--sage); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.btn-on-dark { background: var(--copper); border-color: var(--copper); box-shadow: 0 18px 40px -14px rgba(199,140,91,.95); }
+.btn-on-dark:hover { background: #D9A97E; transform: translateY(-2px); box-shadow: 0 24px 48px -16px rgba(199,140,91,1); }
+.btn-hero-ghost { background: rgba(248,248,245,.1); border-color: rgba(248,248,245,.55); backdrop-filter: blur(6px); }
+.btn-hero-ghost:hover { background: rgba(248,248,245,.2); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn-tertiary { font-family: var(--font-body); font-size: .95rem; letter-spacing: .01em; text-transform: none; }
+.digifind-btn-shadow, .digifind-btn-shadow-copper { box-shadow: var(--shadow-soft); }
+
+/* Cartes et surfaces flottantes */
+.card, .digifind-shell {
+  background: #fff; border: 1px solid rgba(9,47,41,.08);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-soft);
+}
+.card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.card-accent { border-top: 1px solid rgba(9,47,41,.08); box-shadow: inset 0 4px 0 var(--copper), var(--shadow-soft); }
+.digifind-glass, .glass-dark { border: 1px solid rgba(248,248,245,.25); border-radius: var(--radius-card); }
+.glass-chip { border-radius: 999px; border-width: 1px; }
+.digifind-section-shadow { box-shadow: var(--shadow-soft); }
+.icon-anchor, .icon-anchor-small, .icon-anchor-dark { border-radius: 1.1rem; border-width: 1px; }
+.service-item { border-bottom: 1px solid rgba(9,47,41,.14); }
+
+/* Index éditorial : lignes devenues cartes flottantes espacées */
+.index-row {
+  border: 1px solid rgba(9,47,41,.08); border-radius: var(--radius-card);
+  background: #fff; box-shadow: var(--shadow-soft);
+  padding: 1.9rem 1.6rem; margin-bottom: 1.1rem;
+  transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+}
+.index-row:last-child { border-bottom: 1px solid rgba(9,47,41,.08); }
+.index-row:hover, .index-row:focus-visible {
+  background: var(--forest); transform: translateY(-4px);
+  box-shadow: var(--shadow-lift); padding-left: 1.6rem;
+}
+.index-title { font-weight: 500; }
+.index-num { font-weight: 500; }
+
+/* Badges pilule */
+.status-badge, .pilot-open-badge { border-radius: 999px; border-width: 1px; padding: .42rem .9rem; }
+.maquette-tag { border-radius: 999px; border-width: 1px; }
+.pilot-live-badge { border-radius: 999px; border-width: 1px; box-shadow: 0 16px 36px -14px rgba(9,47,41,.8); }
+
+/* Formulaires doux */
+.field-label { font-family: var(--font-body); font-size: .88rem; letter-spacing: .02em; text-transform: none; }
+.field {
+  border: 1px solid rgba(9,47,41,.18); border-radius: 1rem;
+  padding: .9rem 1.1rem; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 4px rgba(17,107,83,.16); }
+
+/* Images et blocs qui décollent du background */
+.photo-frame {
+  border: 1px solid rgba(9,47,41,.08); border-radius: var(--radius-media);
+  box-shadow: var(--shadow-lift);
+}
+.photo-shadow-copper, .photo-shadow-forest { box-shadow: var(--shadow-lift); }
+.overlap-block {
+  border: 1px solid rgba(9,47,41,.08); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift); padding: 2rem;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.overlap-block:hover { transform: translateY(-8px); box-shadow: 0 44px 90px -30px rgba(9,47,41,.55); }
+.float-card {
+  border: 1px solid rgba(9,47,41,.08); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+}
+.float-card-dark { border-radius: var(--radius-card); box-shadow: var(--shadow-lift); }
+.hero-frame { display: none; }
+.eyebrow { letter-spacing: .22em; }
+.coord { letter-spacing: .16em; }
+.page-hero-title { line-height: 1.04; }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlap-block:hover, .index-row:hover, .card-hover:hover { transform: none; }
+}
