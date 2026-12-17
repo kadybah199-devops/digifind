@@ -7,9 +7,9 @@ import { Menu, X } from "lucide-react";
 
 const navItems = [
   { label: "Accueil", href: "/" },
-  { label: "Nos expertises", href: "/expertises" },
-  { label: "Nos logiciels", href: "/logiciels" },
-  { label: "Nos réalisations", href: "/realisations" },
+  { label: "Expertises", href: "/expertises" },
+  { label: "Logiciels", href: "/logiciels" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "Ressources", href: "/ressources" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
@@ -23,43 +23,47 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#DCE5DE] bg-[#F8F8F5]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="DigiFind — Accueil">
-          <img src="/digifind-logo.svg" alt="DigiFind" className="h-11 w-11" />
+    <header className="sticky top-0 z-50 border-b-2 border-[#092F29] bg-[#F8F8F5]">
+      <div className="mx-auto flex max-w-[1400px] items-stretch justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <Link href="/" className="flex shrink-0 items-center gap-3 py-3" aria-label="DigiFind — Accueil">
+          <img src="/digifind-logo.svg" alt="DigiFind" className="h-10 w-10" />
+          <span className="coord hidden text-[#4A5750] md:block">
+            Conakry
+            <br />
+            9.6412° N — 13.5784° O
+          </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:flex">
-          {navItems.map((item) => (
+        <nav aria-label="Navigation principale" className="hidden items-stretch xl:flex">
+          {navItems.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={
-                "font-ui whitespace-nowrap text-[15px] transition hover:text-[#116B53] " +
-                (isActive(item.href)
-                  ? "font-semibold text-[#092F29] underline decoration-[#C78C5B] decoration-2 underline-offset-8"
-                  : "font-medium text-[#202A26]")
+                "coord flex items-center gap-1.5 whitespace-nowrap border-l border-[#092F29]/15 px-4 transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5] " +
+                (isActive(item.href) ? "bg-[#E9EFEA] font-semibold text-[#092F29]" : "text-[#202A26]")
               }
             >
+              <span className="text-[#C78C5B]" aria-hidden="true">0{i + 1}</span>
               {item.label}
             </Link>
           ))}
-        </nav>
-
-        <div className="hidden shrink-0 xl:block">
-          <Link href="/contact" className="btn-primary">
+          <Link
+            href="/contact"
+            className="coord flex items-center whitespace-nowrap bg-[#C78C5B] px-5 font-semibold text-[#092F29] transition-colors hover:bg-[#092F29] hover:text-[#F8F8F5]"
+          >
             Discutons de votre projet
           </Link>
-        </div>
+        </nav>
 
-        <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/contact" className="btn-primary !min-h-[42px] whitespace-nowrap !px-3 !py-2 text-sm sm:!px-4">
-            Discutons de votre projet
+        <div className="flex items-center gap-3 py-3 xl:hidden">
+          <Link href="/contact" className="coord bg-[#C78C5B] px-3 py-2.5 font-semibold text-[#092F29] sm:px-4">
+            Votre projet
           </Link>
           <button
             type="button"
-            className="font-ui inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#092F29]/30 text-[#092F29]"
+            className="inline-flex h-11 w-11 items-center justify-center border-2 border-[#092F29] text-[#092F29]"
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -71,26 +75,29 @@ export function Header() {
       </div>
 
       {menuOpen ? (
-        <nav id="mobile-navigation" aria-label="Navigation mobile" className="border-t border-[#DCE5DE] bg-[#F8F8F5] px-4 py-4 xl:hidden">
-          <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={
-                  "font-ui rounded-lg px-4 py-3 text-[15px] hover:bg-white " +
-                  (isActive(item.href) ? "font-semibold text-[#092F29]" : "font-medium text-[#202A26]")
-                }
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-primary mt-2 sm:col-span-2">
-              Discutons de votre projet
+        <nav id="mobile-navigation" aria-label="Navigation mobile" className="border-t-2 border-[#092F29] bg-[#F8F8F5] xl:hidden">
+          {navItems.map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={
+                "flex items-baseline gap-3 border-b border-[#092F29]/15 px-5 py-4 " +
+                (isActive(item.href) ? "bg-[#E9EFEA]" : "")
+              }
+            >
+              <span className="coord text-[#C78C5B]" aria-hidden="true">0{i + 1}</span>
+              <span className="index-title text-2xl">{item.label}</span>
             </Link>
-          </div>
+          ))}
+          <Link
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+            className="coord block bg-[#C78C5B] px-5 py-4 text-center font-semibold text-[#092F29]"
+          >
+            Discutons de votre projet
+          </Link>
         </nav>
       ) : null}
     </header>

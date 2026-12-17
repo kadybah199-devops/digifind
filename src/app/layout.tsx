@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Sora, Inter, IBM_Plex_Sans } from "next/font/google";
+import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { DigifindAssistant } from "@/components/assistant/digifind-assistant";
 
-/* Typographies du prompt master : Sora (titres), Inter (corps),
-   IBM Plex Sans (interfaces et données). */
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["500", "600", "700"] });
+/* Refonte radicale : Space Grotesk (titres monumentaux), Inter (corps),
+   IBM Plex Mono (annotations techniques et numérotation). */
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["500", "600", "700"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
-const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600"] });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://digifind-rouge.vercel.app"),
@@ -54,7 +54,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${sora.variable} ${inter.variable} ${plex.variable} h-full antialiased`}>
+    <html lang="fr" className={`${grotesk.variable} ${inter.variable} ${plexMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#F8F8F5] text-[#202A26]">
         <script
           type="application/ld+json"
