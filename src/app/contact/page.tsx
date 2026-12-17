@@ -9,7 +9,7 @@ import { FormStatus } from "@/components/forms/form-status";
 export const metadata: Metadata = {
   title: "Contact à Conakry",
   description:
-    "Contactez DigiFind, éditeur de logiciel à Conakry : programme pilote, logiciels métier, développement sur mesure, intégration et conseil pour les entreprises en Guinée.",
+    "Contactez DigiFind, cabinet de conseil et d'intégration à Conakry : diagnostic numérique, conseil, automatisation, intelligence artificielle, développement logiciel et formation pour les organisations en Guinée.",
 };
 
 type ContactSearchParams = {
@@ -62,7 +62,7 @@ async function ContactContent({
           eyebrow="Contact"
           title="Parlons de"
           accent="votre métier."
-          text="Un logiciel à construire, un outil à intégrer, un choix technologique à trancher : décrivez votre activité et votre besoin. Nous répondons sur WhatsApp, du lundi au vendredi."
+          text="Un diagnostic à mener, un processus à digitaliser, un outil à intégrer : décrivez votre activité et votre besoin. Nous répondons sur WhatsApp, du lundi au vendredi."
         />
 
         <section className="py-20">
@@ -71,10 +71,10 @@ async function ContactContent({
               {/* Coordonnées */}
               <Reveal>
                 <div className="space-y-6">
-                  <div className="rounded-2xl bg-[#073F35] p-7 sm:p-8">
+                  <div className="rounded-2xl bg-[#092F29] p-7 sm:p-8">
                     <p className="eyebrow eyebrow-on-dark">Le plus direct</p>
-                    <h2 className="mt-4 !text-[#F4F1E9]">WhatsApp</h2>
-                    <p className="mt-3 leading-7 text-[#F4F1E9]/85">
+                    <h2 className="mt-4 !text-[#F8F8F5]">WhatsApp</h2>
+                    <p className="mt-3 leading-7 text-[#F8F8F5]/85">
                       Écrivez-nous directement, ou envoyez le formulaire
                       ci-contre : dans les deux cas, la conversation continue
                       sur WhatsApp.
@@ -92,21 +92,21 @@ async function ContactContent({
                   <dl className="card space-y-5 p-7 sm:p-8">
                     <div>
                       <dt className="eyebrow">Localisation</dt>
-                      <dd className="mt-2 text-lg text-[#202C29]">
+                      <dd className="mt-2 text-lg text-[#202A26]">
                         Conakry, Guinée
                       </dd>
                     </div>
-                    <div className="border-t border-[#E0D8C4] pt-5">
+                    <div className="border-t border-[#DCE5DE] pt-5">
                       <dt className="eyebrow">Disponibilité</dt>
-                      <dd className="mt-2 text-lg text-[#202C29]">
+                      <dd className="mt-2 text-lg text-[#202A26]">
                         Du lundi au vendredi, sur WhatsApp
                       </dd>
                     </div>
-                    <div className="border-t border-[#E0D8C4] pt-5">
+                    <div className="border-t border-[#DCE5DE] pt-5">
                       <dt className="eyebrow">Sujets</dt>
-                      <dd className="mt-2 leading-7 text-[#4C5A54]">
-                        Logiciels métier DigiFind, développement sur mesure,
-                        intégration, diagnostic et conseil.
+                      <dd className="mt-2 leading-7 text-[#4A5750]">
+                        Diagnostic numérique, conseil, automatisation, intelligence
+                        artificielle, développement logiciel, formation, partenariat.
                       </dd>
                     </div>
                   </dl>
@@ -117,7 +117,7 @@ async function ContactContent({
               <Reveal delay={120}>
                 <FormStatus kind="contact" className="card p-7 sm:p-9">
                   <h2>Écrivez-nous</h2>
-                  <p className="mt-3 leading-7 text-[#4C5A54]">
+                  <p className="mt-3 leading-7 text-[#4A5750]">
                     {isPilot
                       ? "Présentez votre activité, vos sites ou contrats actuels et ce que vous souhaitez tester pendant le programme pilote."
                       : "Quelques lignes sur votre activité et ce que vous cherchez à améliorer suffisent pour commencer."}
@@ -193,7 +193,34 @@ async function ContactContent({
                       placeholder="Décrivez votre activité, votre besoin et ce qui bloque aujourd'hui…"
                     />
                   </div>
-                  <input type="hidden" name="service" value={service} />
+                  <div className="mt-5">
+                    <label htmlFor="contact-service" className="field-label">
+                      Motif de contact
+                    </label>
+                    <select
+                      id="contact-service"
+                      name="service"
+                      className="field"
+                      defaultValue={service}
+                    >
+                      {[
+                        "Diagnostic numérique",
+                        "Conseil",
+                        "Automatisation",
+                        "Intelligence artificielle",
+                        "Développement logiciel",
+                        "Formation",
+                        "Partenariat",
+                        "Programme pilote",
+                        "Autre demande",
+                        "Contact",
+                      ].map((motif) => (
+                        <option key={motif} value={motif}>
+                          {motif === "Contact" ? "Autre demande" : motif}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </FormStatus>
               </Reveal>
             </div>

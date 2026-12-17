@@ -14,8 +14,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Ancienne arborescence (avant la refonte du 15 décembre 2026)
-      { source: "/solutions", destination: "/logiciels", permanent: true },
-      { source: "/expertises", destination: "/conseil", permanent: true },
+      { source: "/solutions", destination: "/solutions-sur-mesure", permanent: true },
       { source: "/blog", destination: "/ressources", permanent: true },
       { source: "/blog/:slug", destination: "/ressources/:slug", permanent: true },
     ];

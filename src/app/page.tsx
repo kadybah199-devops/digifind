@@ -1,611 +1,422 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
-  ChartColumn,
-  ChevronDown,
-  CodeXml,
-  Coins,
-  Compass,
-  Database,
-  FileCheck,
-  GraduationCap,
-  LayoutDashboard,
-  MapPin,
-  MapPinned,
-  MessageCircle,
-  PlugZap,
-  RefreshCw,
-  Rocket,
-  Target,
-  Workflow,
-  type LucideIcon,
+  ArrowRight, Check, Compass, FolderOpen, Gauge, GraduationCap,
+  Layers, Plug, Repeat, SearchCheck, Wrench,
 } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Reveal } from "@/components/interactive/reveal";
-import { HeroBackground } from "@/components/interactive/hero-media";
-import { ScrollFx, Tilt } from "@/components/interactive/motion-fx";
-import { ScrollProgress } from "@/components/interactive/scroll-progress";
-import { PilotOpenBadge, pilotContactHref, products } from "@/components/products";
+import { PilotBadge, ProductMockup, StatusBadge, pilotContactHref, products } from "@/components/products";
 import { blogPosts } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
-  title: { absolute: "Éditeur de logiciel Conakry | DigiFind" },
+  title: "Transformation numérique des entreprises en Guinée",
   description:
-    "DigiFind, éditeur de logiciel à Conakry, conçoit des applications métier pour piloter opérations et équipes en Guinée : gestion en GNF, connexions irrégulières et suivi clair.",
+    "DigiFind accompagne les organisations en Guinée dans leur transformation numérique : conseil, diagnostic, automatisation, logiciels métier et intelligence artificielle. La technologie au service de votre métier.",
+  alternates: { canonical: "/" },
 };
 
-const pilotHref =
-  "/contact?objet=Candidature%20au%20programme%20pilote%20DigiFind&service=Programme%20pilote";
-
-const homeProducts = [
+const problems = [
   {
-    product: products.find((product) => product.slug === "msp")!,
-    icon: FileCheck,
-    image: "/motion/msp-terrain.svg",
-    imageAlt: "Technicien informatique en intervention sur un parc d’ordinateurs",
-    problem: "Contrats, parc et heures facturables : la rentabilité client reste masquée.",
-    promise: "Centralisez contrats, interventions et équipements pour voir ce qui est rentable.",
+    icon: FolderOpen,
+    title: "Gestion désorganisée des documents",
+    text: "Contrats, factures et dossiers éparpillés entre papier, WhatsApp et disques durs : retrouver une pièce prend des heures, et certaines se perdent.",
   },
   {
-    product: products.find((product) => product.slug === "siteops")!,
-    icon: MapPinned,
-    image: "/motion/siteops-terrain.svg",
-    imageAlt: "Superviseure coordonnant une équipe de services sur le terrain",
-    problem: "Équipes dispersées et contrôles non tracés : qui a fait quoi, et quand ?",
-    promise: "Suivez chaque site avec des preuves d’intervention claires, même en mobilité.",
-  },
-];
-
-const pourquoi: { title: string; text: string; icon: LucideIcon }[] = [
-  {
-    title: "Des logiciels spécialisés",
-    text: "Chaque logiciel part d’un métier et de ses contraintes réelles.",
-    icon: Target,
+    icon: Repeat,
+    title: "Tâches répétitives et processus manuels",
+    text: "Ressaisies, relances à la main, tableaux recopiés chaque semaine : vos équipes passent leur temps à déplacer l'information au lieu de l'utiliser.",
   },
   {
-    title: "Un accompagnement local",
-    text: "Conçu à Conakry pour le GNF, le terrain et les connexions irrégulières.",
-    icon: MapPin,
+    icon: Gauge,
+    title: "Manque de visibilité sur les performances",
+    text: "Sans indicateurs fiables et à jour, les décisions se prennent à l'aveugle : délais, coûts et qualité ne se pilotent pas.",
   },
   {
-    title: "La simplicité d’utilisation",
-    text: "Des interfaces comprises vite par les dirigeants et les équipes.",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Évolution et intégration",
-    text: "Des produits qui progressent et s’intègrent à vos outils.",
-    icon: RefreshCw,
+    icon: Wrench,
+    title: "Outils numériques mal adaptés",
+    text: "Des logiciels pensés pour d'autres contextes, trop chers ou trop complexes, abandonnés après quelques mois faute d'accompagnement.",
   },
 ];
 
-const disponibleMaintenant: { title: string; text: string; href: string; icon: LucideIcon }[] = [
+const poles = [
   {
-    title: "Conseil",
-    text: "Choisir la bonne technologie avant d’investir.",
-    href: "/conseil",
-    icon: Compass,
+    icon: Compass, name: "DigiFind Consulting", status: "Disponible",
+    text: "Conseil, diagnostic, audit et stratégie de transformation numérique, avant tout choix d'outil.",
+    href: "/expertises",
   },
   {
-    title: "Intégration",
-    text: "Connecter vos outils et supprimer les doubles saisies.",
+    icon: Plug, name: "DigiFind Solutions", status: "Disponible",
+    text: "Digitalisation des processus, intégration de solutions, automatisation et intelligence artificielle appliquée à vos métiers.",
     href: "/solutions-sur-mesure",
-    icon: PlugZap,
   },
   {
-    title: "Développement sur mesure",
-    text: "Créer l’application qu’aucun logiciel standard ne couvre.",
-    href: "/solutions-sur-mesure",
-    icon: CodeXml,
+    icon: Layers, name: "DigiFind Products", status: "En développement",
+    text: "Logiciels métiers et applications propriétaires, conçus à partir des problèmes réels des organisations guinéennes.",
+    href: "/logiciels",
   },
   {
-    title: "Formation",
-    text: "Faire adopter les outils par vos équipes.",
-    href: "/conseil",
-    icon: GraduationCap,
+    icon: GraduationCap, name: "DigiFind Academy", status: "Ouverture à venir",
+    text: "Formation, accompagnement et développement des compétences numériques de vos équipes.",
+    href: "/expertises",
   },
 ];
 
-const resourceVisuals: Record<string, { icon: LucideIcon; className: string }> = {
-  Transformation: { icon: Workflow, className: "bg-[#073F35]" },
-  Performance: { icon: ChartColumn, className: "bg-[#087F68]" },
-  Data: { icon: Database, className: "bg-[#9A5A36]" },
-};
-
-const marqueeWords = [
-  "Contrats de maintenance",
-  "Interventions tracées",
-  "Parc client",
-  "Équipes terrain",
-  "Preuves d’exécution",
-  "Rentabilité par client",
-  "Gestion en GNF",
-  "Conakry · Guinée",
+const approach = [
+  { step: "Comprendre", text: "Analyser vos besoins, vos processus et vos contraintes réelles, sur le terrain." },
+  { step: "Recommander", text: "Identifier les solutions adaptées à votre budget, sans technologie imposée." },
+  { step: "Déployer", text: "Intégrer les technologies choisies et accompagner vos équipes dans l'adoption." },
+  { step: "Mesurer", text: "Évaluer les résultats obtenus et améliorer continuellement ce qui compte." },
 ];
 
-const heroTitleWords = ["Pilotez", "vos", "opérations", "avec", "des", "outils", "taillés", "pour"];
+const principles = [
+  "Approche centrée sur les besoins métier, jamais sur l'outil à la mode.",
+  "Solutions adaptées aux budgets des organisations guinéennes.",
+  "Indépendance technologique : aucun fournisseur ne vous enferme.",
+  "Interopérabilité et open source privilégiés lorsque c'est pertinent.",
+  "Accompagnement des utilisateurs, du déploiement à l'autonomie.",
+  "Mesure des résultats, avec des indicateurs définis dès le départ.",
+];
 
-/* Modules décoratifs flottants, de part et d'autre des sections.
-   Le wrapper porte la parallaxe au scroll, l'intérieur dérive en douceur. */
-function DecoModules({
-  className = "",
-  speed = "0.1",
-  tone = "light",
-  slow = false,
-}: {
-  className?: string;
-  speed?: string;
-  tone?: "light" | "dark";
-  slow?: boolean;
-}) {
-  const outline = tone === "dark" ? "border-[#F4F1E9]/50" : "border-[#087F68]/60";
-  const outlineCopper = tone === "dark" ? "border-[#D6A783]/70" : "border-[#B8734D]/70";
-  const solid = tone === "dark" ? "bg-[#087F68]" : "bg-[#073F35]";
+const demos = [
+  {
+    tag: "Démonstration",
+    title: "Devis WhatsApp perdus : la relance structurée",
+    problem: "Des demandes de devis reçues sur WhatsApp, sans suivi, qui se perdent entre les conversations.",
+    approach: "Un registre unique des demandes, des statuts simples et des relances préparées à envoyer en un geste.",
+    href: "/realisations",
+  },
+  {
+    tag: "Démonstration",
+    title: "Documents d'entreprise : la GED en pratique",
+    problem: "Des pièces dispersées, introuvables au moment où un client ou un auditeur les demande.",
+    approach: "Classement par dossier, recherche plein texte et droits d'accès par rôle, sur une solution open source.",
+    href: "/realisations",
+  },
+];
+
+function HeroNetwork() {
+  /* Illustration originale : processus, données, personnes et technologie
+     reliés autour du métier. Aucun robot, aucun cerveau IA. */
+  const nodes = [
+    { x: 90, y: 80, label: "Processus" },
+    { x: 330, y: 60, label: "Données" },
+    { x: 420, y: 210, label: "Équipes" },
+    { x: 300, y: 340, label: "Clients" },
+    { x: 80, y: 320, label: "Documents" },
+    { x: 40, y: 200, label: "Outils" },
+  ];
+  const cx = 230, cy = 200;
   return (
-    <div data-parallax={speed} className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-      <div className={`${slow ? "float-slower" : "float-slow"} grid grid-cols-2 gap-3`}>
-        <span className={`h-14 w-14 rounded-2xl border-2 ${outline} sm:h-20 sm:w-20`} />
-        <span className="h-14 w-14 rounded-2xl bg-[#D6A783] sm:h-20 sm:w-20" />
-        <span className={`h-14 w-14 rounded-2xl ${solid} sm:h-20 sm:w-20`} />
-        <span className={`h-14 w-14 rounded-2xl border-2 ${outlineCopper} sm:h-20 sm:w-20`} />
-      </div>
-    </div>
+    <svg className="hero-network h-auto w-full" viewBox="0 0 480 400" role="img"
+      aria-label="Schéma : vos processus, vos données, vos équipes et vos clients reliés par la technologie">
+      {nodes.map((n) => (
+        <line key={n.label} x1={cx} y1={cy} x2={n.x} y2={n.y} />
+      ))}
+      <circle className="node-core" cx={cx} cy={cy} r="46" />
+      <text x={cx} y={cy - 4} textAnchor="middle" fontWeight="600">Votre</text>
+      <text x={cx} y={cy + 14} textAnchor="middle" fontWeight="600">métier</text>
+      {nodes.map((n, i) => (
+        <g key={n.label}>
+          <circle className="node" cx={n.x} cy={n.y} r="34" />
+          <circle className="pulse-dot" cx={n.x} cy={n.y - 34} r="4" style={{ animationDelay: `${i * 0.5}s` }} />
+          <text x={n.x} y={n.y + 4} textAnchor="middle">{n.label}</text>
+        </g>
+      ))}
+    </svg>
   );
 }
 
-function SectionHeading({
-  eyebrow,
-  title,
-  intro,
-  dark = false,
-}: {
-  eyebrow: string;
-  title: string;
-  intro?: string;
-  dark?: boolean;
-}) {
-  return (
-    <div className="max-w-2xl">
-      <div className="flex items-center gap-4">
-        <span className="rule-copper" aria-hidden="true" />
-        <p className={`eyebrow ${dark ? "eyebrow-on-dark" : ""}`}>{eyebrow}</p>
-      </div>
-      <h2 className={`mt-5 ${dark ? "!text-[#F4F1E9]" : ""}`}>{title}</h2>
-      {intro ? (
-        <p className={`mt-4 max-w-xl leading-7 ${dark ? "text-[#F4F1E9]/80" : "text-[#4C5A54]"}`}>{intro}</p>
-      ) : null}
-    </div>
-  );
-}
+export default function HomePage() {
+  const msp = products.find((p) => p.slug === "msp")!;
+  const siteops = products.find((p) => p.slug === "siteops")!;
 
-export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <ScrollFx />
       <Header />
-      <main className="overflow-x-clip">
-        {/* 1 — Bannière plein écran : la vidéo est le fond, le texte est posé dessus */}
-        <section className="relative flex min-h-[92svh] items-center overflow-hidden bg-[#073F35]">
-          <HeroBackground />
-          <DecoModules className="-right-8 top-16 hidden opacity-60 lg:block" speed="0.16" tone="dark" />
-          <DecoModules className="-left-14 bottom-40 hidden opacity-40 xl:block" speed="0.22" tone="dark" slow />
-
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-44 pt-20 sm:px-6 lg:px-8 lg:pb-52 lg:pt-24">
-            <div className="max-w-3xl">
-              <div className="animate-digifind-rise flex flex-wrap items-center gap-4">
+      <main>
+        {/* 1 — Hero */}
+        <section className="bg-[#092F29] text-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:px-8 lg:py-24">
+            <div className="animate-digifind-rise">
+              <div className="flex items-center gap-4">
                 <span className="rule-copper" aria-hidden="true" />
-                <p className="eyebrow eyebrow-on-dark hero-on-video">Logiciels métier · Conakry</p>
-                <span className="hero-badge-pulse inline-flex">
-                  <PilotOpenBadge />
-                </span>
+                <p className="eyebrow eyebrow-on-dark">Conseil et intégration · Guinée</p>
               </div>
-
-              <h1 className="hero-title mt-8 !text-[#F4F1E9] lg:text-[68px] lg:leading-[1.06]">
-                {heroTitleWords.map((word, index) => (
-                  <span key={word + index}>
-                    <span className="word" style={{ animationDelay: `${150 + index * 80}ms` }}>
-                      {word}
-                    </span>{" "}
-                  </span>
-                ))}
-                <span className="word italic text-[#D6A783]" style={{ animationDelay: `${150 + heroTitleWords.length * 80}ms` }}>
-                  votre métier.
-                </span>
+              <h1 className="mt-6 text-white">
+                Votre entreprise mérite mieux que des processus compliqués.
               </h1>
-
-              <p
-                className="hero-on-video animate-digifind-rise mt-7 max-w-xl text-lg leading-8 text-[#F4F1E9]/90 [animation-delay:850ms]"
-              >
-                Applications pensées pour le terrain : gestion en GNF, connexions irrégulières et suivi clair.
+              <p className="mt-6 max-w-xl text-lg leading-8 text-[#D7E3DA]">
+                Nous accompagnons les organisations dans leur transformation numérique
+                grâce au conseil, à l’automatisation, aux solutions intelligentes et à
+                l’intelligence artificielle.
               </p>
-
-              <div className="animate-digifind-rise mt-10 flex flex-col gap-4 [animation-delay:1000ms] sm:flex-row sm:flex-wrap sm:items-center">
-                <Link href={pilotHref} className="btn-hero-primary">
-                  Rejoindre le programme pilote
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link href="/contact" className="btn-on-dark">
+                  Parlons de votre projet <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
                 </Link>
-                <Link href="/logiciels" className="btn-hero-ghost">
-                  Découvrir nos logiciels
-                </Link>
+                <Link href="/expertises" className="btn-hero-ghost">Découvrir nos expertises</Link>
               </div>
-
-              <div className="animate-digifind-rise mt-9 flex flex-wrap gap-3 [animation-delay:1150ms]">
-                <span className="glass-chip">
-                  <MapPin className="h-4 w-4 text-[#D6A783]" aria-hidden="true" /> Conakry, Guinée
-                </span>
-                <span className="glass-chip">
-                  <Coins className="h-4 w-4 text-[#D6A783]" aria-hidden="true" /> Gestion en GNF
-                </span>
-                <span className="glass-chip">
-                  <MapPinned className="h-4 w-4 text-[#D6A783]" aria-hidden="true" /> Terrain &amp; mobilité
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Carte verre flottante sur la vidéo, à droite */}
-          <div data-parallax="0.14" className="absolute bottom-44 right-10 z-10 hidden w-80 xl:block">
-            <div className="glass-dark float-slow rounded-3xl p-7">
-              <p className="font-ui text-base font-bold text-[#F4F1E9]">DigiFind MSP · DigiFind SiteOps</p>
-              <div className="mt-4">
-                <PilotOpenBadge />
-              </div>
-              <p className="mt-4 text-[15px] leading-6 text-[#F4F1E9]/85">
-                Nos deux premiers logiciels, en développement et en test terrain avec les premiers pilotes.
+              <p className="signature mt-10 text-[#C78C5B]">
+                « La bonne technologie, au bon coût, pour résoudre un véritable problème métier. »
               </p>
             </div>
-          </div>
-
-          <div className="absolute bottom-28 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-[#F4F1E9]/85 md:flex" aria-hidden="true">
-            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.28em]">Découvrir</span>
-            <ChevronDown className="scroll-cue h-6 w-6 text-[#D6A783]" />
+            <div className="mx-auto w-full max-w-md lg:max-w-none" aria-hidden="false">
+              <HeroNetwork />
+            </div>
           </div>
         </section>
 
-        {/* Blocs qui décollent par-dessus le bas de la bannière */}
-        <section className="relative z-20 mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:-mt-28 lg:px-8" aria-label="DigiFind en bref">
-          <div className="grid gap-5 sm:grid-cols-3">
-            <Reveal variant="left">
-              <Tilt className="h-full">
-                <article className="card card-accent h-full overflow-hidden p-7">
-                  <span className="icon-anchor" aria-hidden="true">
-                    <LayoutDashboard className="h-7 w-7" strokeWidth={1.7} />
-                  </span>
-                  <p className="mt-5 font-[Georgia,serif] text-5xl font-bold leading-none text-[#073F35]">
-                    <span data-count="2">2</span>
-                  </p>
-                  <h2 className="mt-2 text-xl">logiciels en préparation</h2>
-                  <p className="mt-2 leading-6 text-[#4C5A54]">DigiFind MSP et DigiFind SiteOps, en test terrain.</p>
+        {/* 2 — Problèmes */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="problemes">
+          <Reveal>
+            <p className="eyebrow">Le point de départ</p>
+            <h2 id="problemes" className="mt-4 max-w-2xl">Les difficultés opérationnelles freinent votre croissance.</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {problems.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80}>
+                <article className="card card-hover h-full p-6">
+                  <span className="icon-anchor"><p.icon aria-hidden="true" className="h-6 w-6" /></span>
+                  <h3 className="mt-5">{p.title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-7 text-[#4A5750]">{p.text}</p>
                 </article>
-              </Tilt>
-            </Reveal>
-            <Reveal variant="zoom" delay={120}>
-              <Tilt className="h-full">
-                <article className="card card-accent h-full overflow-hidden p-7">
-                  <span className="icon-anchor" aria-hidden="true">
-                    <Compass className="h-7 w-7" strokeWidth={1.7} />
-                  </span>
-                  <p className="mt-5 font-[Georgia,serif] text-5xl font-bold leading-none text-[#073F35]">
-                    <span data-count="4">4</span>
-                  </p>
-                  <h2 className="mt-2 text-xl">services dès maintenant</h2>
-                  <p className="mt-2 leading-6 text-[#4C5A54]">Conseil, intégration, sur mesure et formation.</p>
-                </article>
-              </Tilt>
-            </Reveal>
-            <Reveal variant="right" delay={240}>
-              <Tilt className="h-full">
-                <article className="card-accent h-full overflow-hidden rounded-2xl bg-[#073F35] p-7 text-[#F4F1E9] shadow-[0_34px_70px_-24px_rgba(7,63,53,0.65)]">
-                  <span className="icon-anchor icon-anchor-dark" aria-hidden="true">
-                    <Rocket className="h-7 w-7" strokeWidth={1.7} />
-                  </span>
-                  <p className="mt-5 font-[Georgia,serif] text-[34px] font-bold leading-tight text-[#D6A783]">Pilote ouvert</p>
-                  <p className="mt-2 leading-6 text-[#F4F1E9]/85">
-                    Testez les produits sur vos cas réels et orientez leurs évolutions.
-                  </p>
-                  <Link href={pilotHref} className="btn-tertiary mt-4 !text-[#F4F1E9]">
-                    Candidater <span className="btn-arrow" aria-hidden="true">→</span>
-                  </Link>
-                </article>
-              </Tilt>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
         </section>
 
-        {/* Bandeau défilant des mots-clés métier */}
-        <div className="mt-20 overflow-hidden py-3" aria-hidden="true">
-          <div className="marquee -rotate-1 scale-[1.02] bg-[#073F35] py-4 shadow-[0_24px_50px_-24px_rgba(7,63,53,0.7)]">
-            <div className="marquee-track">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex shrink-0 items-center">
-                  {marqueeWords.map((word) => (
-                    <span key={copy + word} className="flex items-center whitespace-nowrap">
-                      <span className="font-[Georgia,serif] text-lg italic text-[#F4F1E9]">{word}</span>
-                      <span className="mx-7 inline-block h-2.5 w-2.5 rotate-45 bg-[#B8734D]" />
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 2 — Nos logiciels */}
-        <section className="relative">
-          <DecoModules className="-left-16 top-28 hidden opacity-35 lg:block" speed="0.12" />
-          <DecoModules className="-right-20 bottom-16 hidden opacity-30 lg:block" speed="0.18" slow />
-          <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+        {/* 3 — Expertises, 4 pôles */}
+        <section className="bg-[#E9EFEA]" aria-labelledby="expertises">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <SectionHeading
-                  eyebrow="Nos logiciels"
-                  title="Deux logiciels en préparation"
-                  intro="Testez nos outils sur des cas réels et orientez leurs prochaines évolutions."
-                />
-                <Link href="/logiciels" className="btn-tertiary">
-                  Voir le catalogue <span className="btn-arrow" aria-hidden="true">→</span>
-                </Link>
-              </div>
+              <p className="eyebrow">Nos expertises</p>
+              <h2 id="expertises" className="mt-4 max-w-2xl">Quatre pôles, une même exigence : l’utilité réelle.</h2>
             </Reveal>
-
-            <div className="mt-14 grid gap-8 lg:grid-cols-2">
-              {homeProducts.map(({ product, icon: Icon, image, imageAlt, problem, promise }, index) => (
-                <Reveal key={product.slug} delay={index * 140} variant={index === 0 ? "left" : "right"} className="h-full">
-                  <Tilt className="h-full" max={3.5}>
-                    <article className="card card-accent flex h-full flex-col overflow-hidden">
-                      <div className="card-media relative">
-                        <img src={image} alt={imageAlt} width="960" height="640" loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" />
-                        <span className="absolute bottom-4 left-4">
-                          <PilotOpenBadge />
-                        </span>
-                      </div>
-                      <div className="flex flex-1 flex-col p-8 sm:p-10">
-                        <div className="flex flex-wrap items-start justify-between gap-5">
-                          <span className="icon-anchor" aria-hidden="true">
-                            <Icon className="h-7 w-7" strokeWidth={1.7} />
-                          </span>
-                          <span className="num-copper text-4xl" aria-hidden="true">
-                            0{index + 1}
-                          </span>
-                        </div>
-                        <p className="eyebrow mt-8">{product.sector}</p>
-                        <h3 className="mt-3 text-3xl">{product.name}</h3>
-                        <p className="mt-5 leading-7 text-[#4C5A54]">
-                          <strong className="text-[#073F35]">Problème :</strong> {problem}
-                        </p>
-                        <p className="mt-3 leading-7 text-[#4C5A54]">
-                          <strong className="text-[#073F35]">Promesse :</strong> {promise}
-                        </p>
-                        <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 pt-9">
-                          <Link href={pilotContactHref(product)} className="btn-tertiary !text-[#087F68]">
-                            {product.pilotCta}
-                          </Link>
-                          <Link href={`/produits/${product.slug}`} className="btn-tertiary">
-                            Découvrir le produit <span className="btn-arrow" aria-hidden="true">→</span>
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  </Tilt>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {poles.map((pole, i) => (
+                <Reveal key={pole.name} delay={i * 80}>
+                  <article className="card card-hover flex h-full flex-col p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="icon-anchor"><pole.icon aria-hidden="true" className="h-6 w-6" /></span>
+                      <span className="maquette-tag">{pole.status}</span>
+                    </div>
+                    <h3 className="mt-5">{pole.name}</h3>
+                    <p className="mt-2.5 flex-1 text-[15px] leading-7 text-[#4A5750]">{pole.text}</p>
+                    <Link href={pole.href} className="btn-tertiary mt-5">
+                      En savoir plus <span className="btn-arrow" aria-hidden="true">→</span>
+                    </Link>
+                  </article>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 3 — Pourquoi DigiFind */}
-        <section className="relative overflow-hidden bg-[#073F35] text-[#F4F1E9]">
-          <DecoModules className="-left-12 top-16 hidden opacity-30 lg:block" speed="0.14" tone="dark" />
-          <DecoModules className="-right-16 bottom-20 hidden opacity-25 lg:block" speed="0.2" tone="dark" slow />
-          <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Pourquoi DigiFind"
-                title="Un éditeur, pas un catalogue de promesses"
-                intro="Nous construisons des logiciels utiles, puis nous accompagnons leur usage sur le terrain."
-                dark
-              />
-            </Reveal>
-            <div className="mt-16 grid gap-6 sm:grid-cols-2">
-              {pourquoi.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <Reveal key={item.title} delay={(index % 2) * 140} variant={index % 2 === 0 ? "left" : "right"} className="h-full">
-                    <Tilt className="h-full" max={3.5}>
-                      <div className="why-card h-full p-8 sm:p-9">
-                        <span className="ghost-num" aria-hidden="true">
-                          0{index + 1}
-                        </span>
-                        <span className="icon-anchor icon-anchor-dark relative" aria-hidden="true">
-                          <Icon className="h-7 w-7" strokeWidth={1.7} />
-                        </span>
-                        <h3 className="relative mt-7 !text-[#F4F1E9]">{item.title}</h3>
-                        <p className="relative mt-2 max-w-md leading-7 text-[#F4F1E9]/80">{item.text}</p>
-                      </div>
-                    </Tilt>
-                  </Reveal>
-                );
-              })}
-            </div>
+        {/* 4 — Approche */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="approche">
+          <Reveal>
+            <p className="eyebrow">Notre approche</p>
+            <h2 id="approche" className="mt-4 max-w-3xl">
+              La transformation numérique commence par la compréhension de votre métier.
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {approach.map((a, i) => (
+              <Reveal key={a.step} delay={i * 90}>
+                <article className="relative border-t-2 border-[#DCE5DE] pt-6">
+                  <span className="num-copper absolute -top-4 left-0 bg-[#F8F8F5] pr-3 text-2xl" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-2">{a.step}</h3>
+                  <p className="mt-2 text-[15px] leading-7 text-[#4A5750]">{a.text}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </section>
 
-        {/* 4 — Organisation et services */}
-        <section className="relative">
-          <DecoModules className="-right-16 top-24 hidden opacity-30 lg:block" speed="0.12" slow />
-          <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+        {/* 5 — Logiciels */}
+        <section className="bg-white" aria-labelledby="logiciels">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <Reveal>
-              <SectionHeading
-                eyebrow="Organisation & services"
-                title="Distinguer l’immédiat du futur"
-                intro="Ce que vous pouvez mobiliser maintenant, et ce que nous préparons pour la suite."
-              />
+              <p className="eyebrow">Nos solutions et logiciels</p>
+              <h2 id="logiciels" className="mt-4 max-w-2xl">Des logiciels pensés pour vos opérations, présentés en toute transparence.</h2>
+              <p className="mt-4 max-w-2xl leading-7 text-[#4A5750]">
+                Nos deux premiers logiciels sont en développement, avec un programme pilote
+                ouvert aux organisations qui veulent les construire avec nous. Yaaden,
+                notre service de covoiturage, est en phase pilote.
+              </p>
             </Reveal>
 
-            <div className="mt-14 grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
-              <Reveal variant="left" className="h-full">
-                <Tilt className="h-full" max={2.5}>
-                  <article className="card-accent flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#087F68]/35 bg-[#FBF9F3] p-8 shadow-[0_34px_70px_-28px_rgba(7,63,53,0.45)] sm:p-10">
-                    <p className="eyebrow">Disponible maintenant</p>
-                    <h3 className="mt-3 text-2xl">Conseil, intégration &amp; sur mesure</h3>
-                    <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2">
-                      {disponibleMaintenant.map((service) => {
-                        const Icon = service.icon;
-                        return (
-                          <Link key={service.title} href={service.href} className="service-item group flex gap-4 border-t border-[#E0D8C4] pt-6">
-                            <span className="icon-anchor icon-anchor-small" aria-hidden="true">
-                              <Icon className="h-5 w-5" strokeWidth={1.8} />
-                            </span>
-                            <span>
-                              <span className="block text-lg font-bold text-[#073F35] group-hover:underline group-hover:decoration-[#B8734D] group-hover:underline-offset-4">
-                                {service.title}
-                              </span>
-                              <span className="mt-1 block leading-6 text-[#4C5A54]">{service.text}</span>
-                            </span>
-                          </Link>
-                        );
-                      })}
+            <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
+              {[
+                { product: msp, rows: [
+                  { label: "Contrat de maintenance — Client A", state: "Actif" },
+                  { label: "Intervention incluse ou facturable", state: "À qualifier" },
+                  { label: "Maintenance préventive du parc", state: "Planifiée" },
+                  { label: "Rentabilité par client", state: "Suivie" },
+                ]},
+                { product: siteops, rows: [
+                  { label: "Site de Kaloum — équipe du matin", state: "En cours" },
+                  { label: "Checklist de contrôle qualité", state: "Complétée" },
+                  { label: "Preuve d'exécution photo", state: "Reçue" },
+                  { label: "Rapport client hebdomadaire", state: "Prêt" },
+                ]},
+              ].map(({ product, rows }) => (
+                <Reveal key={product.slug}>
+                  <article>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="text-2xl">{product.name}</h3>
+                      <PilotBadge />
                     </div>
-                    <div className="mt-auto pt-10">
-                      <Link href="/solutions-sur-mesure" className="btn-tertiary">
-                        Découvrir nos services <span className="btn-arrow" aria-hidden="true">→</span>
+                    <p className="eyebrow mt-3">{product.sector}</p>
+                    <p className="mt-3 leading-7 text-[#4A5750]">{product.summary}</p>
+                    <div className="mt-6">
+                      <ProductMockup title={product.name} rows={rows} />
+                    </div>
+                    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                      <Link href={pilotContactHref(product)} className="btn-tertiary">{product.pilotCta}</Link>
+                      <Link href={`/produits/${product.slug}`} className="btn-tertiary">
+                        Découvrir le produit <span className="btn-arrow" aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </article>
-                </Tilt>
-              </Reveal>
-
-              <Reveal delay={140} variant="right" className="h-full lg:mt-14">
-                <Tilt className="h-full" max={3}>
-                  <article className="card-accent flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-[#073F35] p-8 text-[#F4F1E9] shadow-[0_40px_80px_-28px_rgba(7,63,53,0.75)] sm:p-10">
-                    <p className="eyebrow eyebrow-on-dark">En préparation</p>
-                    <h3 className="mt-3 text-2xl !text-[#F4F1E9]">Produits &amp; académie</h3>
-                    <div className="mt-10 space-y-8">
-                      <div className="border-t border-[#F4F1E9]/20 pt-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <h4 className="text-lg font-bold !text-[#F4F1E9]">DigiFind Products (MSP &amp; SiteOps)</h4>
-                          <span className="status-badge status-developpement">
-                            <span className="dot" aria-hidden="true" />
-                            En finalisation
-                          </span>
-                        </div>
-                        <p className="mt-2 leading-6 text-[#F4F1E9]/80">Logiciels par abonnement en cours de finalisation.</p>
-                      </div>
-                      <div className="border-t border-[#F4F1E9]/20 pt-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <h4 className="text-lg font-bold !text-[#F4F1E9]">DigiFind Academy</h4>
-                          <span className="status-badge status-prochainement">
-                            <span className="dot" aria-hidden="true" />
-                            Ouverture à venir
-                          </span>
-                        </div>
-                        <p className="mt-2 leading-6 text-[#F4F1E9]/80">Formation aux outils et compétences numériques.</p>
-                      </div>
-                    </div>
-                    <div className="mt-auto pt-10">
-                      <Link href={pilotHref} className="btn-hero-primary">
-                        Rejoindre le programme pilote
-                        <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </article>
-                </Tilt>
-              </Reveal>
+                </Reveal>
+              ))}
             </div>
-          </div>
-        </section>
 
-        {/* 5 — Ressources */}
-        <section className="relative">
-          <DecoModules className="-left-20 bottom-24 hidden opacity-30 lg:block" speed="0.16" />
-          <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
             <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <SectionHeading eyebrow="Ressources" title="Comprendre avant d’investir" />
-                <Link href="/ressources" className="btn-tertiary">
-                  Toutes les ressources <span className="btn-arrow" aria-hidden="true">→</span>
-                </Link>
+              <div className="card mt-12 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="text-xl">Yaaden — covoiturage en Guinée</h3>
+                    <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
+                  </div>
+                  <p className="mt-2 max-w-2xl text-[15px] leading-7 text-[#4A5750]">
+                    Réservez votre place avant de partir, avec un conducteur vérifié et sa
+                    plaque affichée, à Conakry et entre les villes.
+                  </p>
+                </div>
+                <Link href="/produits/yaaden" className="btn-secondary shrink-0">Découvrir Yaaden</Link>
               </div>
             </Reveal>
-            <div className="mt-14 grid gap-8 lg:grid-cols-3">
-              {blogPosts.map((post, index) => {
-                const visual = resourceVisuals[post.category] ?? resourceVisuals.Transformation;
-                const Icon = visual.icon;
-                return (
-                  <Reveal key={post.slug} delay={index * 130} variant={index === 1 ? "zoom" : index === 0 ? "left" : "right"} className="h-full">
-                    <Tilt className="h-full" max={4}>
-                      <Link href={`/ressources/${post.slug}`} className="card card-accent group flex h-full flex-col overflow-hidden">
-                        <div className={`relative flex h-40 items-end justify-between overflow-hidden p-6 text-[#F4F1E9] ${visual.className}`}>
-                          <div className="resource-deco pointer-events-none absolute -right-5 -top-5 grid grid-cols-2 gap-2 opacity-40" aria-hidden="true">
-                            <span className="h-14 w-14 rounded-xl border-2 border-[#F4F1E9]" />
-                            <span className="h-14 w-14 rounded-xl bg-[#D6A783]" />
-                            <span className="h-14 w-14 rounded-xl bg-[#F4F1E9]" />
-                            <span className="h-14 w-14 rounded-xl border-2 border-[#D6A783]" />
-                          </div>
-                          <span className="font-ui relative text-xs font-bold uppercase tracking-[0.22em]">{post.category}</span>
-                          <Icon className="relative h-12 w-12 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.5} aria-hidden="true" />
-                        </div>
-                        <div className="flex flex-1 flex-col p-7">
-                          <h3>{post.title}</h3>
-                          <p className="mt-3 leading-7 text-[#4C5A54]">{post.excerpt}</p>
-                          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-7">
-                            <p className="font-ui text-sm font-medium text-[#4C5A54]">
-                              {post.publishedAt} · {post.readingTime} min de lecture
-                            </p>
-                            <span className="btn-tertiary">
-                              Lire <span className="btn-arrow" aria-hidden="true">→</span>
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    </Tilt>
-                  </Reveal>
-                );
-              })}
+          </div>
+        </section>
+
+        {/* 6 — Réalisations / démonstrations */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="realisations">
+          <Reveal>
+            <p className="eyebrow">Nos réalisations</p>
+            <h2 id="realisations" className="mt-4 max-w-2xl">Des démonstrations concrètes, sans résultats inventés.</h2>
+            <p className="mt-4 max-w-2xl leading-7 text-[#4A5750]">
+              Nous présentons ici des démonstrations de méthode, clairement identifiées
+              comme telles. Les études de cas clients paraîtront avec l’accord des
+              organisations concernées et leurs résultats mesurés.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {demos.map((d, i) => (
+              <Reveal key={d.title} delay={i * 80}>
+                <article className="card card-hover card-accent h-full p-7">
+                  <span className="maquette-tag">{d.tag}</span>
+                  <h3 className="mt-4 text-xl">{d.title}</h3>
+                  <p className="mt-3 text-[15px] leading-7 text-[#4A5750]">
+                    <strong className="text-[#092F29]">Problème :</strong> {d.problem}
+                  </p>
+                  <p className="mt-2 text-[15px] leading-7 text-[#4A5750]">
+                    <strong className="text-[#092F29]">Approche :</strong> {d.approach}
+                  </p>
+                  <Link href={d.href} className="btn-tertiary mt-5">
+                    Voir la démonstration <span className="btn-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* 7 — Pourquoi DigiFind */}
+        <section className="bg-[#092F29] text-white" aria-labelledby="pourquoi">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.2fr] lg:px-8">
+            <Reveal>
+              <p className="eyebrow eyebrow-on-dark">Pourquoi DigiFind</p>
+              <h2 id="pourquoi" className="mt-4 text-white">Un partenaire, pas un installateur de logiciels.</h2>
+              <p className="mt-4 max-w-md leading-7 text-[#D7E3DA]">
+                Nous partons toujours de vos besoins métier. Nous ne recommandons jamais
+                une technologie parce qu’elle est populaire, mais parce qu’elle résout
+                un problème réel, à un coût soutenable.
+              </p>
+            </Reveal>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {principles.map((principle, i) => (
+                <Reveal key={principle} delay={i * 60}>
+                  <div className="flex h-full gap-3 rounded-2xl border border-white/15 bg-white/5 p-5">
+                    <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#C78C5B]" />
+                    <span className="text-[15px] leading-7 text-[#E9EFEA]">{principle}</span>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 6 — Appel final */}
-        <section className="px-4 pb-28 sm:px-6 lg:px-8">
-          <Reveal variant="zoom">
-            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] bg-[#073F35] px-6 py-20 text-center shadow-[0_44px_90px_-32px_rgba(7,63,53,0.8)] sm:px-10 lg:py-24">
-              <DecoModules className="-left-10 -top-8 opacity-25" speed="0.12" tone="dark" />
-              <DecoModules className="-bottom-10 -right-10 opacity-20" speed="0.18" tone="dark" slow />
-              <div className="relative">
-                <div className="modules-assemble mx-auto grid h-14 w-14 grid-cols-2 gap-1.5" aria-hidden="true">
-                  <span className="rounded-md bg-[#F4F1E9]" />
-                  <span className="rounded-md bg-[#D6A783]" />
-                  <span className="rounded-md bg-[#087F68]" />
-                  <span className="rounded-md border-2 border-[#D6A783]" />
-                </div>
-                <h2 className="mx-auto mt-8 max-w-3xl !text-[#F4F1E9]">Pas sûr de l’outil qu’il vous faut ?</h2>
-                <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#F4F1E9]/80">
-                  Décrivez votre besoin : nous vous orienterons vers la voie la plus pertinente, sans promesse inutile.
-                </p>
-                <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
-                  <Link href="/rendez-vous" className="btn-hero-primary">
-                    Prendre rendez-vous
-                  </Link>
-                  <Link href="/devis" className="btn-hero-ghost">
-                    Demander un devis
-                  </Link>
-                  <a
-                    href="https://wa.me/224610007561"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-ui inline-flex min-h-[48px] items-center gap-2 px-2 font-bold text-[#F4F1E9] underline decoration-[#D6A783] decoration-2 underline-offset-8 transition hover:text-[#D6A783]"
-                  >
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                    WhatsApp +224 610 00 75 61
-                  </a>
-                </div>
+        {/* 8 — Ressources */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="ressources">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Ressources</p>
+                <h2 id="ressources" className="mt-4">Comprendre avant d’investir.</h2>
               </div>
+              <Link href="/ressources" className="btn-tertiary">
+                Toutes les ressources <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
           </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {blogPosts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 80}>
+                <article className="card card-hover flex h-full flex-col p-6">
+                  <p className="eyebrow">{post.category}</p>
+                  <h3 className="mt-3 text-lg leading-snug">
+                    <Link href={`/ressources/${post.slug}`} className="hover:text-[#116B53]">{post.title}</Link>
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-7 text-[#4A5750]">{post.excerpt}</p>
+                  <p className="font-ui mt-5 text-sm text-[#4A5750]">
+                    {post.publishedAt} · {post.readingTime} min de lecture
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* 9 — CTA final */}
+        <section className="bg-[#E9EFEA]" aria-labelledby="cta-final">
+          <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
+            <Reveal>
+              <Compass aria-hidden="true" className="mx-auto h-8 w-8 text-[#116B53]" />
+              <h2 id="cta-final" className="mt-5">Et si nous simplifiions votre manière de travailler ?</h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#4A5750]">
+                Échangeons sur vos enjeux et identifions ensemble les solutions
+                numériques adaptées à votre organisation.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Link href="/contact" className="btn-primary">
+                  Démarrer une conversation <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
+                </Link>
+                <a href="https://wa.me/224610007561" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  WhatsApp +224 610 00 75 61
+                </a>
+              </div>
+              <p className="mt-6 flex items-center justify-center gap-2 text-sm text-[#4A5750]">
+                <SearchCheck aria-hidden="true" className="h-4 w-4 text-[#116B53]" />
+                Diagnostic d’abord, technologie ensuite : c’est notre méthode.
+              </p>
+            </Reveal>
+          </div>
         </section>
       </main>
       <Footer />

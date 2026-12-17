@@ -54,10 +54,10 @@ export default function LogicielsPage() {
                 <p className="eyebrow">Le catalogue</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">
-                Trois produits, trois statuts réels, <span className="signature text-[#087F68]">en toute transparence.</span>
+                Trois produits, trois statuts réels, <span className="signature text-[#116B53]">en toute transparence.</span>
               </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#4C5A54]">
-                Soyons clairs dès le départ : <strong className="text-[#073F35]">aucun logiciel DigiFind n&apos;est encore commercialisé</strong>.
+              <p className="mt-5 max-w-2xl leading-8 text-[#4A5750]">
+                Soyons clairs dès le départ : <strong className="text-[#092F29]">aucun logiciel DigiFind n&apos;est encore commercialisé</strong>.
                 DigiFind MSP et SiteOps sont en développement ; Yaaden, notre service de covoiturage, fonctionne déjà
                 en pilote avec ses premiers conducteurs en recrutement. Nous présentons ici les problèmes visés et
                 l&apos;avancement réel de chacun.
@@ -74,7 +74,7 @@ export default function LogicielsPage() {
           </div>
         </section>
 
-        <section className="border-y border-[#E0D8C4] bg-[#FBF9F3] py-20">
+        <section className="border-y border-[#DCE5DE] bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center gap-4">
@@ -82,8 +82,8 @@ export default function LogicielsPage() {
                 <p className="eyebrow">Lire le catalogue</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">Ce que signifient les statuts</h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#4C5A54]">
-                Un éditeur de logiciels métier doit dire où en sont ses produits. Voici les quatre statuts que vous
+              <p className="mt-5 max-w-2xl leading-8 text-[#4A5750]">
+                Un cabinet qui développe ses propres logiciels doit dire où en sont ses produits. Voici les quatre statuts que vous
                 rencontrerez dans ce catalogue, et ce qu&apos;ils engagent de notre part.
               </p>
             </Reveal>
@@ -93,31 +93,31 @@ export default function LogicielsPage() {
                 <Reveal key={item.status} delay={index * 100} className="h-full">
                   <article className="card flex h-full flex-col p-6">
                     <StatusBadge status={item.status} />
-                    <p className="mt-4 leading-7 text-[#4C5A54]">{item.meaning}</p>
+                    <p className="mt-4 leading-7 text-[#4A5750]">{item.meaning}</p>
                   </article>
                 </Reveal>
               ))}
             </div>
 
             <Reveal delay={150}>
-              <p className="mt-10 max-w-3xl leading-8 text-[#4C5A54]">
+              <p className="mt-10 max-w-3xl leading-8 text-[#4A5750]">
                 Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent le statut{" "}
-                <strong className="text-[#073F35]">« En développement · Programme pilote ouvert »</strong>, et Yaaden
-                le statut <strong className="text-[#073F35]">« Pilote »</strong> : l&apos;application fonctionne, les
+                <strong className="text-[#092F29]">« En développement · Programme pilote ouvert »</strong>, et Yaaden
+                le statut <strong className="text-[#092F29]">« Pilote »</strong> : l&apos;application fonctionne, les
                 premiers conducteurs sont en recrutement.
               </p>
             </Reveal>
           </div>
         </section>
 
-        <section className="bg-[#073F35] py-20">
+        <section className="bg-[#092F29] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <p className="eyebrow-on-dark">Votre métier d&apos;abord</p>
-              <h2 className="mt-5 max-w-2xl text-3xl !text-[#F4F1E9] sm:text-4xl">
+              <h2 className="mt-5 max-w-2xl text-3xl !text-[#F8F8F5] sm:text-4xl">
                 Vous recherchez un outil adapté à votre activité ?
               </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#D6A783]">
+              <p className="mt-5 max-w-2xl leading-8 text-[#D9A97E]">
                 Prestataire informatique, entreprise de services multisites, ou un autre métier confronté à un problème
                 de gestion précis : décrivez-nous votre besoin. Vos retours nourrissent directement la conception de
                 nos logiciels.
