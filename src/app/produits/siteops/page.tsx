@@ -58,15 +58,18 @@ export default function SiteOpsPage() {
           eyebrow="Services multisites"
           title="DigiFind SiteOps"
           accent="— savoir ce qui a été fait, partout."
-          text="La gestion des équipes, des sites et des prestations réalisées sur le terrain pour les entreprises de nettoyage, d'entretien de bâtiments et de maintenance de locaux qui interviennent sur plusieurs sites."
+          text="Équipes, sites, prestations : savoir ce qui a été fait, par qui, avec quelle preuve."
           badge={<PilotBadge />}
+          image="/motion/siteops-terrain.svg"
+          imageAlt="Équipe de terrain en ronde sur un site"
+          caption="Illustration du terrain — pas une capture produit."
         />
 
-        <section className="border-b border-[#E0D8C4] bg-[#FBF9F3]">
+        <section className="border-b border-[#092F29]/40 bg-[#F8F8F5]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-5 px-4 py-8 sm:px-6 lg:px-8">
             <PilotBadge />
-            <p className="max-w-2xl leading-7 text-[#4C5A54]">
-              <strong className="text-[#073F35]">DigiFind SiteOps est en développement</strong> : il n&apos;est pas
+            <p className="max-w-2xl leading-7 text-[#37443C]">
+              <strong className="text-[#092F29]">DigiFind SiteOps est en développement</strong> : il n&apos;est pas
               encore commercialisé et aucun tarif n&apos;est annoncé. Il viendra après la validation commerciale de
               notre premier produit, DigiFind MSP.
             </p>
@@ -87,9 +90,9 @@ export default function SiteOpsPage() {
               <div className="mx-auto max-w-2xl text-center">
                 <p className="eyebrow">Le problème</p>
                 <h2 className="mt-5 text-3xl sm:text-4xl">
-                  Quatre questions, <span className="signature text-[#087F68]">sur chaque site, chaque jour.</span>
+                  Quatre questions, <span className="signature text-[#116B53]">sur chaque site, chaque jour.</span>
                 </h2>
-                <p className="mt-5 leading-8 text-[#4C5A54]">
+                <p className="mt-5 leading-8 text-[#37443C]">
                   Quand les équipes sont réparties sur plusieurs sites, le dirigeant ne voit pas le travail se faire.
                   Sans trace fiable, il découvre les problèmes par les réclamations des clients — trop tard.
                 </p>
@@ -100,9 +103,9 @@ export default function SiteOpsPage() {
               {questions.map((question, index) => (
                 <Reveal key={question.word} delay={index * 100} className="h-full">
                   <article className="card card-hover flex h-full flex-col p-7">
-                    <p className="signature text-3xl text-[#B8734D]">{question.word}</p>
+                    <p className="signature text-3xl text-[#C78C5B]">{question.word}</p>
                     <h3 className="mt-3 text-xl">{question.title}</h3>
-                    <p className="mt-3 leading-7 text-[#4C5A54]">{question.text}</p>
+                    <p className="mt-3 leading-7 text-[#37443C]">{question.text}</p>
                   </article>
                 </Reveal>
               ))}
@@ -110,15 +113,15 @@ export default function SiteOpsPage() {
           </div>
         </section>
 
-        <section className="bg-[#073F35] py-20">
+        <section className="bg-[#092F29] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-2">
               <Reveal>
                 <p className="eyebrow-on-dark">La valeur visée</p>
-                <h2 className="mt-5 text-3xl !text-[#F4F1E9] sm:text-4xl">
+                <h2 className="mt-5 text-3xl !text-[#F8F8F5] sm:text-4xl">
                   La preuve d&apos;exécution, au cœur du produit
                 </h2>
-                <div className="mt-5 space-y-4 leading-8 text-[#D6A783]">
+                <div className="mt-5 space-y-4 leading-8 text-[#D9A97E]">
                   <p>
                     Pour une entreprise multisites, la confiance du client repose sur une chose : pouvoir montrer ce
                     qui a été fait. DigiFind SiteOps est conçu autour de cette preuve — photos, observations, heures
@@ -156,12 +159,12 @@ export default function SiteOpsPage() {
                   <p className="eyebrow">Conception en cours</p>
                 </div>
                 <h2 className="mt-5 text-3xl sm:text-4xl">Les dix modules prévus</h2>
-                <p className="mt-5 leading-8 text-[#4C5A54]">
+                <p className="mt-5 leading-8 text-[#37443C]">
                   Le périmètre fonctionnel envisagé pour DigiFind SiteOps. Il s&apos;appuiera sur l&apos;architecture
                   construite pour DigiFind MSP, notre premier produit.
                 </p>
-                <p className="mt-4 leading-8 text-[#4C5A54]">
-                  En toute honnêteté sur le calendrier : <strong className="text-[#073F35]">SiteOps viendra après la
+                <p className="mt-4 leading-8 text-[#37443C]">
+                  En toute honnêteté sur le calendrier : <strong className="text-[#092F29]">SiteOps viendra après la
                   validation commerciale de DigiFind MSP</strong>. Nous préférons un premier produit prouvé sur le
                   terrain plutôt que deux produits inachevés. Aucune date de sortie n&apos;est annoncée à ce stade.
                 </p>
@@ -182,7 +185,7 @@ export default function SiteOpsPage() {
                       </span>
                       <div>
                         <h3 className="text-base">{module.name}</h3>
-                        <p className="mt-1 text-sm leading-6 text-[#4C5A54]">{module.text}</p>
+                        <p className="mt-1 text-sm leading-6 text-[#37443C]">{module.text}</p>
                       </div>
                     </li>
                   </Reveal>
@@ -192,7 +195,7 @@ export default function SiteOpsPage() {
           </div>
         </section>
 
-        <section className="border-t border-[#E0D8C4] bg-[#F4F1E9] py-20">
+        <section className="border-t border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
@@ -200,7 +203,7 @@ export default function SiteOpsPage() {
                 <h2 className="mt-6 text-3xl sm:text-4xl">
                   Vous gérez des équipes sur plusieurs sites ?
                 </h2>
-                <p className="mt-5 leading-8 text-[#4C5A54]">
+                <p className="mt-5 leading-8 text-[#37443C]">
                   Rejoignez le programme pilote et racontez-nous comment vous prouvez aujourd&apos;hui vos prestations
                   à vos clients. Vos retours prépareront la conception de DigiFind SiteOps, dès que notre premier
                   produit aura fait ses preuves.

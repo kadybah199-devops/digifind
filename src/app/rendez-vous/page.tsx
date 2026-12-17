@@ -27,7 +27,10 @@ export default function AppointmentPage() {
           eyebrow="Rendez-vous"
           title="Planifiez un échange"
           accent="sur votre activité."
-          text="Choisissez un moment pour nous montrer comment votre travail s'organise aujourd'hui — vos cahiers, vos fichiers, vos outils — et repartir avec un premier cap clair, sans engagement."
+          text="Vos cahiers, vos fichiers, vos outils. Vous repartez avec un cap clair, sans engagement."
+          image="/photos/prop-b-ong-1200.svg"
+          imageAlt="Professionnels africains collaborant autour d'une table"
+          caption="Montrez-nous votre travail réel."
         />
 
         <section className="py-20">
@@ -41,30 +44,30 @@ export default function AppointmentPage() {
                     <h2 className="mt-4">Ce qui rend la discussion utile</h2>
                     <ul className="mt-6 space-y-4">
                       {preparations.map((item) => (
-                        <li key={item} className="flex gap-3 leading-7 text-[#4C5A54]">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8734D]" aria-hidden="true" />
+                        <li key={item} className="flex gap-3 leading-7 text-[#37443C]">
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C78C5B]" aria-hidden="true" />
                           {item}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-6 border-t border-[#E0D8C4] pt-5 leading-7 text-[#4C5A54]">
+                    <p className="mt-6 border-t border-[#092F29]/40 pt-5 leading-7 text-[#37443C]">
                       Rien de tout cela n'est obligatoire : si vous ne savez pas
                       par où commencer, c'est précisément le rôle du diagnostic.
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#073F35] p-7 sm:p-8">
-                    <p className="signature text-2xl leading-snug text-[#F4F1E9]">
+                  <div className="rounded-2xl bg-[#092F29] p-7 sm:p-8">
+                    <p className="signature text-2xl leading-snug text-[#F8F8F5]">
                       « La technologie au service de votre métier. »
                     </p>
-                    <p className="mt-4 leading-7 text-[#F4F1E9]/85">
+                    <p className="mt-4 leading-7 text-[#F8F8F5]/85">
                       Basés à Conakry, nous répondons sur WhatsApp du lundi au
                       vendredi :{" "}
                       <a
                         href="https://wa.me/224610007561"
                         target="_blank"
                         rel="noreferrer"
-                        className="font-semibold text-[#D6A783] underline decoration-[#B8734D] underline-offset-4 hover:text-[#F4F1E9]"
+                        className="font-semibold text-[#D9A97E] underline decoration-[#C78C5B] underline-offset-4 hover:text-[#F8F8F5]"
                       >
                         +224 610 00 75 61
                       </a>
@@ -78,7 +81,7 @@ export default function AppointmentPage() {
               <Reveal delay={120}>
                 <FormStatus kind="appointment" className="card p-7 sm:p-9">
                   <h2>Votre demande de rendez-vous</h2>
-                  <p className="mt-3 leading-7 text-[#4C5A54]">
+                  <p className="mt-3 leading-7 text-[#37443C]">
                     Indiquez le moment qui vous convient : nous confirmons sur
                     WhatsApp.
                   </p>

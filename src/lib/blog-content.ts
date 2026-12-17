@@ -12,7 +12,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "digitalisation-processus",
     title: "Pourquoi la digitalisation commence par les processus",
-    category: "Transformation",
+    category: "Transformation numérique",
     excerpt: "Avant de choisir un outil, comprendre le travail réel aide à bâtir une transformation utile et durable.",
     publishedAt: "14 novembre 2026",
     readingTime: 4,
@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "mesurer-gain-productivite",
     title: "Comment mesurer le gain de productivité d’une structure",
-    category: "Performance",
+    category: "Productivité",
     excerpt: "Quelques repères pour suivre les effets réels d’un changement de méthode, d’outil ou de workflow.",
     publishedAt: "8 novembre 2026",
     readingTime: 5,
@@ -38,7 +38,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ia-donnees-pme",
     title: "IA et données : trois leviers pour mieux piloter l’activité",
-    category: "Data",
+    category: "Intelligence artificielle",
     excerpt: "Comment les données internes et les outils d’IA peuvent éclairer les décisions opérationnelles.",
     publishedAt: "2 novembre 2026",
     readingTime: 6,

@@ -1,8 +1,8 @@
 export const dashboardKpis = [
-  { label: "Demandes de devis", value: "24", accent: "bg-[#0F172A]" },
-  { label: "Rendez-vous", value: "12", accent: "bg-[#EA580C]" },
-  { label: "Messages reçus", value: "08", accent: "bg-[#0F172A]" },
-  { label: "Articles publiés", value: "16", accent: "bg-[#0F172A]" },
+  { label: "Demandes de devis", value: "24", accent: "bg-[#092F29]" },
+  { label: "Rendez-vous", value: "12", accent: "bg-[#9A6A3F]" },
+  { label: "Messages reçus", value: "08", accent: "bg-[#092F29]" },
+  { label: "Articles publiés", value: "16", accent: "bg-[#092F29]" },
 ];
 
 export const recentAppointments = [

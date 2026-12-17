@@ -38,25 +38,21 @@ export default function YaadenPage() {
     <>
       <Header />
       <main>
-        <section className="border-b border-[#E0D8C4] bg-[#F4F1E9]">
+        <section className="border-b border-[#092F29]/40 bg-[#F8F8F5]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="animate-digifind-rise">
               <div className="flex flex-wrap items-center gap-4">
                 <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                 <p className="eyebrow">Covoiturage en Guinée</p>
               </div>
-              <h1 className="mt-6">
-                Yaaden <span className="signature text-[#087F68]">— arrête de courir, réserve ta place.</span>
+              <h1 className="page-hero-title mt-6 uppercase">
+                Yaaden <span className="signature text-[#116B53]">— arrête de courir, réserve ta place.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#4C5A54]">
-                Yaaden est le service de covoiturage de DigiFind : à Conakry comme entre les villes de Guinée, les
-                passagers réservent une place dans une voiture qui va dans leur direction, avec un conducteur vérifié
-                et sa plaque affichée.
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#37443C]">
+                À Conakry et entre les villes : une place réservée, un conducteur vérifié, sa plaque affichée.
               </p>
-              <p className="mt-4 max-w-2xl leading-8 text-[#4C5A54]">
-                <strong className="text-[#073F35]">Statut réel : pilote.</strong> L&apos;application fonctionne et
-                est accessible en ligne ; les premiers conducteurs sont en recrutement sur les corridors de départ.
-                Elle n&apos;est pas encore sur l&apos;App Store ni Google Play.
+              <p className="mt-4 max-w-2xl leading-8 text-[#37443C]">
+                <strong className="text-[#092F29]">Pilote en cours.</strong> Application en ligne, premiers conducteurs en recrutement. Pas encore sur l&apos;App Store ni Google Play.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a href="https://yaaden.vercel.app/presentation.html" target="_blank" rel="noreferrer" className="btn-primary">
@@ -67,6 +63,12 @@ export default function YaadenPage() {
                 </a>
               </div>
             </div>
+            <figure className="mt-12">
+              <div className="photo-frame photo-shadow-forest aspect-[21/9] w-full">
+                <img src="/photos/prop-b-yaaden-1200.svg" width="1024" height="683" loading="eager" decoding="async" alt="Conducteur accueillant deux passagères à Conakry, collines et ville en arrière-plan" />
+              </div>
+              <figcaption className="photo-caption mt-4">Conakry — le point de rendez-vous, sans courir.</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -80,7 +82,7 @@ export default function YaadenPage() {
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">
                 Aux heures de pointe, se déplacer devient une course
               </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#4C5A54]">
+              <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
                 Certaines routes ont très peu de taxis, et tout le monde part dans la même direction au même moment.
                 Yaaden met en relation ces passagers avec les voitures qui font déjà le trajet.
               </p>
@@ -94,7 +96,7 @@ export default function YaadenPage() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-4 text-xl">{principe.title}</h3>
-                    <p className="mt-3 leading-7 text-[#4C5A54]">{principe.text}</p>
+                    <p className="mt-3 leading-7 text-[#37443C]">{principe.text}</p>
                   </article>
                 </Reveal>
               ))}
@@ -102,7 +104,7 @@ export default function YaadenPage() {
           </div>
         </section>
 
-        <section className="border-y border-[#E0D8C4] bg-[#FBF9F3] py-20">
+        <section className="border-y border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center gap-4">
@@ -116,7 +118,7 @@ export default function YaadenPage() {
                 <Reveal key={corridor.name} delay={index * 80} className="h-full">
                   <article className="card flex h-full flex-col p-7">
                     <h3 className="text-xl">{corridor.name}</h3>
-                    <p className="mt-3 leading-7 text-[#4C5A54]">{corridor.text}</p>
+                    <p className="mt-3 leading-7 text-[#37443C]">{corridor.text}</p>
                   </article>
                 </Reveal>
               ))}
@@ -124,17 +126,17 @@ export default function YaadenPage() {
           </div>
         </section>
 
-        <section className="bg-[#073F35] py-20">
+        <section className="bg-[#092F29] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-wrap items-center gap-4">
                 <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                 <p className="eyebrow-on-dark">Conducteurs</p>
               </div>
-              <h2 className="mt-5 max-w-2xl text-3xl !text-[#F4F1E9] sm:text-4xl">
+              <h2 className="mt-5 max-w-2xl text-3xl !text-[#F8F8F5] sm:text-4xl">
                 Vous faites déjà le trajet ? Partagez vos frais.
               </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-[#D6A783]">
+              <p className="mt-5 max-w-2xl leading-8 text-[#D9A97E]">
                 Les premiers conducteurs pilotes sont en recrutement. Vérification d&apos;identité sur WhatsApp, puis
                 publication de vos trajets et réservations de passagers sur votre route.
               </p>

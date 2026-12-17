@@ -41,7 +41,10 @@ export default function QuotePage() {
           eyebrow="Demande de devis"
           title="Décrivez le besoin,"
           accent="on propose le premier pas."
-          text="Dites ce que votre activité doit mieux gérer. Nous revenons avec une première étape simple, mesurable et adaptée à votre budget — développement sur mesure, intégration ou produit existant, selon ce qui sert vraiment votre métier."
+          text="Dites ce que votre activité doit mieux gérer. On propose une première étape adaptée à votre budget."
+          image="/photos/prop-b-documents-1200.svg"
+          imageAlt="Professionnelle numérisant des dossiers dans un bureau"
+          caption="Un premier pas simple et mesurable."
         />
 
         <section className="py-20">
@@ -51,7 +54,7 @@ export default function QuotePage() {
               <Reveal>
                 <FormStatus kind="quote" className="card p-7 sm:p-9">
                   <h2>Votre demande</h2>
-                  <p className="mt-3 leading-7 text-[#4C5A54]">
+                  <p className="mt-3 leading-7 text-[#37443C]">
                     Les champs marqués par le formulaire sont les seuls
                     indispensables ; le reste nous aide à vous répondre plus
                     justement.
@@ -183,7 +186,7 @@ export default function QuotePage() {
               {/* Comment ça se passe */}
               <Reveal delay={120}>
                 <aside className="space-y-6">
-                  <div className="rounded-2xl border border-[#E0D8C4] bg-[#FBF9F3] p-7 sm:p-8">
+                  <div className="rounded-2xl border border-[#092F29]/40 bg-[#F8F8F5] p-7 sm:p-8">
                     <p className="eyebrow">Comment ça se passe</p>
                     <ol className="mt-6 space-y-6">
                       {etapes.map((etape) => (
@@ -193,7 +196,7 @@ export default function QuotePage() {
                           </span>
                           <div>
                             <h3>{etape.titre}</h3>
-                            <p className="mt-1 leading-7 text-[#4C5A54]">
+                            <p className="mt-1 leading-7 text-[#37443C]">
                               {etape.texte}
                             </p>
                           </div>
@@ -202,9 +205,9 @@ export default function QuotePage() {
                     </ol>
                   </div>
 
-                  <div className="rounded-2xl bg-[#073F35] p-7 sm:p-8">
-                    <h3 className="!text-[#F4F1E9]">Vous préférez en parler ?</h3>
-                    <p className="mt-3 leading-7 text-[#F4F1E9]/85">
+                  <div className="rounded-2xl bg-[#092F29] p-7 sm:p-8">
+                    <h3 className="!text-[#F8F8F5]">Vous préférez en parler ?</h3>
+                    <p className="mt-3 leading-7 text-[#F8F8F5]/85">
                       Écrivez-nous sur WhatsApp, du lundi au vendredi, depuis
                       Conakry.
                     </p>

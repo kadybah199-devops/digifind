@@ -102,7 +102,10 @@ export default function SolutionsSurMesurePage() {
           eyebrow="DigiFind Solutions"
           title="Un outil construit autour de"
           accent="votre métier."
-          text="Éditeur de solutions numériques métier, DigiFind développe aussi des applications spécifiques, intègre vos outils existants et accompagne leur déploiement. Le point de départ n'est jamais la technologie : c'est votre activité, vos contraintes et votre budget."
+          text="Applications spécifiques, intégration de vos outils, déploiement accompagné. Le point de départ : votre activité."
+          image="/photos/prop-b-documents-1200.svg"
+          imageAlt="Professionnelle numérisant des dossiers dans un bureau"
+          caption="Construit autour de vos processus."
         />
 
         {/* Trois façons de travailler */}
@@ -116,7 +119,7 @@ export default function SolutionsSurMesurePage() {
               <h2 className="mt-6 max-w-2xl">
                 Trois façons de répondre à un besoin métier
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#4C5A54]">
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#37443C]">
                 Selon votre situation, la bonne réponse n'est pas toujours un
                 développement. Parfois, connecter ce que vous avez déjà suffit.
                 Parfois, il faut construire. Nous vous disons laquelle, et
@@ -132,14 +135,14 @@ export default function SolutionsSurMesurePage() {
                       {offre.numero}
                     </span>
                     <h3 className="mt-5">{offre.titre}</h3>
-                    <p className="mt-3 leading-7 text-[#4C5A54]">{offre.texte}</p>
-                    <ul className="mt-5 space-y-2 border-t border-[#E0D8C4] pt-5">
+                    <p className="mt-3 leading-7 text-[#37443C]">{offre.texte}</p>
+                    <ul className="mt-5 space-y-2 border-t border-[#092F29]/40 pt-5">
                       {offre.points.map((point) => (
                         <li
                           key={point}
-                          className="font-ui flex gap-2 text-sm leading-6 text-[#202C29]"
+                          className="font-ui flex gap-2 text-sm leading-6 text-[#202A26]"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8734D]" aria-hidden="true" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C78C5B]" aria-hidden="true" />
                           {point}
                         </li>
                       ))}
@@ -152,7 +155,7 @@ export default function SolutionsSurMesurePage() {
         </section>
 
         {/* Méthode */}
-        <section className="border-y border-[#E0D8C4] bg-[#FBF9F3] py-20">
+        <section className="border-y border-[#092F29]/40 bg-[#F8F8F5] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
               <Reveal>
@@ -164,13 +167,13 @@ export default function SolutionsSurMesurePage() {
                   <h2 className="mt-6">
                     Commencer par le métier, finir par la mesure
                   </h2>
-                  <p className="mt-5 text-lg leading-8 text-[#4C5A54]">
+                  <p className="mt-5 text-lg leading-8 text-[#37443C]">
                     Trois principes guident chaque projet : partir du besoin
                     métier, choisir une technologie adaptée au budget, mesurer
                     les résultats. La méthode ci-contre les met en pratique,
                     étape par étape.
                   </p>
-                  <p className="signature mt-8 text-xl text-[#087F68]">
+                  <p className="signature mt-8 text-xl text-[#116B53]">
                     « La technologie au service de votre métier. »
                   </p>
                 </div>
@@ -179,13 +182,13 @@ export default function SolutionsSurMesurePage() {
               <ol className="space-y-0">
                 {methode.map((etape, index) => (
                   <Reveal key={etape.numero} delay={index * 80}>
-                    <li className="flex gap-6 border-b border-[#E0D8C4] py-7 first:pt-0 last:border-b-0 last:pb-0">
+                    <li className="flex gap-6 border-b border-[#092F29]/40 py-7 first:pt-0 last:border-b-0 last:pb-0">
                       <span className="num-copper shrink-0 text-4xl" aria-hidden="true">
                         {etape.numero}
                       </span>
                       <div>
                         <h3>{etape.titre}</h3>
-                        <p className="mt-2 leading-7 text-[#4C5A54]">{etape.texte}</p>
+                        <p className="mt-2 leading-7 text-[#37443C]">{etape.texte}</p>
                       </div>
                     </li>
                   </Reveal>
@@ -206,7 +209,7 @@ export default function SolutionsSurMesurePage() {
               <h2 className="mt-6 max-w-2xl">
                 Le sur-mesure n'est pas toujours la bonne réponse
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#4C5A54]">
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#37443C]">
                 Développer coûte plus cher qu'adopter. Voici comment nous
                 tranchons, avec vous, avant tout engagement.
               </p>
@@ -218,8 +221,8 @@ export default function SolutionsSurMesurePage() {
                   <h3>Le sur-mesure est pertinent quand…</h3>
                   <ul className="mt-6 space-y-4">
                     {surMesurePertinent.map((item) => (
-                      <li key={item} className="flex gap-3 leading-7 text-[#4C5A54]">
-                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#087F68]" aria-hidden="true" />
+                      <li key={item} className="flex gap-3 leading-7 text-[#37443C]">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#116B53]" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
@@ -228,19 +231,19 @@ export default function SolutionsSurMesurePage() {
               </Reveal>
 
               <Reveal delay={120} className="h-full">
-                <article className="h-full rounded-2xl bg-[#073F35] p-7 sm:p-9">
-                  <h3 className="!text-[#F4F1E9]">
+                <article className="h-full rounded-2xl bg-[#092F29] p-7 sm:p-9">
+                  <h3 className="!text-[#F8F8F5]">
                     Un produit existant vaut mieux quand…
                   </h3>
                   <ul className="mt-6 space-y-4">
                     {produitExistantMieux.map((item) => (
-                      <li key={item} className="flex gap-3 leading-7 text-[#F4F1E9]/85">
-                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D6A783]" aria-hidden="true" />
+                      <li key={item} className="flex gap-3 leading-7 text-[#F8F8F5]/85">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9A97E]" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 border-t border-[#F4F1E9]/20 pt-5 leading-7 text-[#F4F1E9]/85">
+                  <p className="mt-6 border-t border-[#F8F8F5]/20 pt-5 leading-7 text-[#F8F8F5]/85">
                     Dans ce cas, notre travail consiste à vous aider à choisir,
                     intégrer et déployer le bon produit — pas à vous vendre un
                     développement inutile.
@@ -255,13 +258,13 @@ export default function SolutionsSurMesurePage() {
         <section className="pb-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="rounded-2xl bg-[#073F35] px-6 py-12 sm:px-12">
+              <div className="rounded-2xl bg-[#092F29] px-6 py-12 sm:px-12">
                 <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
                   <div className="max-w-2xl">
-                    <h2 className="!text-[#F4F1E9]">
+                    <h2 className="!text-[#F8F8F5]">
                       Vous recherchez un outil adapté à votre activité ?
                     </h2>
-                    <p className="mt-4 text-lg leading-8 text-[#F4F1E9]/85">
+                    <p className="mt-4 text-lg leading-8 text-[#F8F8F5]/85">
                       Décrivez votre besoin : nous revenons avec une première
                       étape simple, adaptée à votre budget, et nous vous
                       disons franchement si le sur-mesure est justifié.
