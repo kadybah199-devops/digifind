@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { DigifindAssistant } from "@/components/assistant/digifind-assistant";
+import { WhatsAppFloat } from "@/components/interactive/motion-v3";
 
 /* Proposition B affinée : Fraunces (titres éditoriaux fins, italique),
    Manrope (corps sobre), IBM Plex Mono (annotations discrètes). */
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <WhatsAppFloat />
         <DigifindAssistant />
       </body>
     </html>

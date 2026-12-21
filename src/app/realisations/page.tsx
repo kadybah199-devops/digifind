@@ -108,6 +108,55 @@ export default function RealisationsPage() {
           </div>
 
           <Reveal>
+            <article className="mt-16 grid items-start gap-8 lg:grid-cols-2">
+              <div>
+                <span className="maquette-tag">Exemple chiffré — illustratif</span>
+                <h2 className="mt-4 text-2xl">À quoi ressemble un gain mesuré ?</h2>
+                <p className="mt-5 leading-7 text-[#37443C]">
+                  Voici un <strong className="text-[#092F29]">exemple fictif</strong>, construit pour montrer
+                  comment nous mesurons — ce n&apos;est pas le résultat d&apos;un client. Une PME de services
+                  qui reçoit 40 demandes de devis par mois sur WhatsApp et en relance la moitié
+                  à la mémoire : avec un registre unique et des relances préparées, l&apos;objectif
+                  suivi serait de relancer 100 % des devis en attente à J+3.
+                </p>
+                <dl className="mt-6 grid grid-cols-3 gap-4 text-center">
+                  <div className="card p-4">
+                    <dt className="coord text-[#37443C]">Devis / mois</dt>
+                    <dd className="mt-2 text-3xl font-semibold text-[#092F29]">40</dd>
+                  </div>
+                  <div className="card p-4">
+                    <dt className="coord text-[#37443C]">Relancés avant</dt>
+                    <dd className="mt-2 text-3xl font-semibold text-[#092F29]">~50 %</dd>
+                  </div>
+                  <div className="card p-4">
+                    <dt className="coord text-[#37443C]">Objectif suivi</dt>
+                    <dd className="mt-2 text-3xl font-semibold text-[#116B53]">100 %</dd>
+                  </div>
+                </dl>
+                <p className="mt-4 text-sm italic leading-6 text-[#4A5750]">
+                  Chiffres d&apos;exemple, annoncés comme tels. Chez vous, les indicateurs sont
+                  définis dès le diagnostic et mesurés avant / après.
+                </p>
+              </div>
+              <div className="card service-card p-8">
+                <span className="maquette-tag">Diagnostic gratuit</span>
+                <h2 className="mt-4 text-2xl">Le diagnostic gratuit de votre PME</h2>
+                <p className="mt-4 leading-7 text-[#37443C]">
+                  Nous regardons vos processus réels — devis, documents, paiements, équipes —
+                  et nous vous remettons des recommandations classées par impact et par coût.
+                  Sans engagement : vous décidez ensuite, en connaissance de cause.
+                </p>
+                <Link href="/contact?objet=Diagnostic%20num%C3%A9rique" className="btn-primary mt-7">
+                  Demander le diagnostic gratuit <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
+                </Link>
+                <p className="mt-4 text-sm leading-6 text-[#4A5750]">
+                  Ou écrivez-nous sur WhatsApp au +224 610 00 75 61.
+                </p>
+              </div>
+            </article>
+          </Reveal>
+
+          <Reveal>
             <div className="mt-16 rounded-2xl bg-[#E9EFEA] p-8 text-center sm:p-12">
               <h2>Votre organisation pourrait être la prochaine étude de cas.</h2>
               <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#37443C]">

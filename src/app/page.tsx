@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FolderSync, GraduationCap, Workflow } from "lucide-react";
+import { DemoMsp, DemoSiteOps, GpsCounter, HeroTitleWords, Parcours } from "@/components/interactive/motion-v3";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { HeroBackground } from "@/components/interactive/hero-media";
 import { Reveal } from "@/components/interactive/reveal";
-import { PilotBadge, ProductMockup, StatusBadge, pilotContactHref, products } from "@/components/products";
+import { PilotBadge, StatusBadge, pilotContactHref, products } from "@/components/products";
 
 export const metadata: Metadata = {
   title: "Transformation numérique des entreprises en Guinée",
@@ -23,10 +24,10 @@ export const metadata: Metadata = {
    les pages internes restent celles de la branche refonte-radicale. */
 
 const domaines = [
-  { num: "01", title: "Conseil & stratégie", desc: "Diagnostic. Audit. Feuille de route.", href: "/expertises", tag: "Disponible" },
-  { num: "02", title: "Digitalisation & intégration", desc: "Processus et documents connectés.", href: "/expertises", tag: "Disponible" },
-  { num: "03", title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent.", href: "/expertises", tag: "Disponible" },
-  { num: "04", title: "Formation & accompagnement", desc: "Vos équipes deviennent autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
+  { num: "01", icon: Compass, title: "Conseil & stratégie", desc: "Diagnostic. Audit. Feuille de route.", href: "/expertises", tag: "Disponible" },
+  { num: "02", icon: FolderSync, title: "Digitalisation & intégration", desc: "Processus et documents connectés.", href: "/expertises", tag: "Disponible" },
+  { num: "03", icon: Workflow, title: "Automatisation & IA", desc: "Les tâches répétitives disparaissent.", href: "/expertises", tag: "Disponible" },
+  { num: "04", icon: GraduationCap, title: "Formation & accompagnement", desc: "Vos équipes deviennent autonomes.", href: "/expertises", tag: "Academy — ouverture à venir" },
 ];
 
 const methode = [
@@ -51,7 +52,7 @@ export default function HomePage() {
           <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-32 pt-36 sm:px-6 lg:px-10 lg:pb-40">
             <div className="coord flex flex-wrap items-center justify-between gap-3 text-[#E9EFEA]">
               <span className="hero-text-shadow">Ingénierie numérique — Guinée</span>
-              <span className="hidden sm:block">9.6412° N / 13.5784° O</span>
+              <GpsCounter />
             </div>
 
             <div className="mt-10">
@@ -61,15 +62,7 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="hero-text-shadow mt-7 leading-[0.98] text-[#F8F8F5]"
-              style={{ fontSize: "clamp(3rem, 10.5vw, 9.5rem)" }}>
-              <span className="hero-line"><span>Vos opérations</span></span>
-              <span className="hero-line">
-                <span style={{ animationDelay: ".14s" }}>
-                  méritent <em className="accent-italic-light">mieux.</em>
-                </span>
-              </span>
-            </h1>
+            <HeroTitleWords />
 
             <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <p className="hero-text-shadow max-w-xl text-xl leading-8 text-[#F8F8F5]">
@@ -153,7 +146,7 @@ export default function HomePage() {
                 {domaines.map((d, i) => (
                   <Reveal key={d.num} delay={i * 70}>
                     <Link href={d.href} className="index-row grid-cols-[auto_1fr_auto] sm:grid-cols-[70px_1fr_auto_36px]">
-                      <span className="index-num text-lg">{d.num}</span>
+                      <span className="index-num flex items-center gap-3 text-lg">{d.num}<span className="icon-anchor-small service-icon" aria-hidden="true"><d.icon className="h-5 w-5" /></span></span>
                       <span className="min-w-0">
                         <span className="index-title block break-words text-[1.6rem] leading-[1.1] sm:text-[2.05rem]">{d.title}</span>
                         <span className="index-desc mt-2 block max-w-xl text-[15px]">{d.desc}</span>
@@ -201,11 +194,7 @@ export default function HomePage() {
                   <p className="coord mt-3 text-[#9A6A3F]">{msp.sector}</p>
                   <p className="mt-4 text-lg leading-8 text-[#37443C]">{msp.promise}</p>
                   <div className="mt-7">
-                    <ProductMockup title={msp.name} rows={[
-                      { label: "Contrat de maintenance — Client A", state: "Actif" },
-                      { label: "Intervention incluse ou facturable", state: "À qualifier" },
-                      { label: "Rentabilité par client", state: "Suivie" },
-                    ]} />
+                    <DemoMsp />
                   </div>
                   <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                     <Link href={pilotContactHref(msp)} className="btn-tertiary">{msp.pilotCta}</Link>
@@ -226,11 +215,7 @@ export default function HomePage() {
                   <p className="coord mt-3 text-[#9A6A3F]">{siteops.sector}</p>
                   <p className="mt-4 text-lg leading-8 text-[#37443C]">{siteops.promise}</p>
                   <div className="mt-7">
-                    <ProductMockup title={siteops.name} rows={[
-                      { label: "Site de Kaloum — équipe du matin", state: "En cours" },
-                      { label: "Preuve d'exécution photo", state: "Reçue" },
-                      { label: "Rapport client hebdomadaire", state: "Prêt" },
-                    ]} />
+                    <DemoSiteOps />
                   </div>
                   <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                     <Link href={pilotContactHref(siteops)} className="btn-tertiary">{siteops.pilotCta}</Link>
@@ -257,7 +242,11 @@ export default function HomePage() {
                     <span className="index-title text-3xl !text-[#F8F8F5] sm:text-4xl">Yaaden</span>
                     <StatusBadge status="pilote" label="Pilote · Premiers conducteurs en recrutement" />
                   </span>
-                  <span className="mt-2 block max-w-xl text-[15px] text-[#C9D8CE]">{yaaden.promise}</span>
+                  <span className="mt-2 block max-w-xl text-[15px] text-[#C9D8CE]">
+                    Yaaden est l&apos;application de covoiturage développée par DigiFind pour la Guinée :
+                    réservez votre place, conducteur vérifié, plaque affichée. Elle est en pilote,
+                    premiers conducteurs en recrutement.
+                  </span>
                 </span>
                 <ArrowUpRight aria-hidden="true" className="h-10 w-10 shrink-0 text-[#C78C5B] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
@@ -276,17 +265,7 @@ export default function HomePage() {
                     Un parcours, <em className="accent-italic">pas un catalogue</em>
                   </h2>
                 </Reveal>
-                <div className="mt-12 grid gap-10 sm:grid-cols-2">
-                  {methode.map((m, i) => (
-                    <Reveal key={m.num} delay={i * 90} className={i % 2 === 1 ? "sm:mt-10" : ""}>
-                      <div className="border-l-2 border-[#092F29] pl-5">
-                        <span className="ghost-num block text-6xl" aria-hidden="true">{m.num}</span>
-                        <h3 className="mt-3 text-2xl">{m.step}</h3>
-                        <p className="mt-2 max-w-[260px] text-[15px] text-[#37443C]">{m.desc}</p>
-                      </div>
-                    </Reveal>
-                  ))}
-                </div>
+                <Parcours steps={methode} />
               </div>
               <Reveal className="lg:col-span-5 lg:mt-32" delay={140}>
                 <figure>
@@ -327,11 +306,60 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── PILOTE ET PRIX, EN TOUTE CLARTÉ ── */}
+        <section className="bg-[#F8F8F5]" aria-labelledby="pilote-prix">
+          <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+            <Reveal>
+              <p className="eyebrow">05 — Pilote et prix</p>
+              <h2 id="pilote-prix" className="mt-6 max-w-3xl">
+                Rejoindre un pilote, <em className="accent-italic">en toute clarté</em>
+              </h2>
+            </Reveal>
+            <div className="mt-14 grid gap-6 lg:grid-cols-2">
+              <Reveal className="h-full">
+                <article className="card service-card h-full p-8">
+                  <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
+                  <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
+                    <li><strong className="text-[#092F29]">Accès en avant-première</strong> au logiciel, pendant sa conception.</li>
+                    <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
+                    <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
+                  </ul>
+                  <p className="mt-5 leading-7 text-[#37443C]">
+                    Les conditions du pilote vous sont présentées avant toute candidature,
+                    sans engagement caché.
+                  </p>
+                  <Link href="/logiciels" className="btn-tertiary mt-6">
+                    Voir les pilotes ouverts <span className="btn-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </Reveal>
+              <Reveal delay={120} className="h-full">
+                <article className="card service-card h-full p-8">
+                  <h3 className="text-2xl">Des prix annoncés, pas de surprise</h3>
+                  <p className="mt-5 leading-7 text-[#37443C]">
+                    PaySuivi, notre suivi des paiements pour écoles, vendeurs WhatsApp et PME,
+                    est disponible en lancement : <strong className="text-[#092F29]">Vendeur 45 000 GNF</strong>,{" "}
+                    <strong className="text-[#092F29]">PME 125 000 GNF</strong>,{" "}
+                    <strong className="text-[#092F29]">École 175 000 GNF</strong>.
+                  </p>
+                  <p className="mt-4 leading-7 text-[#37443C]">
+                    Pour les services : devis gratuit, prix annoncé avant de commencer,
+                    délai écrit dans le devis.
+                  </p>
+                  <Link href="/contact" className="btn-tertiary mt-6">
+                    Demander un devis gratuit <span className="btn-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* ── CONCLUSION FORTE ── */}
         <section className="relative overflow-hidden bg-[#092F29] text-[#F8F8F5]" aria-labelledby="conclusion">
           <div className="relative mx-auto max-w-[1400px] px-4 py-28 sm:px-6 lg:px-10 lg:py-40">
             <Reveal>
-              <p className="eyebrow eyebrow-on-dark">05 — À vous</p>
+              <p className="eyebrow eyebrow-on-dark">06 — À vous</p>
               <h2 id="conclusion" className="mt-8 leading-[1.0] text-[#F8F8F5]"
                 style={{ fontSize: "clamp(2.6rem, 8vw, 7rem)" }}>
                 Simplifions votre<br />manière de <em className="accent-italic-light">travailler.</em>

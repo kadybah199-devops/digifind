@@ -159,3 +159,44 @@ export function ProductMockup({ title, rows }: { title: string; rows: { label: s
     </figure>
   );
 }
+
+/* Ce que reçoit une organisation qui rejoint un pilote.
+   Volontairement sans promesse de gratuité, de durée ni
+   d'engagement : ces conditions sont présentées avant candidature. */
+export function PilotInfo({ productName }: { productName: string }) {
+  return (
+    <section className="bg-[#E9EFEA] py-20" aria-labelledby="pilote-info">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="eyebrow">Programme pilote</p>
+        <h2 id="pilote-info" className="mt-5 max-w-2xl text-3xl sm:text-4xl">
+          Ce que reçoit une organisation qui rejoint le pilote {productName}
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "Accès en avant-première",
+              text: "Vous utilisez le logiciel pendant sa conception, sur vos cas réels, avant son ouverture commerciale.",
+            },
+            {
+              title: "Accompagnement direct",
+              text: "L'équipe DigiFind vous accompagne directement : paramétrage, prise en main, ajustements à votre métier.",
+            },
+            {
+              title: "Votre retour façonne le produit",
+              text: "Vos retours d'expérience sont recueillis et orientent les priorités de développement.",
+            },
+          ].map((item) => (
+            <article key={item.title} className="card service-card h-full p-7">
+              <h3 className="text-xl">{item.title}</h3>
+              <p className="mt-3 leading-7 text-[#37443C]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 max-w-3xl leading-8 text-[#37443C]">
+          Les conditions du pilote — durée, éventuelle participation, engagement — vous sont
+          présentées en toute transparence avant toute candidature. Aucun engagement caché.
+        </p>
+      </div>
+    </section>
+  );
+}

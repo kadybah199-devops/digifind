@@ -60,10 +60,10 @@ export default function LogicielsPage() {
                 Trois produits, trois statuts réels, <span className="signature text-[#116B53]">en toute transparence.</span>
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
-                Soyons clairs dès le départ : <strong className="text-[#092F29]">aucun logiciel DigiFind n&apos;est encore commercialisé</strong>.
-                DigiFind MSP et SiteOps sont en développement ; Yaaden, notre service de covoiturage, fonctionne déjà
-                en pilote avec ses premiers conducteurs en recrutement. Nous présentons ici les problèmes visés et
-                l&apos;avancement réel de chacun.
+                Soyons clairs dès le départ : DigiFind MSP et SiteOps sont en développement,
+                programme pilote ouvert. Yaaden est l&apos;application de covoiturage développée
+                par DigiFind pour la Guinée ; elle est en pilote, premiers conducteurs en
+                recrutement. Nous présentons ici les problèmes visés et l&apos;avancement réel de chacun.
               </p>
             </Reveal>
 
@@ -110,6 +110,54 @@ export default function LogicielsPage() {
                 premiers conducteurs sont en recrutement.
               </p>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="py-20" aria-labelledby="prix-pilote">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="flex items-center gap-4">
+                <span className="rule-copper" aria-hidden="true" />
+                <p className="eyebrow">Prix et pilote</p>
+              </div>
+              <h2 id="prix-pilote" className="mt-5 max-w-2xl text-3xl sm:text-4xl">
+                Des prix annoncés, un pilote en toute clarté
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+              <Reveal className="h-full">
+                <article className="card service-card h-full p-8">
+                  <h3 className="text-2xl">PaySuivi, disponible en lancement</h3>
+                  <p className="mt-4 leading-8 text-[#37443C]">
+                    Notre suivi des paiements pour écoles privées, vendeurs WhatsApp et PME :
+                    qui vous doit encore, qui a payé, qui relancer, avec reçus.
+                  </p>
+                  <ul className="mt-5 space-y-2.5 leading-7 text-[#37443C]">
+                    <li><strong className="text-[#092F29]">Vendeur : 45 000 GNF</strong></li>
+                    <li><strong className="text-[#092F29]">PME : 125 000 GNF</strong></li>
+                    <li><strong className="text-[#092F29]">École : 175 000 GNF</strong></li>
+                  </ul>
+                  <p className="mt-5 leading-7 text-[#37443C]">
+                    Pour les services et le sur-mesure : devis gratuit, prix annoncé
+                    avant de commencer, délai écrit dans le devis.
+                  </p>
+                </article>
+              </Reveal>
+              <Reveal delay={120} className="h-full">
+                <article className="card service-card h-full p-8">
+                  <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
+                  <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
+                    <li><strong className="text-[#092F29]">Accès en avant-première</strong> au logiciel, pendant sa conception.</li>
+                    <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
+                    <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
+                  </ul>
+                  <p className="mt-5 leading-7 text-[#37443C]">
+                    Les conditions du pilote — durée, éventuelle participation, engagement —
+                    vous sont présentées avant toute candidature. Aucun engagement caché.
+                  </p>
+                </article>
+              </Reveal>
+            </div>
           </div>
         </section>
 

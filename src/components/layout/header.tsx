@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { Magnetic } from "@/components/interactive/motion-v3";
 
 /* Menu intégré à la bannière : sur l'accueil, il flotte en transparence
    par-dessus la vidéo plein écran, puis se pose en barre ivoire arrondie
@@ -81,13 +82,15 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-[#C78C5B] px-5 py-3 text-[15px] font-semibold text-[#092F29] shadow-[0_12px_30px_-10px_rgba(199,140,91,.9)] transition hover:bg-[#D9A97E]"
-          >
-            Parlons de votre projet
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          <Magnetic>
+            <Link
+              href="/contact"
+              className="ml-2 inline-flex items-center gap-2 rounded-full bg-[#C78C5B] px-5 py-3 text-[15px] font-semibold text-[#092F29] shadow-[0_12px_30px_-10px_rgba(199,140,91,.9)] transition hover:bg-[#D9A97E]"
+            >
+              Parlons de votre projet
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </Magnetic>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
