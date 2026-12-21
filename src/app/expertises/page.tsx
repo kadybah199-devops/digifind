@@ -78,8 +78,8 @@ export default function ExpertisesPage() {
           <div className="grid gap-5 md:grid-cols-2">
             {expertises.map((e, i) => (
               <Reveal key={e.title} delay={(i % 2) * 80}>
-                <article className="card card-hover h-full p-7">
-                  <span className="icon-anchor"><e.icon aria-hidden="true" className="h-6 w-6" /></span>
+                <article className="card card-hover service-card h-full p-7">
+                  <span className="icon-anchor service-icon"><e.icon aria-hidden="true" className="h-6 w-6" /></span>
                   <h2 className="mt-5 text-xl">{e.title}</h2>
                   <p className="mt-2.5 leading-7 text-[#37443C]">{e.text}</p>
                   <ul className="mt-4 space-y-1.5">
@@ -101,6 +101,8 @@ export default function ExpertisesPage() {
               <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#D7E3DA]">
                 Par un diagnostic. Nous regardons vos processus réels, puis nous vous
                 recommandons uniquement ce qui sert votre métier, au bon coût.
+                Le devis est gratuit, le prix est annoncé avant de commencer,
+                et le délai est écrit dans le devis.
               </p>
               <Link href="/contact?objet=Diagnostic%20num%C3%A9rique" className="btn-on-dark mt-7">
                 Demander un diagnostic <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />

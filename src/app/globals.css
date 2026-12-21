@@ -494,3 +494,175 @@ h2 { line-height: 1.1; }
 @media (prefers-reduced-motion: reduce) {
   .overlap-block:hover, .index-row:hover, .card-hover:hover { transform: none; }
 }
+
+/* ============================================================
+   Motion design v3 (21 déc. 2026, demande de Shahid).
+   Transform et opacity uniquement. Budget léger, aucun
+   Framer Motion / Lottie : CSS + JS maison.
+   ============================================================ */
+
+/* Hero : titre mot par mot */
+.hero-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero-word {
+  display: inline-block; transform: translateY(112%); opacity: 0;
+  animation: hero-word-up .9s cubic-bezier(.16,.84,.24,1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes hero-word-up { to { transform: translateY(0); opacity: 1; } }
+
+/* Badge pilote : point qui pulse (renforcé, anneau) */
+.pilot-live-badge .dot { position: relative; }
+.pilot-live-badge .dot::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 999px;
+  border: 2px solid rgba(9,47,41,.55);
+  animation: pilot-ring 1.8s ease-out infinite;
+}
+@keyframes pilot-ring {
+  0% { transform: scale(.55); opacity: .9; }
+  70%, 100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* Parcours : ligne qui se dessine, étapes qui s'allument */
+.parcours-line-h {
+  display: none; position: absolute; left: 0; right: 0; top: 7px; height: 2px;
+  background: rgba(9,47,41,.14); border-radius: 999px; overflow: hidden;
+}
+.parcours-line-fill {
+  height: 100%; width: 100%; background: var(--copper);
+  transform-origin: 0 50%; transform: scaleX(0);
+  will-change: transform;
+}
+.parcours-line-v {
+  position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
+  background: rgba(9,47,41,.14); border-radius: 999px; overflow: hidden;
+}
+.parcours-line-fill-v {
+  width: 100%; height: 100%; background: var(--copper);
+  transform-origin: 50% 0; transform: scaleY(0);
+  will-change: transform;
+}
+@media (min-width: 1024px) {
+  .parcours-line-h { display: block; }
+  .parcours-line-v { display: none; }
+}
+.parcours-step {
+  position: relative; padding-left: 2rem; opacity: .45;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+@media (min-width: 1024px) {
+  .parcours-step { padding-left: 0; padding-top: 2rem; }
+}
+.parcours-step.is-lit { opacity: 1; transform: none; }
+.parcours-dot {
+  position: absolute; left: 0; top: 0; width: 16px; height: 16px;
+  border-radius: 999px; background: var(--ivory);
+  border: 2px solid rgba(9,47,41,.3);
+  transition: transform .45s ease, opacity .45s ease;
+  opacity: .6;
+}
+.parcours-step.is-lit .parcours-dot {
+  background: var(--copper); border-color: var(--copper);
+  transform: scale(1.25); opacity: 1;
+  box-shadow: 0 0 0 6px rgba(199,140,91,.22);
+}
+
+/* Démos animées MSP / SiteOps (maquettes, valeurs d'exemple) */
+.demo-row { opacity: 0; transform: translateY(14px); }
+.demo-anim.is-running .demo-row { animation: demo-row-in 6.4s ease infinite; }
+@keyframes demo-row-in {
+  0% { opacity: 0; transform: translateY(14px); }
+  6%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.demo-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px; flex: none;
+  background: var(--emerald); opacity: 0; transform: scale(.4);
+}
+.demo-anim.is-running .demo-check { animation: demo-check-in 6.4s ease infinite; }
+@keyframes demo-check-in {
+  0%, 4% { opacity: 0; transform: scale(.4); }
+  10%, 88% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(.6); }
+}
+.demo-check-path { stroke-dasharray: 16; stroke-dashoffset: 16; }
+.demo-anim.is-running .demo-check-path { animation: demo-check-draw 6.4s ease infinite; }
+@keyframes demo-check-draw {
+  0%, 6% { stroke-dashoffset: 16; }
+  14%, 100% { stroke-dashoffset: 0; }
+}
+.demo-photo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: .8rem; flex: none;
+  background: var(--sage); border: 1px solid rgba(17,107,83,.35);
+  transform: rotate(-4deg);
+}
+.demo-report-bar {
+  display: inline-block; width: 120px; height: 8px; border-radius: 999px;
+  background: rgba(9,47,41,.12); overflow: hidden; flex: none;
+}
+.demo-report-fill {
+  display: block; height: 100%; width: 100%; background: var(--emerald);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+.demo-anim.is-running .demo-report-fill { animation: demo-report 6.4s ease infinite; }
+@keyframes demo-report {
+  0%, 58% { transform: scaleX(0); }
+  72%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+/* Cartes de services : relief + icône SVG animée au survol */
+.service-card { transition: transform .35s ease, box-shadow .35s ease; will-change: transform; }
+.service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lift); }
+.service-icon svg { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.service-card:hover .service-icon svg { transform: translateY(-3px) rotate(-6deg) scale(1.12); }
+.index-row .service-icon { transition: transform .35s ease, opacity .35s ease; }
+.index-row:hover .service-icon { transform: translateY(-3px) rotate(-6deg) scale(1.1); }
+
+/* Bouton magnétique */
+.magnetic { transition: transform .35s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.magnetic:hover { transition: transform .12s ease-out; }
+
+/* WhatsApp flottant discret, bas gauche */
+.whatsapp-float {
+  position: fixed; left: 1.1rem; bottom: 1.1rem; z-index: 50;
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1rem .7rem .8rem; border-radius: 999px;
+  background: rgba(9,47,41,.92); color: #F8F8F5;
+  font-size: .88rem; font-weight: 600;
+  box-shadow: 0 16px 40px -14px rgba(9,47,41,.65);
+  opacity: 0; transform: translateY(16px);
+  animation: whatsapp-in .7s ease .9s forwards;
+  transition: transform .25s ease, background-color .25s ease;
+}
+.whatsapp-float:hover { background: var(--emerald); transform: translateY(-2px); }
+@keyframes whatsapp-in { to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .whatsapp-float { padding: .8rem; }
+  .whatsapp-float-label { display: none; }
+}
+
+/* Transitions entre pages : fondu doux (template.tsx) */
+.page-fade { animation: page-fade .45s ease both; }
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word { transform: none; opacity: 1; animation: none; }
+  .pilot-live-badge .dot::after { animation: none; opacity: 0; }
+  .parcours-step { opacity: 1; transform: none; transition: none; }
+  .parcours-line-fill { transform: scaleX(1) !important; }
+  .parcours-line-fill-v { transform: scaleY(1) !important; }
+  .demo-row, .demo-check { opacity: 1; transform: none; animation: none !important; }
+  .demo-check-path { stroke-dashoffset: 0; animation: none !important; }
+  .demo-report-fill { transform: scaleX(1); animation: none !important; }
+  .service-card:hover, .index-row:hover .service-icon,
+  .service-card:hover .service-icon svg { transform: none; }
+  .magnetic { transition: none; }
+  .whatsapp-float { opacity: 1; transform: none; animation: none; }
+  .page-fade { animation: none; }
+}

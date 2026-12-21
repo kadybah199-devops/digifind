@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Reveal } from "@/components/interactive/reveal";
-import { PilotBadge, ProductMockup, pilotContactHref, pilotWhatsappHref, products } from "@/components/products";
+import { PilotBadge, ProductMockup, pilotContactHref, pilotWhatsappHref, products, PilotInfo } from "@/components/products";
 
 export const metadata = {
   title: "DigiFind MSP — Logiciel de gestion des interventions en Guinée",
@@ -232,6 +232,8 @@ export default function MspPage() {
             </div>
           </div>
         </section>
+
+        <PilotInfo productName="DigiFind MSP" />
 
         <section className="bg-[#092F29] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
