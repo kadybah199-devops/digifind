@@ -276,7 +276,7 @@ export function DemoMsp() {
       <DemoShell
         title="DigiFind MSP"
         running={inView}
-        caption="Maquette animée, valeurs d'exemple — le produit est en développement, ceci n'est pas une capture d'écran."
+        caption="Maquette animée, valeurs d'exemple — illustration du parcours, ceci n'est pas une capture d'écran."
       >
         <DemoRow label="Contrat de maintenance — Client A (exemple)" state="Actif" delay={0.1} check />
         <DemoRow label="Intervention : incluse ou facturable ?" state="Qualifiée" delay={1.4} check />
@@ -314,7 +314,7 @@ export function DemoSiteOps() {
       <DemoShell
         title="DigiFind SiteOps"
         running={inView}
-        caption="Maquette animée, valeurs d'exemple — le produit est en développement, ceci n'est pas une capture d'écran."
+        caption="Maquette animée, valeurs d'exemple — illustration du parcours, ceci n'est pas une capture d'écran."
       >
         <DemoRow label="Site de Kaloum — équipe du matin (exemple)" state="En cours" delay={0.1} />
         <div

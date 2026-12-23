@@ -6,11 +6,12 @@ import { Header } from "@/components/layout/header";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/interactive/reveal";
 import { ProductMockup } from "@/components/products";
+import { Shot } from "@/components/product-space";
 
 export const metadata: Metadata = {
   title: "Nos réalisations et démonstrations",
   description:
-    "Démonstrations de méthode DigiFind, clairement identifiées : devis WhatsApp structurés, gestion électronique des documents, logiciels métier en développement. Aucun résultat inventé.",
+    "Démonstrations de méthode DigiFind, clairement identifiées : devis WhatsApp structurés, gestion électronique des documents, logiciels métier en pilote sur invitation avec captures réelles. Aucun résultat inventé.",
   alternates: { canonical: "/realisations" },
 };
 
@@ -43,14 +44,14 @@ const demos = [
   },
   {
     title: "Logiciels métier DigiFind : MSP et SiteOps",
-    context: "Nos deux premiers logiciels propriétaires, en développement avec un programme pilote ouvert.",
+    context: "Nos deux logiciels propriétaires, en pilote sur invitation : demande dans l'application, validation, code d'accès.",
     problem: "Les prestataires informatiques et les entreprises multisites pilotent contrats, interventions et équipes terrain avec des tableurs et des appels.",
     solution: "DigiFind MSP centralise contrats, parc client et rentabilité par client ; DigiFind SiteOps trace l'exécution terrain site par site, avec preuves.",
     technologies: "Applications web et mobiles, montants en francs guinéens, fonctionnement adapté aux connexions irrégulières.",
-    results: "Produits en développement, non commercialisés : les maquettes ci-dessous montrent la conception, pas un logiciel fini.",
+    results: "Applications réelles en pilote sur invitation : les captures ci-contre sont celles des produits, avec des données d'exemple étiquetées.",
     rows: [
-      { label: "DigiFind MSP — programme pilote", state: "Ouvert" },
-      { label: "DigiFind SiteOps — programme pilote", state: "Ouvert" },
+      { label: "DigiFind MSP — pilote", state: "Sur invitation" },
+      { label: "DigiFind SiteOps — pilote", state: "Sur invitation" },
       { label: "Yaaden — covoiturage pilote", state: "En recrutement" },
     ],
   },
@@ -101,7 +102,26 @@ export default function RealisationsPage() {
                       </div>
                     </dl>
                   </div>
-                  <ProductMockup title={d.title} rows={d.rows} />
+                  {d.title.startsWith("Logiciels métier") ? (
+                    <div className="grid gap-8">
+                      <Shot
+                        src="/produits/msp-tableau-de-bord.svg"
+                        width={1100}
+                        height={764}
+                        alt="Capture réelle de DigiFind MSP : vue d'ensemble, contrats et interventions (données d'exemple)"
+                        caption="DigiFind MSP — capture réelle, données d'exemple."
+                      />
+                      <Shot
+                        src="/produits/siteops-tableau-de-bord.svg"
+                        width={1100}
+                        height={688}
+                        alt="Capture réelle de DigiFind SiteOps : prestations du jour et sites actifs (données d'exemple)"
+                        caption="DigiFind SiteOps — capture réelle, données d'exemple."
+                      />
+                    </div>
+                  ) : (
+                    <ProductMockup title={d.title} rows={d.rows} />
+                  )}
                 </article>
               </Reveal>
             ))}
