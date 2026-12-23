@@ -1,225 +1,214 @@
 import Link from "next/link";
+import {
+  BadgeCheck,
+  Building2,
+  CalendarCheck,
+  Camera,
+  ClipboardCheck,
+  FileText,
+  KeyRound,
+  ListChecks,
+  MapPin,
+  Send,
+  Star,
+  Users,
+} from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/interactive/reveal";
-import { PilotBadge, ProductMockup, pilotContactHref, pilotWhatsappHref, products, PilotInfo } from "@/components/products";
+import { PilotBadge, pilotWhatsappHref, products } from "@/components/products";
+import { Audience, AvatarRow, Journey, ModuleTiles, PilotCta, Shot } from "@/components/product-space";
 
 export const metadata = {
-  title: "DigiFind SiteOps — Suivi des équipes et sites en Guinée",
+  title: "DigiFind SiteOps — Ce qui a été fait, sur chaque site",
   description:
-    "DigiFind SiteOps, en développement en Guinée : suivi des équipes multisites, planning, checklists, preuves d'exécution et rapports terrain. Programme pilote ouvert aux entreprises de services.",
+    "DigiFind SiteOps, en pilote sur invitation : planning, pointage, checklists, photos de preuve et rapports pour les entreprises de nettoyage, d'entretien et multisites. Captures réelles de l'application.",
 };
 
 const product = products[1];
-
-const questions = [
-  {
-    word: "Quoi",
-    title: "Ce qui a été fait",
-    text: "Nettoyage, entretien, maintenance de locaux : chaque prestation prévue au contrat doit pouvoir être distinguée de ce qui a réellement été réalisé sur le site.",
-  },
-  {
-    word: "Qui",
-    title: "Par quelle équipe",
-    text: "Équipes réparties, remplacements, absences : savoir qui était présent sur chaque site évite les zones grises quand un client signale un manquement.",
-  },
-  {
-    word: "Quand",
-    title: "À quel moment",
-    text: "Heures d'arrivée et de départ, durée de la prestation : le temps passé sur site est la base du contrat comme de la facturation.",
-  },
-  {
-    word: "Preuve",
-    title: "Avec quelle preuve",
-    text: "Photos, observations, checklists validées : une preuve d'exécution datée vaut mieux qu'une discussion sans fin avec le client.",
-  },
-];
-
-const modules = [
-  { name: "Clients et contrats", text: "Les clients, leurs contrats et les prestations promises sur chaque site." },
-  { name: "Sites", text: "Chaque lieu d'intervention décrit : adresse, accès, particularités et consignes." },
-  { name: "Équipes", text: "Les agents et les équipes, leurs affectations et leurs rôles sur le terrain." },
-  { name: "Planning", text: "Les passages prévus par site et par équipe, visibles avant le jour même." },
-  { name: "Présences", text: "Qui est arrivé, qui est parti, à quelle heure — constaté sur place, pas reconstruit après coup." },
-  { name: "Checklists", text: "Les tâches à accomplir sur chaque site, cochées au fur et à mesure de la prestation." },
-  { name: "Contrôle qualité", text: "Les vérifications effectuées, les écarts constatés et les actions correctives." },
-  { name: "Preuves d'exécution", text: "Photos, observations, heures et validation : la trace de ce qui a été fait." },
-  { name: "Rapports", text: "Des rapports par site et par période, prêts à partager avec le client." },
-  { name: "Pilotage", text: "La vue d'ensemble : sites couverts, prestations réalisées, points de vigilance." },
-];
+const appUrl = "https://digifind-siteops.vercel.app";
 
 export default function SiteOpsPage() {
   return (
     <>
       <Header />
       <main>
-        <PageHero
-          eyebrow="Services multisites"
-          title="DigiFind SiteOps"
-          accent="— savoir ce qui a été fait, partout."
-          text="Équipes, sites, prestations : savoir ce qui a été fait, par qui, avec quelle preuve."
-          badge={<PilotBadge />}
-          image="/motion/siteops-terrain.svg"
-          imageAlt="Équipe de terrain en ronde sur un site"
-          caption="Illustration du terrain — pas une capture produit."
-        />
-
-        <section className="border-b border-[#092F29]/40 bg-[#F8F8F5]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-5 px-4 py-8 sm:px-6 lg:px-8">
-            <PilotBadge />
-            <p className="max-w-2xl leading-7 text-[#37443C]">
-              <strong className="text-[#092F29]">DigiFind SiteOps est en développement</strong> : il n&apos;est pas
-              encore commercialisé et aucun tarif n&apos;est annoncé. Il viendra après la validation commerciale de
-              notre premier produit, DigiFind MSP.
-            </p>
-            <div className="flex flex-wrap gap-4 sm:ml-auto">
-              <Link href={pilotContactHref(product)} className="btn-primary">
-                Rejoindre le pilote SiteOps
-              </Link>
-              <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
-                Candidature pilote sur WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <p className="eyebrow">Le problème</p>
-                <h2 className="mt-5 text-3xl sm:text-4xl">
-                  Quatre questions, <span className="signature text-[#116B53]">sur chaque site, chaque jour.</span>
-                </h2>
-                <p className="mt-5 leading-8 text-[#37443C]">
-                  Quand les équipes sont réparties sur plusieurs sites, le dirigeant ne voit pas le travail se faire.
-                  Sans trace fiable, il découvre les problèmes par les réclamations des clients — trop tard.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {questions.map((question, index) => (
-                <Reveal key={question.word} delay={index * 100} className="h-full">
-                  <article className="card card-hover flex h-full flex-col p-7">
-                    <p className="signature text-3xl text-[#C78C5B]">{question.word}</p>
-                    <h3 className="mt-3 text-xl">{question.title}</h3>
-                    <p className="mt-3 leading-7 text-[#37443C]">{question.text}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <PilotInfo productName="DigiFind SiteOps" />
-
-        <section className="bg-[#092F29] py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-2">
-              <Reveal>
-                <p className="eyebrow-on-dark">La valeur visée</p>
-                <h2 className="mt-5 text-3xl !text-[#F8F8F5] sm:text-4xl">
-                  La preuve d&apos;exécution, au cœur du produit
-                </h2>
-                <div className="mt-5 space-y-4 leading-8 text-[#D9A97E]">
-                  <p>
-                    Pour une entreprise multisites, la confiance du client repose sur une chose : pouvoir montrer ce
-                    qui a été fait. DigiFind SiteOps est conçu autour de cette preuve — photos, observations, heures
-                    et validation, rattachées au site, à l&apos;équipe et au contrat.
-                  </p>
-                  <p>
-                    L&apos;objectif n&apos;est pas de surveiller les équipes, mais de protéger tout le monde : le
-                    client sait ce qu&apos;il a reçu, l&apos;équipe peut montrer son travail, et le dirigeant pilote
-                    ses sites sans courir après l&apos;information.
-                  </p>
+        {/* ── Hero : l'application réelle, en grand ── */}
+        <section className="overflow-hidden border-b border-[#092F29]/10 bg-[#F8F8F5]">
+          <div className="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+            <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.25fr]">
+              <div className="animate-digifind-rise">
+                <div className="flex flex-wrap items-center gap-4">
+                  <PilotBadge />
+                  <p className="eyebrow">Nettoyage · Entretien · Multisites</p>
                 </div>
-              </Reveal>
+                <h1 className="page-hero-title mt-6">
+                  DigiFind SiteOps <span className="signature text-[#116B53]">— ce qui a été fait, partout.</span>
+                </h1>
+                <p className="mt-6 max-w-xl text-lg leading-8 text-[#37443C]">
+                  Planning, pointage, checklist, photo. La preuve, site par site.
+                </p>
+                <AvatarRow variants={["dirigeante", "chef", "agente", "agent"]} className="mt-8" />
+                <div className="mt-9 flex flex-wrap gap-4">
+                  <a href={appUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                    Demander l&apos;accès pilote
+                  </a>
+                  <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
+                    WhatsApp +224 610 00 75 61
+                  </a>
+                </div>
+              </div>
               <Reveal delay={150}>
-                <ProductMockup
-                  title="DigiFind SiteOps — Passage sur site"
-                  rows={[
-                    { label: "Site et équipe affectée", state: "Planning" },
-                    { label: "Présence constatée sur place", state: "Heures" },
-                    { label: "Checklist de la prestation", state: "Validée" },
-                    { label: "Photos et observations", state: "Preuve" },
-                    { label: "Rapport envoyé au client", state: "Rapport" },
-                  ]}
+                <Shot
+                  src="/produits/siteops-tableau-de-bord.svg"
+                  width={1100}
+                  height={688}
+                  eager
+                  alt="Capture réelle de DigiFind SiteOps : prestations du jour, terminées, en retard, sites actifs et alertes qualité (données d'exemple)"
+                  caption="L'application réelle — la journée, en un coup d'œil. Données d'exemple."
                 />
               </Reveal>
             </div>
           </div>
         </section>
 
-        <section className="py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-              <Reveal>
-                <div className="flex items-center gap-4">
-                  <span className="rule-copper" aria-hidden="true" />
-                  <p className="eyebrow">Conception en cours</p>
-                </div>
-                <h2 className="mt-5 text-3xl sm:text-4xl">Les dix modules prévus</h2>
-                <p className="mt-5 leading-8 text-[#37443C]">
-                  Le périmètre fonctionnel envisagé pour DigiFind SiteOps. Il s&apos;appuiera sur l&apos;architecture
-                  construite pour DigiFind MSP, notre premier produit.
-                </p>
-                <p className="mt-4 leading-8 text-[#37443C]">
-                  En toute honnêteté sur le calendrier : <strong className="text-[#092F29]">SiteOps viendra après la
-                  validation commerciale de DigiFind MSP</strong>. Nous préférons un premier produit prouvé sur le
-                  terrain plutôt que deux produits inachevés. Aucune date de sortie n&apos;est annoncée à ce stade.
-                </p>
-                <Link href="/produits/msp" className="btn-tertiary mt-6 inline-flex">
-                  Découvrir DigiFind MSP, notre premier produit{" "}
-                  <span className="btn-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </Reveal>
+        {/* ── Pour qui ── */}
+        <Audience
+          eyebrow="Pour qui"
+          title={<>Trois rôles, <span className="signature text-[#116B53]">une preuve.</span></>}
+          items={[
+            { avatar: "dirigeante", role: "La dirigeante", desc: "Tous ses sites, sans courir après l'info." },
+            { avatar: "chef", role: "Le chef d'équipe", desc: "Planning, qualité, écarts vus à temps." },
+            { avatar: "agente", role: "L'agente terrain", desc: "Pointage, tâches cochées, photo envoyée." },
+          ]}
+        />
 
-              <ol className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-                {modules.map((module, index) => (
-                  <Reveal key={module.name} delay={(index % 2) * 100}>
-                    <li className="flex gap-4">
-                      <span className="num-copper shrink-0 text-xl" aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3 className="text-base">{module.name}</h3>
-                        <p className="mt-1 text-sm leading-6 text-[#37443C]">{module.text}</p>
-                      </div>
-                    </li>
-                  </Reveal>
-                ))}
-              </ol>
+        {/* ── Ce qu'elle fait, en captures ── */}
+        <section className="border-y border-[#092F29]/10 bg-[#F8F8F5] py-20 sm:py-24" aria-label="En images">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <p className="eyebrow text-center">En images</p>
+              <h2 className="mx-auto mt-5 max-w-2xl text-center text-3xl sm:text-4xl">
+                Regardez, <span className="signature text-[#116B53]">c&apos;est l&apos;application.</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
+              <Reveal>
+                <Shot
+                  src="/produits/siteops-planning.svg"
+                  width={1100}
+                  height={688}
+                  alt="Capture réelle de DigiFind SiteOps : planning des prestations par site et par équipe, avec statuts (données d'exemple)"
+                  caption="Planning — qui va où, quand, pour quoi."
+                />
+                <div className="mt-14">
+                  <Shot
+                    src="/produits/siteops-accueil.svg"
+                    width={1100}
+                    height={688}
+                    alt="Capture réelle de la page d'accueil de DigiFind SiteOps : pilote sur invitation, demande d'accès et connexion"
+                    caption="L'entrée du pilote — demande d'accès, puis validation."
+                  />
+                </div>
+              </Reveal>
+              <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-1">
+                <Reveal delay={120}>
+                  <Shot
+                    phone
+                    src="/produits/siteops-agent-mobile.svg"
+                    width={420}
+                    height={909}
+                    alt="Capture réelle de DigiFind SiteOps sur le téléphone d'un agent : prestations du jour, horaires et avancement (données d'exemple)"
+                    caption="L'agent voit sa journée."
+                  />
+                </Reveal>
+                <Reveal delay={200}>
+                  <Shot
+                    phone
+                    src="/produits/siteops-agent-prestation.svg"
+                    width={420}
+                    height={909}
+                    alt="Capture réelle de DigiFind SiteOps sur mobile : pointage d'arrivée et checklist des tâches cochées une à une (données d'exemple)"
+                    caption="Pointage, puis tâches cochées."
+                  />
+                </Reveal>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-[#092F29]/40 bg-[#F8F8F5] py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ── Modules en visuel ── */}
+        <ModuleTiles
+          eyebrow="Les modules"
+          title={<>Tout le terrain, <span className="signature text-[#116B53]">en tuiles.</span></>}
+          items={[
+            { icon: Building2, name: "Clients & contrats", desc: "Prestations promises, en GNF." },
+            { icon: MapPin, name: "Sites", desc: "Chaque lieu, ses consignes." },
+            { icon: Users, name: "Équipes", desc: "Agents et affectations." },
+            { icon: CalendarCheck, name: "Planning", desc: "Les passages, avant le jour J." },
+            { icon: ClipboardCheck, name: "Pointage", desc: "Arrivée et départ, horodatés." },
+            { icon: ListChecks, name: "Checklists", desc: "Tâche par tâche, cochées." },
+            { icon: Camera, name: "Photo de preuve", desc: "Compressée, même en connexion lente." },
+            { icon: Star, name: "Qualité", desc: "Notée prestation par prestation." },
+            { icon: FileText, name: "Rapports", desc: "Par site ou par client." },
+            { icon: BadgeCheck, name: "Pilotage", desc: "Retards et alertes, vus." },
+          ]}
+        />
+
+        {/* ── Parcours terrain ── */}
+        <Journey
+          eyebrow="Le parcours terrain"
+          title={<>Cinq gestes, <span className="signature text-[#116B53]">dans l&apos;ordre.</span></>}
+          steps={[
+            { icon: CalendarCheck, avatar: "chef", title: "Planning", desc: "La prestation est assignée." },
+            { icon: MapPin, avatar: "agente", title: "Pointage", desc: "L'agent arrive, il pointe." },
+            { icon: ListChecks, title: "Checklist", desc: "Chaque tâche est cochée." },
+            { icon: Camera, title: "Photo", desc: "La preuve, horodatée." },
+            { icon: FileText, avatar: "dirigeante", title: "Rapport", desc: "Prêt pour le client." },
+          ]}
+        />
+
+        {/* ── Parcours pilote, en bandeau court ── */}
+        <section className="border-t border-[#092F29]/10 bg-[#E9EFEA] py-16" aria-label="Entrer dans le pilote">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <PilotBadge />
-                <h2 className="mt-6 text-3xl sm:text-4xl">
-                  Vous gérez des équipes sur plusieurs sites ?
-                </h2>
-                <p className="mt-5 leading-8 text-[#37443C]">
-                  Rejoignez le programme pilote et racontez-nous comment vous prouvez aujourd&apos;hui vos prestations
-                  à vos clients. Vos retours prépareront la conception de DigiFind SiteOps, dès que notre premier
-                  produit aura fait ses preuves.
-                </p>
-                <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  <Link href={pilotContactHref(product)} className="btn-primary">
-                    Rejoindre le pilote SiteOps
-                  </Link>
-                  <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
-                    Candidature pilote sur WhatsApp
-                  </a>
-                </div>
-              </div>
+              <p className="eyebrow text-center">Entrer dans le pilote</p>
+              <ol className="mt-10 grid gap-8 text-center sm:grid-cols-3">
+                {[
+                  { icon: Send, title: "1 · Demande", desc: "Dans l'application." },
+                  { icon: BadgeCheck, title: "2 · Validation", desc: "DigiFind valide votre entreprise." },
+                  { icon: KeyRound, title: "3 · Code d'accès", desc: "Votre compte entreprise s'ouvre." },
+                ].map((s) => (
+                  <li key={s.title} className="flex flex-col items-center">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#116B53] shadow-[0_24px_60px_-24px_rgba(9,47,41,.35)]" aria-hidden="true">
+                      <s.icon className="h-8 w-8" strokeWidth={1.7} />
+                    </span>
+                    <h3 className="mt-4 text-lg">{s.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#4A5750]">{s.desc}</p>
+                  </li>
+                ))}
+              </ol>
             </Reveal>
+          </div>
+        </section>
+
+        <PilotCta
+          productName="DigiFind SiteOps"
+          appUrl={appUrl}
+          whatsappHref={pilotWhatsappHref(product)}
+          avatars={["dirigeante", "chef", "agente", "agent"]}
+          question="Vous gérez des équipes sur plusieurs sites ?"
+        />
+
+        <section className="py-14" aria-label="Autres produits">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 text-center sm:px-6">
+            <Link href="/produits/msp" className="btn-tertiary">
+              Découvrir DigiFind MSP <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link href="/logiciels" className="btn-tertiary">
+              Tous nos logiciels <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
           </div>
         </section>
       </main>

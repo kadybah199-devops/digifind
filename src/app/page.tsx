@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FolderSync, GraduationCap, Workflow } from "lucide-react";
-import { DemoMsp, DemoSiteOps, GpsCounter, HeroTitleWords, Parcours } from "@/components/interactive/motion-v3";
+import { GpsCounter, HeroTitleWords, Parcours } from "@/components/interactive/motion-v3";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { HeroBackground } from "@/components/interactive/hero-media";
 import { Reveal } from "@/components/interactive/reveal";
-import { PilotBadge, StatusBadge, pilotContactHref, products } from "@/components/products";
+import { PilotBadge, StatusBadge, products } from "@/components/products";
+import { AvatarRow } from "@/components/product-space";
 
 export const metadata: Metadata = {
   title: "Transformation numérique des entreprises en Guinée",
@@ -58,7 +59,7 @@ export default function HomePage() {
             <div className="mt-10">
               <span className="pilot-live-badge">
                 <span className="dot" aria-hidden="true" />
-                Programme pilote ouvert
+                Pilotes sur invitation
               </span>
             </div>
 
@@ -72,7 +73,7 @@ export default function HomePage() {
                 <Link href="/expertises" className="btn-on-dark">
                   Explorer nos expertises <ArrowRight aria-hidden="true" className="btn-arrow h-4 w-4" />
                 </Link>
-                <Link href="/logiciels" className="btn-hero-ghost">Découvrir les pilotes</Link>
+                <Link href="/logiciels" className="btn-hero-ghost">Découvrir les logiciels</Link>
               </div>
             </div>
 
@@ -98,12 +99,12 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={110}>
               <Link href="/logiciels" className="overlap-block block h-full bg-[#092F29] text-[#F8F8F5]">
-                <p className="coord text-[#C78C5B]">En développement · Pilote ouvert</p>
+                <p className="coord text-[#C78C5B]">Pilote sur invitation</p>
                 <p className="index-title mt-3 text-3xl text-[#F8F8F5]">Logiciels métier</p>
                 <p className="mt-2 text-[15px] text-[#C9D8CE]">
-                  Deux pilotes ouverts. À vous de tester.
+                  MSP et SiteOps, en images réelles.
                 </p>
-                <span className="btn-tertiary mt-5 !text-[#C78C5B]">Rejoindre un pilote <span className="btn-arrow" aria-hidden="true">→</span></span>
+                <span className="btn-tertiary mt-5 !text-[#C78C5B]">Voir les logiciels <span className="btn-arrow" aria-hidden="true">→</span></span>
               </Link>
             </Reveal>
             <Reveal delay={220}>
@@ -174,15 +175,15 @@ export default function HomePage() {
               </h2>
             </Reveal>
 
-            {/* MSP : image terrain large, maquette en chevauchement */}
+            {/* MSP : capture réelle large, carte en chevauchement */}
             <div className="mt-16 grid items-start gap-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-7">
                 <figure className="relative">
-                  <div className="photo-frame photo-shadow-forest aspect-[16/10] w-full">
-                    <img src="/motion/msp-terrain.svg" loading="lazy" decoding="async"
-                      alt="Technicien informatique en intervention chez un client" />
+                  <div className="photo-frame photo-shadow-forest w-full">
+                    <img src="/produits/msp-tableau-de-bord.svg" width="1100" height="764" loading="lazy" decoding="async"
+                      alt="Capture réelle de DigiFind MSP : vue d'ensemble, contrats, interventions et rentabilité (données d'exemple)" />
                   </div>
-                  <figcaption className="photo-caption mt-5">Illustration, pas une capture.</figcaption>
+                  <figcaption className="photo-caption mt-5">Capture réelle de l&apos;application — données d&apos;exemple.</figcaption>
                 </figure>
               </Reveal>
               <Reveal className="lg:col-span-5 lg:-ml-16 lg:mt-24" delay={120}>
@@ -193,11 +194,10 @@ export default function HomePage() {
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{msp.sector}</p>
                   <p className="mt-4 text-lg leading-8 text-[#37443C]">{msp.promise}</p>
-                  <div className="mt-7">
-                    <DemoMsp />
-                  </div>
+                  <AvatarRow variants={["dirigeant", "technicienne", "technicien"]} className="mt-7" />
+                  <p className="coord mt-4 text-[#4A5750]">Contrats · Parc · Interventions · Rentabilité</p>
                   <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-                    <Link href={pilotContactHref(msp)} className="btn-tertiary">{msp.pilotCta}</Link>
+                    <a href={msp.appUrl} target="_blank" rel="noreferrer" className="btn-tertiary">{msp.pilotCta}</a>
                     <Link href="/produits/msp" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
                   </div>
                 </article>
@@ -214,22 +214,21 @@ export default function HomePage() {
                   </div>
                   <p className="coord mt-3 text-[#9A6A3F]">{siteops.sector}</p>
                   <p className="mt-4 text-lg leading-8 text-[#37443C]">{siteops.promise}</p>
-                  <div className="mt-7">
-                    <DemoSiteOps />
-                  </div>
+                  <AvatarRow variants={["dirigeante", "chef", "agente"]} className="mt-7" />
+                  <p className="coord mt-4 text-[#4A5750]">Planning · Pointage · Checklist · Photo</p>
                   <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-                    <Link href={pilotContactHref(siteops)} className="btn-tertiary">{siteops.pilotCta}</Link>
+                    <a href={siteops.appUrl} target="_blank" rel="noreferrer" className="btn-tertiary">{siteops.pilotCta}</a>
                     <Link href="/produits/siteops" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
                   </div>
                 </article>
               </Reveal>
               <Reveal className="order-1 lg:order-2 lg:col-span-7" delay={120}>
                 <figure>
-                  <div className="photo-frame photo-shadow-copper aspect-[16/10] w-full">
-                    <img src="/motion/siteops-terrain.svg" loading="lazy" decoding="async"
-                      alt="Équipe de terrain en ronde sur un site, preuve d'exécution à la main" />
+                  <div className="photo-frame photo-shadow-copper w-full">
+                    <img src="/produits/siteops-tableau-de-bord.svg" width="1100" height="688" loading="lazy" decoding="async"
+                      alt="Capture réelle de DigiFind SiteOps : prestations du jour, sites actifs et alertes qualité (données d'exemple)" />
                   </div>
-                  <figcaption className="photo-caption mt-5 lg:ml-28">Illustration, pas une capture.</figcaption>
+                  <figcaption className="photo-caption mt-5 lg:ml-28">Capture réelle de l&apos;application — données d&apos;exemple.</figcaption>
                 </figure>
               </Reveal>
             </div>
@@ -312,7 +311,7 @@ export default function HomePage() {
             <Reveal>
               <p className="eyebrow">05 — Pilote et prix</p>
               <h2 id="pilote-prix" className="mt-6 max-w-3xl">
-                Rejoindre un pilote, <em className="accent-italic">en toute clarté</em>
+                Le pilote sur invitation, <em className="accent-italic">en toute clarté</em>
               </h2>
             </Reveal>
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
@@ -320,7 +319,7 @@ export default function HomePage() {
                 <article className="card service-card h-full p-8">
                   <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
                   <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
-                    <li><strong className="text-[#092F29]">Accès en avant-première</strong> au logiciel, pendant sa conception.</li>
+                    <li><strong className="text-[#092F29]">Accès sur invitation</strong> : demande dans l&apos;application, validation par DigiFind.</li>
                     <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
                     <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
                   </ul>
@@ -329,7 +328,7 @@ export default function HomePage() {
                     sans engagement caché.
                   </p>
                   <Link href="/logiciels" className="btn-tertiary mt-6">
-                    Voir les pilotes ouverts <span className="btn-arrow" aria-hidden="true">→</span>
+                    Voir les logiciels <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                 </article>
               </Reveal>

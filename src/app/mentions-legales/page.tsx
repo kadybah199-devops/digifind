@@ -46,9 +46,9 @@ export default function MentionsLegalesPage() {
               <h2 className="text-xl">Propriété intellectuelle</h2>
               <p className="mt-2">
                 Les contenus de ce site (textes, logo, visuels) appartiennent à
-                DigiFind, sauf mention contraire. Les maquettes présentées sont des
-                démonstrations de conception et ne constituent pas des captures de
-                produits commercialisés.
+                DigiFind, sauf mention contraire. Les captures des applications
+                DigiFind MSP et DigiFind SiteOps montrent des données d&apos;exemple ;
+                les maquettes éventuelles sont étiquetées comme telles.
               </p>
             </div>
             <div>
@@ -56,7 +56,7 @@ export default function MentionsLegalesPage() {
               <p className="mt-2">
                 DigiFind s’efforce de publier des informations exactes et à jour, sans
                 garantir l’absence d’erreurs. Les statuts des produits (disponible,
-                pilote, en développement) sont indiqués sur chaque page concernée.
+                pilote sur invitation, en développement) sont indiqués sur chaque page concernée.
               </p>
             </div>
           </div>

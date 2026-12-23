@@ -17,13 +17,13 @@ function answerFor(text: string) {
     return "Vous pouvez écrire à DigiFind sur WhatsApp au +224 610 00 75 61. Le bouton ci-dessous ouvre la conversation.";
   }
   if (value.includes("démonstration") || value.includes("demonstration") || value.includes("démo") || value.includes("demo")) {
-    return "Nos deux logiciels, DigiFind MSP et DigiFind SiteOps, sont en développement. Écrivez-nous sur WhatsApp ou via la page Contact : nous vous présenterons l'avancement et prendrons votre besoin en compte.";
+    return "Nos deux logiciels, DigiFind MSP et DigiFind SiteOps, sont en pilote sur invitation. Leurs pages montrent les captures réelles des applications ; la demande d'accès se dépose dans chaque application, ou écrivez-nous sur WhatsApp.";
   }
   if (value.includes("devis") || value.includes("prix") || value.includes("tarif")) {
     return "Le devis se prépare après une courte découverte : votre activité, le problème à résoudre et vos délais. Vous pouvez envoyer la demande depuis la page Devis ou sur WhatsApp.";
   }
   if (value.includes("logiciel") || value.includes("produit") || value.includes("msp") || value.includes("siteops")) {
-    return "DigiFind développe deux logiciels métier : DigiFind MSP pour les prestataires informatiques et DigiFind SiteOps pour les services multisites. Ils sont en développement ; leurs pages décrivent le problème visé et les modules prévus.";
+    return "DigiFind propose deux logiciels métier en pilote sur invitation : DigiFind MSP pour les prestataires informatiques et DigiFind SiteOps pour les services multisites. Leurs pages montrent les captures réelles, les modules et le parcours pilote.";
   }
   if (value.includes("conseil") || value.includes("diagnostic")) {
     return "Notre pôle Consulting vous aide à choisir les bons outils et à organiser vos processus avant d'investir. Décrivez votre besoin via la page Contact ou sur WhatsApp.";

@@ -8,7 +8,7 @@ import { ProductCard, StatusBadge, products, type ProductStatus } from "@/compon
 export const metadata = {
   title: "Nos logiciels métier en Guinée",
   description:
-    "Découvrez les logiciels métier DigiFind en Guinée : gestion des interventions, contrats et équipes multisites. DigiFind MSP et SiteOps sont en développement, programme pilote ouvert.",
+    "Découvrez les logiciels métier DigiFind en Guinée : DigiFind MSP et DigiFind SiteOps, en pilote sur invitation, avec captures réelles des applications. Yaaden, covoiturage en pilote.",
 };
 
 const statuses: { status: ProductStatus; meaning: string }[] = [
@@ -20,12 +20,12 @@ const statuses: { status: ProductStatus; meaning: string }[] = [
   {
     status: "pilote",
     meaning:
-      "Le logiciel est testé par un petit nombre d'entreprises partenaires, dans des conditions réelles, avant son ouverture commerciale.",
+      "Le logiciel fonctionne et s'utilise sur invitation : demande dans l'application, validation par DigiFind, puis code d'accès. Pas d'inscription libre.",
   },
   {
     status: "developpement",
     meaning:
-      "Le logiciel est en cours de conception et de développement. Il n'est pas encore utilisable ni commercialisé ; les visuels présentés sont des maquettes étiquetées.",
+      "Le logiciel est en cours de conception. Il n'est pas encore utilisable ; les visuels présentés sont alors des maquettes étiquetées.",
   },
   {
     status: "prochainement",
@@ -60,10 +60,11 @@ export default function LogicielsPage() {
                 Trois produits, trois statuts réels, <span className="signature text-[#116B53]">en toute transparence.</span>
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
-                Soyons clairs dès le départ : DigiFind MSP et SiteOps sont en développement,
-                programme pilote ouvert. Yaaden est l&apos;application de covoiturage développée
-                par DigiFind pour la Guinée ; elle est en pilote, premiers conducteurs en
-                recrutement. Nous présentons ici les problèmes visés et l&apos;avancement réel de chacun.
+                Soyons clairs dès le départ : DigiFind MSP et DigiFind SiteOps sont en{" "}
+                <strong className="text-[#092F29]">pilote sur invitation</strong> — les captures
+                ci-dessous sont celles des applications réelles, avec des données d&apos;exemple.
+                Yaaden est l&apos;application de covoiturage développée par DigiFind pour la
+                Guinée ; elle est en pilote, premiers conducteurs en recrutement.
               </p>
             </Reveal>
 
@@ -105,7 +106,7 @@ export default function LogicielsPage() {
             <Reveal delay={150}>
               <p className="mt-10 max-w-3xl leading-8 text-[#37443C]">
                 Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent le statut{" "}
-                <strong className="text-[#092F29]">« En développement · Programme pilote ouvert »</strong>, et Yaaden
+                <strong className="text-[#092F29]">« Pilote sur invitation »</strong>, et Yaaden
                 le statut <strong className="text-[#092F29]">« Pilote »</strong> : l&apos;application fonctionne, les
                 premiers conducteurs sont en recrutement.
               </p>
@@ -147,7 +148,7 @@ export default function LogicielsPage() {
                 <article className="card service-card h-full p-8">
                   <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
                   <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
-                    <li><strong className="text-[#092F29]">Accès en avant-première</strong> au logiciel, pendant sa conception.</li>
+                    <li><strong className="text-[#092F29]">Accès sur invitation</strong> : demande dans l&apos;application, validation, code d&apos;accès.</li>
                     <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
                     <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
                   </ul>
@@ -170,7 +171,7 @@ export default function LogicielsPage() {
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#D9A97E]">
                 Prestataire informatique, entreprise de services multisites, ou un autre métier confronté à un problème
-                de gestion précis : décrivez-nous votre besoin. Vos retours nourrissent directement la conception de
+                de gestion précis : décrivez-nous votre besoin. Vos retours nourrissent directement l&apos;évolution de
                 nos logiciels.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">

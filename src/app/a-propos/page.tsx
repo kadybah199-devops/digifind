@@ -17,8 +17,8 @@ const poles = [
     nom: "DigiFind Products",
     role: "Logiciels propriétaires",
     texte:
-      "Des applications spécialisées, conçues par DigiFind pour des métiers précis. Deux produits sont en développement : DigiFind MSP, pour les prestataires informatiques (contrats clients, équipements couverts, maintenance), et DigiFind SiteOps, pour les prestataires multisites (équipes, planning, preuves d'exécution). Ils ne sont pas encore disponibles : nous les présentons pour ce qu'ils sont, des produits en construction.",
-    badge: <StatusBadge status="developpement" />,
+      "Des applications spécialisées, conçues par DigiFind pour des métiers précis. DigiFind MSP, pour les prestataires informatiques (contrats clients, équipements couverts, maintenance), et DigiFind SiteOps, pour les prestataires multisites (équipes, planning, preuves d'exécution), sont en pilote sur invitation : demande dans l'application, validation, code d'accès.",
+    badge: <StatusBadge status="pilote" label="Pilote sur invitation" />,
   },
   {
     nom: "DigiFind Solutions",
