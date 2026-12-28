@@ -24,6 +24,7 @@ const columns = [
     links: [
       { label: "DigiFind MSP", href: "/produits/msp" },
       { label: "DigiFind SiteOps", href: "/produits/siteops" },
+      { label: "Schoolia", href: "/produits/schoolia" },
       { label: "Yaaden", href: "/produits/yaaden" },
       { label: "Tous nos logiciels", href: "/logiciels" },
     ],

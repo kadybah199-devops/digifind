@@ -41,6 +41,7 @@ const methode = [
 export default function HomePage() {
   const msp = products.find((p) => p.slug === "msp")!;
   const siteops = products.find((p) => p.slug === "siteops")!;
+  const schoolia = products.find((p) => p.slug === "schoolia")!;
   const yaaden = products.find((p) => p.slug === "yaaden")!;
 
   return (
@@ -230,6 +231,35 @@ export default function HomePage() {
                   </div>
                   <figcaption className="photo-caption mt-5 lg:ml-28">Capture réelle de l&apos;application — données d&apos;exemple.</figcaption>
                 </figure>
+              </Reveal>
+            </div>
+
+            {/* Schoolia : disponible, composition comme MSP */}
+            <div className="mt-24 grid items-start gap-10 lg:grid-cols-12">
+              <Reveal className="lg:col-span-7">
+                <figure className="relative">
+                  <div className="photo-frame photo-shadow-forest w-full">
+                    <img src="/produits/schoolia-apercu.svg" width="1100" height="764" loading="lazy" decoding="async"
+                      alt="Captures réelles de Schoolia : tableau de bord de l’école, reçu avec QR et espace parents (données d'exemple)" />
+                  </div>
+                  <figcaption className="photo-caption mt-5">Captures réelles de l&apos;application — données d&apos;exemple.</figcaption>
+                </figure>
+              </Reveal>
+              <Reveal className="lg:col-span-5 lg:-ml-16 lg:mt-24" delay={120}>
+                <article className="relative z-10 float-card bg-[#F8F8F5] p-7 sm:p-9">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <h3 className="text-4xl">{schoolia.name}</h3>
+                    <StatusBadge status="disponible" label="Disponible maintenant" />
+                  </div>
+                  <p className="coord mt-3 text-[#9A6A3F]">{schoolia.sector}</p>
+                  <p className="mt-4 text-lg leading-8 text-[#37443C]">{schoolia.promise}</p>
+                  <AvatarRow variants={["dirigeante", "cliente", "chef"]} className="mt-7" />
+                  <p className="coord mt-4 text-[#4A5750]">Frais · Reçus QR · Bulletins · Parents</p>
+                  <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                    <a href={schoolia.appUrl} target="_blank" rel="noreferrer" className="btn-tertiary">{schoolia.pilotCta}</a>
+                    <Link href="/produits/schoolia" className="btn-tertiary">Le produit <span className="btn-arrow" aria-hidden="true">→</span></Link>
+                  </div>
+                </article>
               </Reveal>
             </div>
 

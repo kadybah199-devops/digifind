@@ -5,7 +5,7 @@ const base = "https://digifind-rouge.vercel.app";
 // Arborescence réduite : seules les pages nécessaires sont indexées.
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    "", "/expertises", "/logiciels", "/produits/msp", "/produits/siteops",
+    "", "/expertises", "/logiciels", "/produits/msp", "/produits/siteops", "/produits/schoolia",
     "/produits/yaaden", "/realisations", "/a-propos", "/contact",
     "/mentions-legales", "/confidentialite",
   ];

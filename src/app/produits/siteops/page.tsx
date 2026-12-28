@@ -35,7 +35,7 @@ export default function SiteOpsPage() {
       <main>
         {/* ── Hero : l'application réelle, en grand ── */}
         <section className="overflow-hidden border-b border-[#092F29]/10 bg-[#F8F8F5]">
-          <div className="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 pb-20 pt-32 sm:px-6 sm:pt-36 lg:px-8">
             <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.25fr]">
               <div className="animate-digifind-rise">
                 <div className="flex flex-wrap items-center gap-4">

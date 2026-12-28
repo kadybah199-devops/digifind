@@ -87,6 +87,25 @@ export const products: Product[] = [
       "Bonjour DigiFind, je souhaite demander l'accès pilote à DigiFind SiteOps. Voici mon activité et mon besoin : ",
   },
   {
+    slug: "schoolia",
+    name: "Schoolia",
+    sector: "Écoles privées",
+    problem:
+      "Frais suivis au cahier, retards découverts trop tard, reçus contestés et parents qui appellent pour savoir où en est leur enfant.",
+    promise:
+      "L’école gérée, les parents connectés : frais, reçus vérifiables, bulletins et messages.",
+    summary:
+      "La gestion complète de l’école privée : élèves, classes, frais et encaissements, reçus avec QR de vérification, bulletins, espace parents et messagerie avec les professeurs.",
+    status: "disponible",
+    pilotCta: "Demander votre accès →",
+    appUrl: "https://schoolia-two.vercel.app",
+    shot: "/produits/schoolia-apercu.svg",
+    shotAlt: "Captures réelles de Schoolia : tableau de bord de l’école, reçu avec QR et espace parents (données d'exemple)",
+    contactSubject: "Demande d'accès Schoolia",
+    whatsappText:
+      "Bonjour DigiFind, je souhaite demander l'accès à Schoolia pour mon école. Voici mon établissement et mon besoin : ",
+  },
+  {
     slug: "yaaden",
     name: "Yaaden",
     sector: "Covoiturage en Guinée",
@@ -119,7 +138,9 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <span className="num-copper text-3xl" aria-hidden="true">
           0{index + 1}
         </span>
-        {product.appUrl ? (
+        {product.status === "disponible" ? (
+          <StatusBadge status="disponible" label="Disponible maintenant" />
+        ) : product.appUrl ? (
           <PilotBadge />
         ) : (
           <StatusBadge status={product.status} label="Pilote · Premiers conducteurs en recrutement" />

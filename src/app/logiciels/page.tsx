@@ -8,7 +8,7 @@ import { ProductCard, StatusBadge, products, type ProductStatus } from "@/compon
 export const metadata = {
   title: "Nos logiciels métier en Guinée",
   description:
-    "Découvrez les logiciels métier DigiFind en Guinée : DigiFind MSP et DigiFind SiteOps, en pilote sur invitation, avec captures réelles des applications. Yaaden, covoiturage en pilote.",
+    "Découvrez les logiciels métier DigiFind : Schoolia, gestion d’école disponible maintenant, DigiFind MSP et DigiFind SiteOps en pilote sur invitation, avec captures réelles des applications. Yaaden, covoiturage en pilote.",
 };
 
 const statuses: { status: ProductStatus; meaning: string }[] = [
@@ -57,14 +57,15 @@ export default function LogicielsPage() {
                 <p className="eyebrow">Le catalogue</p>
               </div>
               <h2 className="mt-5 max-w-2xl text-3xl sm:text-4xl">
-                Trois produits, trois statuts réels, <span className="signature text-[#116B53]">en toute transparence.</span>
+                Quatre produits, leurs statuts réels, <span className="signature text-[#116B53]">en toute transparence.</span>
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
-                Soyons clairs dès le départ : DigiFind MSP et DigiFind SiteOps sont en{" "}
-                <strong className="text-[#092F29]">pilote sur invitation</strong> — les captures
-                ci-dessous sont celles des applications réelles, avec des données d&apos;exemple.
-                Yaaden est l&apos;application de covoiturage développée par DigiFind pour la
-                Guinée ; elle est en pilote, premiers conducteurs en recrutement.
+                Soyons clairs dès le départ : <strong className="text-[#092F29]">Schoolia est
+                disponible maintenant</strong> pour les écoles privées. DigiFind MSP et DigiFind
+                SiteOps sont en <strong className="text-[#092F29]">pilote sur invitation</strong>.
+                Les captures ci-dessous sont celles des applications réelles, avec des données
+                d&apos;exemple. Yaaden est l&apos;application de covoiturage développée par
+                DigiFind ; elle est en pilote, premiers conducteurs en recrutement.
               </p>
             </Reveal>
 
