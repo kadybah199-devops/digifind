@@ -7,10 +7,13 @@ import {
   GraduationCap,
   KeyRound,
   MessageCircle,
+  Monitor,
   QrCode,
   Receipt,
   School,
   Send,
+  Smartphone,
+  Tablet,
   TrendingUp,
   Users,
   Wallet,
@@ -24,7 +27,7 @@ import { Audience, AvatarRow, Journey, ModuleTiles, Shot } from "@/components/pr
 export const metadata = {
   title: "Schoolia — Gestion d’école et espace parents",
   description:
-    "Schoolia, disponible maintenant : élèves, classes, frais et encaissements, reçus avec QR de vérification, bulletins, espace parents et messagerie avec les professeurs. Captures réelles de l’application.",
+    "Schoolia, disponible maintenant : élèves, classes, frais et encaissements, reçus avec QR de vérification, bulletins, espace parents et messagerie avec les professeurs. Sur ordinateur, tablette et téléphone. Essai gratuit 7 jours, sans engagement. Ensuite 30 000 GNF par mois.",
 };
 
 const product = products.find((p) => p.slug === "schoolia")!;
@@ -48,7 +51,7 @@ export default function SchooliaPage() {
                   Schoolia <span className="signature text-[#116B53]">— l’école connectée à ses familles.</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg leading-8 text-[#37443C]">
-                  Frais, reçus vérifiables, bulletins, parents connectés. En un coup d&apos;œil, depuis le téléphone.
+                  Frais, reçus vérifiables, bulletins, parents connectés. En un coup d&apos;œil, sur ordinateur, tablette et téléphone.
                 </p>
                 <AvatarRow variants={["dirigeante", "cliente", "chef", "dirigeant"]} className="mt-8" />
                 <div className="mt-9 flex flex-wrap gap-4">
@@ -59,6 +62,9 @@ export default function SchooliaPage() {
                     WhatsApp +224 610 00 75 61
                   </a>
                 </div>
+                <p className="mt-6 max-w-xl rounded-2xl border border-[#116B53]/25 bg-white px-5 py-4 text-base font-semibold leading-7 text-[#092F29]">
+                  Essai gratuit 7 jours, sans engagement. Ensuite 30&nbsp;000 GNF par mois.
+                </p>
               </div>
               <Reveal delay={150}>
                 <Shot
@@ -163,6 +169,68 @@ export default function SchooliaPage() {
           </div>
         </section>
 
+
+        {/* ── Multi-appareils : vraies captures ordinateur / tablette / téléphone ── */}
+        <section className="py-20 sm:py-24" aria-label="Sur ordinateur, tablette et téléphone">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <p className="eyebrow text-center">Tous vos écrans</p>
+              <h2 className="mx-auto mt-5 max-w-3xl text-center text-3xl sm:text-4xl">
+                Sur ordinateur, tablette et téléphone.{" "}
+                <span className="signature text-[#116B53]">Pas seulement sur le téléphone.</span>
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-center leading-8 text-[#37443C]">
+                La direction au bureau, le secrétariat sur tablette, les parents sur leur téléphone :
+                la même école, les mêmes chiffres, partout.
+              </p>
+            </Reveal>
+            <div className="mt-16 grid items-end gap-12 lg:grid-cols-[1.7fr_1fr_0.72fr]">
+              <Reveal>
+                <figure>
+                  <div className="overflow-hidden rounded-[1.75rem] border border-[#092F29]/10 bg-white shadow-[0_36px_80px_-28px_rgba(9,47,41,.45)]">
+                    <div className="flex items-center gap-2 border-b border-[#092F29]/8 bg-[#F8F8F5] px-5 py-3" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#C78C5B]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#116B53]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#092F29]/25" />
+                      <span className="coord ml-3 text-[#4A5750]">Capture réelle · données d&apos;exemple</span>
+                    </div>
+                    <img src="/produits/schoolia-ordinateur.svg" width={1200} height={750} loading="lazy" decoding="async"
+                      alt="Capture réelle de Schoolia sur ordinateur : tableau de bord de l’école en grand écran, essai gratuit affiché (données d'exemple)"
+                      className="block h-auto w-full" />
+                  </div>
+                  <figcaption className="photo-caption mt-4 flex items-center justify-center gap-2 text-center">
+                    <Monitor className="h-4 w-4 text-[#116B53]" aria-hidden="true" /> Ordinateur — la direction voit tout, en grand.
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <Reveal delay={120}>
+                <figure>
+                  <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[2rem] border-[10px] border-[#092F29] bg-white shadow-[0_36px_80px_-28px_rgba(9,47,41,.5)]">
+                    <img src="/produits/schoolia-tablette.svg" width={700} height={933} loading="lazy" decoding="async"
+                      alt="Capture réelle de Schoolia sur tablette : frais encaissés, retards par classe en deux colonnes (données d'exemple)"
+                      className="block h-auto w-full" />
+                  </div>
+                  <figcaption className="photo-caption mt-4 flex items-center justify-center gap-2 text-center">
+                    <Tablet className="h-4 w-4 text-[#116B53]" aria-hidden="true" /> Tablette — au secrétariat, à l&apos;aise.
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <Reveal delay={240}>
+                <figure>
+                  <div className="mx-auto w-full max-w-[230px] overflow-hidden rounded-[2rem] border-[6px] border-[#092F29] bg-white shadow-[0_36px_80px_-28px_rgba(9,47,41,.5)]">
+                    <img src="/produits/schoolia-telephone.svg" width={520} height={1125} loading="lazy" decoding="async"
+                      alt="Capture réelle de Schoolia sur téléphone : tableau de bord mobile de l’école (données d'exemple)"
+                      className="block h-auto w-full" />
+                  </div>
+                  <figcaption className="photo-caption mt-4 flex items-center justify-center gap-2 text-center">
+                    <Smartphone className="h-4 w-4 text-[#116B53]" aria-hidden="true" /> Téléphone — dans la poche, partout.
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* ── Modules en visuel ── */}
         <ModuleTiles
           eyebrow="Les modules"
@@ -186,7 +254,7 @@ export default function SchooliaPage() {
           eyebrow="Le parcours"
           title={<>Cinq pas, <span className="signature text-[#116B53]">dans l&apos;ordre.</span></>}
           steps={[
-            { icon: Send, avatar: "dirigeante", title: "Demande d'accès", desc: "Sur WhatsApp ou dans l'application." },
+            { icon: Send, avatar: "dirigeante", title: "Essai gratuit 7 jours", desc: "Sans engagement, accès complet." },
             { icon: KeyRound, title: "Votre école créée", desc: "Téléphone et code secret, c'est parti." },
             { icon: School, title: "Classes et élèves", desc: "Frais par classe, parents rattachés." },
             { icon: Receipt, title: "Encaissements", desc: "Reçus QR, retards et relances." },
@@ -208,8 +276,9 @@ export default function SchooliaPage() {
                 Vous dirigez une école privée ?
               </h2>
               <p className="mx-auto mt-4 max-w-xl leading-8 text-[#D9A97E]">
-                Ouvrez Schoolia, créez votre école et voyez vos frais, vos reçus et vos parents au même endroit.
-                Une question avant de commencer ? Écrivez-nous sur WhatsApp.
+                Essai gratuit 7 jours, sans engagement. Ensuite 30&nbsp;000 GNF par mois.
+                Ouvrez Schoolia, créez votre école et voyez vos frais, vos reçus et vos parents au même endroit,
+                sur ordinateur, tablette et téléphone.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-4">
                 <a href={appUrl} target="_blank" rel="noreferrer" className="btn-on-dark">
