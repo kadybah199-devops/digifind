@@ -305,7 +305,7 @@ export function Journey({
   );
 }
 
-/* Bandeau pilote : statut honnête, demande vers l'application. */
+/* Bandeau accès : statut honnête, demande vers l'application. */
 export function PilotCta({
   productName,
   appUrl,
@@ -320,7 +320,7 @@ export function PilotCta({
   question: string;
 }) {
   return (
-    <section className="bg-[#092F29] py-20 sm:py-24" aria-label={`Pilote ${productName}`}>
+    <section className="bg-[#092F29] py-20 sm:py-24" aria-label={`Accès ${productName}`}>
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <Reveal>
           <div className="flex justify-center">
@@ -332,11 +332,10 @@ export function PilotCta({
           <h2 className="mx-auto mt-6 max-w-2xl text-3xl !text-[#F8F8F5] sm:text-4xl">{question}</h2>
           <p className="mx-auto mt-4 max-w-xl leading-8 text-[#D9A97E]">
             Déposez votre demande dans l&apos;application. DigiFind valide chaque entreprise avant l&apos;accès.
-            Les conditions du pilote vous sont présentées avant toute candidature.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a href={appUrl} target="_blank" rel="noreferrer" className="btn-on-dark">
-              Demander l&apos;accès pilote
+              Demandez votre accès
             </a>
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-secondary">
               WhatsApp +224 610 00 75 61

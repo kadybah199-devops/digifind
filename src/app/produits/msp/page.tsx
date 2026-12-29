@@ -22,7 +22,7 @@ import { Audience, AvatarRow, Journey, ModuleTiles, PilotCta, Shot } from "@/com
 export const metadata = {
   title: "DigiFind MSP — Contrats et interventions des prestataires informatiques",
   description:
-    "DigiFind MSP, en pilote sur invitation : contrats clients, parc, interventions, maintenance et rentabilité par client, en GNF. Captures réelles de l'application.",
+    "DigiFind MSP, disponible maintenant : contrats clients, parc, interventions, maintenance et rentabilité par client, en GNF. Captures réelles de l'application.",
 };
 
 const product = products[0];
@@ -51,7 +51,7 @@ export default function MspPage() {
                 <AvatarRow variants={["dirigeant", "technicienne", "technicien", "cliente"]} className="mt-8" />
                 <div className="mt-9 flex flex-wrap gap-4">
                   <a href={appUrl} target="_blank" rel="noreferrer" className="btn-primary">
-                    Demander l&apos;accès pilote
+                    Demandez votre accès
                   </a>
                   <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
                     WhatsApp +224 610 00 75 61
@@ -120,8 +120,8 @@ export default function MspPage() {
                   src="/produits/msp-accueil.svg"
                   width={1100}
                   height={764}
-                  alt="Capture réelle de la page d'accueil de DigiFind MSP : pilote sur invitation, demande d'accès et connexion"
-                  caption="L'entrée du pilote — demande d'accès, puis validation."
+                  alt="Capture réelle de la page d'accueil de DigiFind MSP : demande d'accès et connexion"
+                  caption="Demande d'accès, puis validation par DigiFind."
                 />
               </Reveal>
               <Reveal delay={120}>
@@ -156,12 +156,12 @@ export default function MspPage() {
           ]}
         />
 
-        {/* ── Parcours pilote ── */}
+        {/* ── Parcours d'accès ── */}
         <Journey
           eyebrow="Le parcours"
           title={<>Cinq pas, <span className="signature text-[#116B53]">dans l&apos;ordre.</span></>}
           steps={[
-            { icon: Send, avatar: "dirigeant", title: "Demande pilote", desc: "Dans l'application, en quelques lignes." },
+            { icon: Send, avatar: "dirigeant", title: "Demande d'accès", desc: "Dans l'application, en quelques lignes." },
             { icon: BadgeCheck, title: "Validation", desc: "DigiFind valide votre entreprise." },
             { icon: KeyRound, title: "Code d'accès", desc: "Un code, votre compte entreprise." },
             { icon: Headphones, avatar: "technicienne", title: "Travail quotidien", desc: "Contrats et interventions, chaque jour." },

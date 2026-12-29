@@ -19,14 +19,14 @@ export function StatusBadge({ status, label }: { status: ProductStatus; label?: 
 }
 
 export function PilotBadge() {
-  return <StatusBadge status="pilote" label="Pilote sur invitation" />;
+  return <StatusBadge status="disponible" label="Disponible maintenant" />;
 }
 
 export function PilotOpenBadge() {
   return (
     <span className="pilot-open-badge">
       <span className="dot" aria-hidden="true" />
-      Pilote sur invitation
+      Disponible maintenant
     </span>
   );
 }
@@ -58,14 +58,14 @@ export const products: Product[] = [
       "Contrats, interventions, équipements : ce qui est rentable, en un coup d’œil.",
     summary:
       "La plateforme de gestion commerciale et opérationnelle des prestataires informatiques : contrats, parc client, demandes d'assistance, maintenance préventive et pilotage par client.",
-    status: "pilote",
-    pilotCta: "Demander l'accès pilote →",
+    status: "disponible",
+    pilotCta: "Demandez votre accès →",
     appUrl: "https://digifind-msp.vercel.app",
     shot: "/produits/msp-tableau-de-bord.svg",
     shotAlt: "Capture réelle de DigiFind MSP : vue d'ensemble, contrats, interventions, rentabilité (données d'exemple)",
-    contactSubject: "Demande d'accès pilote DigiFind MSP",
+    contactSubject: "Demande d'accès DigiFind MSP",
     whatsappText:
-      "Bonjour DigiFind, je souhaite demander l'accès pilote à DigiFind MSP. Voici mon activité et mon besoin : ",
+      "Bonjour DigiFind, je souhaite demander l'accès à DigiFind MSP. Voici mon activité et mon besoin : ",
   },
   {
     slug: "siteops",
@@ -77,14 +77,14 @@ export const products: Product[] = [
       "L'exécution terrain, site par site, avec preuves.",
     summary:
       "La gestion des équipes, des sites et des prestations réalisées sur le terrain : planning, checklists, preuves d'exécution et rapports pour vos clients.",
-    status: "pilote",
-    pilotCta: "Demander l'accès pilote →",
+    status: "disponible",
+    pilotCta: "Demandez votre accès →",
     appUrl: "https://digifind-siteops.vercel.app",
     shot: "/produits/siteops-tableau-de-bord.svg",
     shotAlt: "Capture réelle de DigiFind SiteOps : prestations du jour, sites actifs, alertes qualité (données d'exemple)",
-    contactSubject: "Demande d'accès pilote DigiFind SiteOps",
+    contactSubject: "Demande d'accès DigiFind SiteOps",
     whatsappText:
-      "Bonjour DigiFind, je souhaite demander l'accès pilote à DigiFind SiteOps. Voici mon activité et mon besoin : ",
+      "Bonjour DigiFind, je souhaite demander l'accès à DigiFind SiteOps. Voici mon activité et mon besoin : ",
   },
   {
     slug: "schoolia",

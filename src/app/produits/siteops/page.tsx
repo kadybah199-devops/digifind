@@ -22,7 +22,7 @@ import { Audience, AvatarRow, Journey, ModuleTiles, PilotCta, Shot } from "@/com
 export const metadata = {
   title: "DigiFind SiteOps — Ce qui a été fait, sur chaque site",
   description:
-    "DigiFind SiteOps, en pilote sur invitation : planning, pointage, checklists, photos de preuve et rapports pour les entreprises de nettoyage, d'entretien et multisites. Captures réelles de l'application.",
+    "DigiFind SiteOps, disponible maintenant : planning, pointage, checklists, photos de preuve et rapports pour les entreprises de nettoyage, d'entretien et multisites. Captures réelles de l'application.",
 };
 
 const product = products[1];
@@ -51,7 +51,7 @@ export default function SiteOpsPage() {
                 <AvatarRow variants={["dirigeante", "chef", "agente", "agent"]} className="mt-8" />
                 <div className="mt-9 flex flex-wrap gap-4">
                   <a href={appUrl} target="_blank" rel="noreferrer" className="btn-primary">
-                    Demander l&apos;accès pilote
+                    Demandez votre accès
                   </a>
                   <a href={pilotWhatsappHref(product)} target="_blank" rel="noreferrer" className="btn-secondary">
                     WhatsApp +224 610 00 75 61
@@ -107,8 +107,8 @@ export default function SiteOpsPage() {
                     src="/produits/siteops-accueil.svg"
                     width={1100}
                     height={688}
-                    alt="Capture réelle de la page d'accueil de DigiFind SiteOps : pilote sur invitation, demande d'accès et connexion"
-                    caption="L'entrée du pilote — demande d'accès, puis validation."
+                    alt="Capture réelle de la page d'accueil de DigiFind SiteOps : demande d'accès et connexion"
+                    caption="Demande d'accès, puis validation par DigiFind."
                   />
                 </div>
               </Reveal>
@@ -169,11 +169,11 @@ export default function SiteOpsPage() {
           ]}
         />
 
-        {/* ── Parcours pilote, en bandeau court ── */}
-        <section className="border-t border-[#092F29]/10 bg-[#E9EFEA] py-16" aria-label="Entrer dans le pilote">
+        {/* ── Parcours d'accès, en bandeau court ── */}
+        <section className="border-t border-[#092F29]/10 bg-[#E9EFEA] py-16" aria-label="Demander votre accès">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
-              <p className="eyebrow text-center">Entrer dans le pilote</p>
+              <p className="eyebrow text-center">Demandez votre accès</p>
               <ol className="mt-10 grid gap-8 text-center sm:grid-cols-3">
                 {[
                   { icon: Send, title: "1 · Demande", desc: "Dans l'application." },

@@ -8,7 +8,7 @@ import { ProductCard, StatusBadge, products, type ProductStatus } from "@/compon
 export const metadata = {
   title: "Nos logiciels métier en Guinée",
   description:
-    "Découvrez les logiciels métier DigiFind : Schoolia, gestion d’école disponible maintenant, DigiFind MSP et DigiFind SiteOps en pilote sur invitation, avec captures réelles des applications. Yaaden, covoiturage en pilote.",
+    "Découvrez les logiciels métier DigiFind : Schoolia, gestion d’école disponible maintenant, DigiFind MSP et DigiFind SiteOps disponibles maintenant, avec captures réelles des applications. Yaaden, covoiturage en pilote.",
 };
 
 const statuses: { status: ProductStatus; meaning: string }[] = [
@@ -62,7 +62,7 @@ export default function LogicielsPage() {
               <p className="mt-5 max-w-2xl leading-8 text-[#37443C]">
                 Soyons clairs dès le départ : <strong className="text-[#092F29]">Schoolia est
                 disponible maintenant</strong> pour les écoles privées. DigiFind MSP et DigiFind
-                SiteOps sont en <strong className="text-[#092F29]">pilote sur invitation</strong>.
+                SiteOps sont <strong className="text-[#092F29]">disponibles maintenant</strong>.
                 Les captures ci-dessous sont celles des applications réelles, avec des données
                 d&apos;exemple. Yaaden est l&apos;application de covoiturage développée par
                 DigiFind ; elle est en pilote, premiers conducteurs en recrutement.
@@ -107,7 +107,7 @@ export default function LogicielsPage() {
             <Reveal delay={150}>
               <p className="mt-10 max-w-3xl leading-8 text-[#37443C]">
                 Aujourd&apos;hui, DigiFind MSP et DigiFind SiteOps portent le statut{" "}
-                <strong className="text-[#092F29]">« Pilote sur invitation »</strong>, et Yaaden
+                <strong className="text-[#092F29]">« Disponible maintenant »</strong>, et Yaaden
                 le statut <strong className="text-[#092F29]">« Pilote »</strong> : l&apos;application fonctionne, les
                 premiers conducteurs sont en recrutement.
               </p>
@@ -120,10 +120,10 @@ export default function LogicielsPage() {
             <Reveal>
               <div className="flex items-center gap-4">
                 <span className="rule-copper" aria-hidden="true" />
-                <p className="eyebrow">Prix et pilote</p>
+                <p className="eyebrow">Prix et accès</p>
               </div>
               <h2 id="prix-pilote" className="mt-5 max-w-2xl text-3xl sm:text-4xl">
-                Des prix annoncés, un pilote en toute clarté
+                Des prix annoncés, un accès en toute clarté
               </h2>
             </Reveal>
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -147,15 +147,15 @@ export default function LogicielsPage() {
               </Reveal>
               <Reveal delay={120} className="h-full">
                 <article className="card service-card h-full p-8">
-                  <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
+                  <h3 className="text-2xl">Ce que reçoit votre organisation</h3>
                   <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
-                    <li><strong className="text-[#092F29]">Accès sur invitation</strong> : demande dans l&apos;application, validation, code d&apos;accès.</li>
+                    <li><strong className="text-[#092F29]">Accès validé</strong> : demande dans l&apos;application, validation, code d&apos;accès.</li>
                     <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
                     <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
                   </ul>
                   <p className="mt-5 leading-7 text-[#37443C]">
-                    Les conditions du pilote — durée, éventuelle participation, engagement —
-                    vous sont présentées avant toute candidature. Aucun engagement caché.
+                    DigiFind valide chaque entreprise avant l&apos;accès.
+                    Aucun engagement caché.
                   </p>
                 </article>
               </Reveal>

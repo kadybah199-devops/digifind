@@ -60,7 +60,7 @@ export default function HomePage() {
             <div className="mt-10">
               <span className="pilot-live-badge">
                 <span className="dot" aria-hidden="true" />
-                Pilotes sur invitation
+                Logiciels disponibles maintenant
               </span>
             </div>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={110}>
               <Link href="/logiciels" className="overlap-block block h-full bg-[#092F29] text-[#F8F8F5]">
-                <p className="coord text-[#C78C5B]">Pilote sur invitation</p>
+                <p className="coord text-[#C78C5B]">Disponible maintenant</p>
                 <p className="index-title mt-3 text-3xl text-[#F8F8F5]">Logiciels métier</p>
                 <p className="mt-2 text-[15px] text-[#C9D8CE]">
                   MSP et SiteOps, en images réelles.
@@ -339,22 +339,22 @@ export default function HomePage() {
         <section className="bg-[#F8F8F5]" aria-labelledby="pilote-prix">
           <div className="mx-auto max-w-[1400px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
             <Reveal>
-              <p className="eyebrow">05 — Pilote et prix</p>
+              <p className="eyebrow">05 — Accès et prix</p>
               <h2 id="pilote-prix" className="mt-6 max-w-3xl">
-                Le pilote sur invitation, <em className="accent-italic">en toute clarté</em>
+                Demandez votre accès, <em className="accent-italic">en toute clarté</em>
               </h2>
             </Reveal>
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               <Reveal className="h-full">
                 <article className="card service-card h-full p-8">
-                  <h3 className="text-2xl">Ce que reçoit une organisation pilote</h3>
+                  <h3 className="text-2xl">Ce que reçoit votre organisation</h3>
                   <ul className="mt-5 space-y-3 leading-7 text-[#37443C]">
-                    <li><strong className="text-[#092F29]">Accès sur invitation</strong> : demande dans l&apos;application, validation par DigiFind.</li>
+                    <li><strong className="text-[#092F29]">Accès validé</strong> : demande dans l&apos;application, validation par DigiFind.</li>
                     <li><strong className="text-[#092F29]">Accompagnement direct</strong> de l&apos;équipe DigiFind, sur vos cas réels.</li>
                     <li><strong className="text-[#092F29]">Votre retour d&apos;expérience</strong> façonne le produit final.</li>
                   </ul>
                   <p className="mt-5 leading-7 text-[#37443C]">
-                    Les conditions du pilote vous sont présentées avant toute candidature,
+                    DigiFind valide chaque entreprise avant l&apos;accès,
                     sans engagement caché.
                   </p>
                   <Link href="/logiciels" className="btn-tertiary mt-6">
